@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "psihiatrie-adulti",
+    "title": { "ro": "Psihiatrie pentru adulți" },
+    "summary": { "ro": "Consultație inițială, control și tratament pentru depresie, anxietate, tulburări de somn și altele." },
+    "image": "/images/clinic/cabinet-psihiatrie.webp",
+    "imageAlt": { "ro": "Cabinet de consultații psihiatrice luminos, cu fotolii" },
+    "intro": { "ro": "Medicii noștri psihiatri evaluează, pun diagnosticul și stabilesc împreună cu dumneavoastră un plan de tratament personalizat. Consultațiile au loc într-un cadru discret, în română sau maghiară." },
+    "forWhom": [
+      { "ro": "Stări persistente de tristețe, lipsă de energie sau de interes" },
+      { "ro": "Anxietate, atacuri de panică, îngrijorare greu de controlat" },
+      { "ro": "Tulburări de somn și epuizare" },
+      { "ro": "Schimbări bruște de dispoziție sau de comportament" },
+      { "ro": "Dependențe și tulburări cognitive" }
+    ],
+    "steps": [
+      { "ro": "Consultația inițială (45 de minute): discutăm istoricul, simptomele și ce vă aduce la noi." },
+      { "ro": "Diagnostic și plan de tratament, explicat pe înțeles, cu opțiuni medicamentoase și/sau psihoterapie." },
+      { "ro": "Control la 30 de zile (30 de minute) pentru a urmări evoluția și a ajusta tratamentul." }
+    ],
+    "priceIds": ["consult-psihiatric", "control-psihiatric", "domiciliu-cluj", "adeverinta-medicala"],
+    "team": ["vaida-ildiko", "ioana-sabaciag", "crecan-suciu-bianca"]
+  },
+  {
+    "slug": "psihiatrie-pediatrica",
+    "title": { "ro": "Psihiatrie pediatrică" },
+    "summary": { "ro": "Evaluare și sprijin pentru copii: ADHD, tulburări de spectru autist, dificultăți emoționale." },
+    "image": "/images/clinic/camera-copii.webp",
+    "imageAlt": { "ro": "Camera pentru copii cu jucării și covor colorat" },
+    "intro": { "ro": "Copiii sunt primiți într-un cabinet amenajat pentru ei, cu jucării și activități creative. Medicii noștri lucrează îndeaproape cu părinții, cu psihologii și cu logopezii din echipă." },
+    "forWhom": [
+      { "ro": "Suspiciune de ADHD sau dificultăți de atenție" },
+      { "ro": "Semne ale tulburării de spectru autist" },
+      { "ro": "Anxietate, tristețe sau retragere la copii și adolescenți" },
+      { "ro": "Probleme de comportament acasă sau la școală" },
+      { "ro": "Documente pentru școală, comisii și dosarul CES" }
+    ],
+    "steps": [
+      { "ro": "Prima întâlnire cu părintele și copilul: istoric, observație, întrebările dumneavoastră." },
+      { "ro": "Evaluare completă, la nevoie împreună cu psihologul sau logopedul." },
+      { "ro": "Plan de intervenție și controale periodice; documente pentru școală sau CES." }
+    ],
+    "priceIds": ["consult-psihiatric", "control-psihiatric", "referat-medical", "certificat-a5"],
+    "team": ["simonfi-kinga", "nistor-raluca", "linta-anna-boglarka", "cristina-szekely"]
+  },
+  {
+    "slug": "psihologie-clinica",
+    "title": { "ro": "Psihologie clinică" },
+    "summary": { "ro": "Evaluări psihologice, teste și rapoarte pentru diagnostic sau comisii." },
+    "image": "/images/clinic/cabinet-psihologie.webp",
+    "imageAlt": { "ro": "Cabinet de psihologie cu canapea și fotolii" },
+    "intro": { "ro": "Psihologii clinicieni realizează evaluări cu instrumente standardizate și redactează rapoarte clare, utile pentru diagnostic, școală sau comisii. Evaluările sunt disponibile în română și maghiară." },
+    "forWhom": [
+      { "ro": "Evaluare pentru diagnostic, la recomandarea medicului" },
+      { "ro": "Examen psihologic pentru comisii CES/CJRAE" },
+      { "ro": "Evaluarea atenției, a dezvoltării sau a funcțiilor cognitive" },
+      { "ro": "Adulți și copii care au nevoie de un raport psihologic" }
+    ],
+    "steps": [
+      { "ro": "Interviu inițial și stabilirea scopului evaluării." },
+      { "ro": "Aplicarea testelor potrivite, într-una sau mai multe întâlniri." },
+      { "ro": "Discutarea rezultatelor și predarea raportului scris." }
+    ],
+    "priceIds": ["examen-psihologic", "certificat-a5", "referat-medical"],
+    "team": ["kontos-kopal-orsolya", "farcas-sabina", "laszlo-boglarka", "laura-barariu", "vekony-henrietta-eva", "fodor-noemi"]
+  },
+  {
+    "slug": "psihoterapie",
+    "title": { "ro": "Psihoterapie" },
+    "summary": { "ro": "Ședințe individuale pentru adulți și copii, la cabinet sau online, în română, maghiară sau engleză." },
+    "image": "/images/clinic/cabinet-psihoterapie.webp",
+    "imageAlt": { "ro": "Cabinet de psihoterapie cu fotolii verzi" },
+    "intro": { "ro": "Psihoterapia vă oferă un spațiu sigur pentru a înțelege ce trăiți și pentru a construi schimbări de durată. Ședințele durează 60 de minute și au loc la cabinet sau online." },
+    "forWhom": [
+      { "ro": "Stres, anxietate și stări depresive" },
+      { "ro": "Dificultăți în relații sau în familie" },
+      { "ro": "Momente de criză, pierdere sau schimbare" },
+      { "ro": "Copii și adolescenți cu dificultăți emoționale" },
+      { "ro": "Persoane care preferă ședințe în engleză sau maghiară" }
+    ],
+    "steps": [
+      { "ro": "Prima ședință: ne cunoaștem și stabilim împreună obiectivele." },
+      { "ro": "Ședințe regulate de 60 de minute, la cabinet sau online." },
+      { "ro": "Evaluăm periodic progresul și adaptăm ritmul întâlnirilor." }
+    ],
+    "priceIds": ["psihoterapie", "psihoterapie-online", "psihoterapie-engleza", "psihoterapie-copii"],
+    "team": ["kontes-tunde-beata", "laura-barariu", "fodor-noemi"]
+  },
+  {
+    "slug": "logopedie",
+    "title": { "ro": "Logopedie" },
+    "summary": { "ro": "Evaluare și terapie pentru tulburările de vorbire și limbaj." },
+    "image": "/images/clinic/logopedie.webp",
+    "imageAlt": { "ro": "Materiale de lucru pentru logopedie: ceas cu litere și creioane colorate" },
+    "intro": { "ro": "Intervenția timpurie face diferența. Logopezii noștri evaluează și lucrează cu copiii și adulții pentru pronunție, înțelegerea limbajului și comunicare, prin joc și exerciții adaptate." },
+    "forWhom": [
+      { "ro": "Dificultăți de pronunție" },
+      { "ro": "Întârzieri în dezvoltarea limbajului" },
+      { "ro": "Bâlbâială și ritm al vorbirii" },
+      { "ro": "Dificultăți de citire și scriere" },
+      { "ro": "Copii cu tulburare de spectru autist sau ADHD" }
+    ],
+    "steps": [
+      { "ro": "Evaluare logopedică și discuție cu părinții." },
+      { "ro": "Plan de terapie cu obiective clare." },
+      { "ro": "Ședințe regulate și exerciții pentru acasă." }
+    ],
+    "priceIds": ["logopedie"],
+    "team": ["halmagyi-eniko", "joo-anita", "bunduc-nicoleta", "fodor-noemi"]
+  },
+  {
+    "slug": "consultatii-domiciliu-online",
+    "title": { "ro": "La domiciliu sau online" },
+    "summary": { "ro": "Consultații acasă, în Cluj-Napoca și împrejurimi, sau de la distanță." },
+    "image": "/images/clinic/decembrie-cabinet.webp",
+    "imageAlt": { "ro": "Cabinet de consultații cu pereți verzi și lumină naturală" },
+    "intro": { "ro": "Când drumul la cabinet nu este posibil, venim noi la dumneavoastră, în Cluj-Napoca și în județul Cluj. Psihoterapia este disponibilă și online, prin telefon sau internet." },
+    "forWhom": [
+      { "ro": "Persoane cu mobilitate redusă sau vârstnici" },
+      { "ro": "Pacienți care nu se pot deplasa în perioada de criză" },
+      { "ro": "Cei care locuiesc departe de Cluj-Napoca" },
+      { "ro": "Persoane care preferă confortul casei" }
+    ],
+    "steps": [
+      { "ro": "Ne sunați și stabilim tipul consultației și adresa sau platforma." },
+      { "ro": "Specialistul vine la domiciliu sau vă conectați online la ora stabilită." },
+      { "ro": "Continuăm cu controale sau ședințe, acasă, online sau la cabinet." }
+    ],
+    "priceIds": ["domiciliu-cluj", "domiciliu-judet", "psihoterapie-online"],
+    "team": ["vaida-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "kontes-tunde-beata"]
+  }
+]

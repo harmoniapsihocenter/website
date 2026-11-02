@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "diva-5",
+    "name": "DIVA-5",
+    "full": { "ro": "Interviul diagnostic pentru ADHD la adulți" },
+    "purpose": { "ro": "Interviu structurat care urmărește criteriile ADHD din DSM-5, atât în copilărie, cât și la vârsta adultă." },
+    "forWhom": { "ro": "Adulți care suspectează ADHD sau au primit recomandarea medicului psihiatru." },
+    "how": { "ro": "Interviu față în față de aproximativ 90 de minute; la nevoie, cu informații de la un partener sau părinte." },
+    "by": { "ro": "Psiholog clinician" },
+    "priceId": "examen-psihologic"
+  },
+  {
+    "slug": "raven-color",
+    "name": "Raven Color",
+    "full": { "ro": "Matricile progresive color Raven" },
+    "purpose": { "ro": "Test nonverbal de raționament, folosit pentru evaluarea abilităților cognitive, independent de limbă." },
+    "forWhom": { "ro": "Copii între 5 și 11 ani; util și pentru dosarul CES sau evaluări școlare." },
+    "how": { "ro": "Copilul completează seturi de figuri colorate, într-o întâlnire de aproximativ 30–45 de minute." },
+    "by": { "ro": "Psiholog clinician sau psiholog pentru copii" },
+    "priceId": "examen-psihologic"
+  }
+]

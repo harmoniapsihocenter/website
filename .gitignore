@@ -19,6 +19,10 @@
 
 # production
 /build
+/sources
+/.claude
+/.agents
+skills-lock.json
 
 # misc
 .DS_Store
@@ -39,3 +43,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local tools (Real-ESRGAN binary)
+/.tools/

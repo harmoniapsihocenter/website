@@ -1,0 +1,89 @@
+import Image from "next/image";
+import Link from "next/link";
+import { EnvelopeSimple, FacebookLogo, InstagramLogo, Phone, TiktokLogo } from "@phosphor-icons/react/ssr";
+import { locations, site, t } from "@/lib/content";
+
+const socials = [
+  { href: site.socials.facebook, label: "Facebook", Icon: FacebookLogo },
+  { href: site.socials.instagram, label: "Instagram", Icon: InstagramLogo },
+  { href: site.socials.tiktok, label: "TikTok", Icon: TiktokLogo },
+];
+
+export function Footer() {
+  return (
+    <footer className="mt-16 bg-olive-900 text-white/80 lg:mt-24">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
+        <div className="space-y-5">
+          <Image src="/brand/logo-white.svg" alt="Harmonia Psihocenter" width={881} height={171} className="h-9 w-auto" unoptimized />
+          <p className="max-w-xs text-sm leading-relaxed">
+            Centru de sănătate mintală pentru copii și adulți, în Cluj-Napoca.
+          </p>
+          <ul className="flex gap-2">
+            {socials.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="grid size-11 place-items-center rounded-full border border-white/15 transition hover:border-lime hover:text-lime"
+                >
+                  <Icon size={20} aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <nav aria-label="Subsol">
+          <h2 className="text-sm font-semibold text-white">Pagini</h2>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {site.nav.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="transition hover:text-lime">
+                  {t(n.label)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {locations.map((l) => (
+          <address key={l.id} className="not-italic">
+            <h2 className="text-sm font-semibold text-white">{t(l.name)}</h2>
+            <p className="mt-4 text-sm leading-relaxed">
+              {t(l.street)}
+              <br />
+              {l.city}
+            </p>
+            <a href={`tel:${l.phone}`} className="mt-3 flex items-center gap-2 text-sm transition hover:text-lime">
+              <Phone size={16} aria-hidden /> {l.phoneDisplay}
+            </a>
+          </address>
+        ))}
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-xs sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <a href={`mailto:${site.email}`} className="flex items-center gap-2 transition hover:text-lime">
+            <EnvelopeSimple size={16} aria-hidden /> {site.email}
+          </a>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {site.legal.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="transition hover:text-lime">
+                  {t(l.label)}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer" className="transition hover:text-lime">
+                ANPC
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,41 @@
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/ssr";
+
+const base =
+  "group inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 py-3 text-sm font-semibold transition duration-300 ease-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2";
+
+const variants = {
+  primary: "bg-olive text-white hover:bg-olive-700 focus-visible:outline-olive",
+  secondary: "border border-olive/30 bg-white/70 text-olive-900 hover:border-olive hover:bg-white focus-visible:outline-olive",
+  light: "bg-white text-olive-900 hover:bg-lime-100 focus-visible:outline-white",
+  outline: "border border-white/40 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white",
+};
+
+export function ButtonLink({
+  href,
+  children,
+  variant = "primary",
+}: {
+  href: string;
+  children: React.ReactNode;
+  variant?: keyof typeof variants;
+}) {
+  return (
+    <Link href={href} className={`${base} ${variants[variant]}`}>
+      {children}
+      <ArrowRight size={16} weight="bold" aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
+export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-1.5 text-sm font-semibold text-olive underline-offset-4 hover:underline"
+    >
+      {children}
+      <ArrowRight size={14} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+    </Link>
+  );
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "zambilei",
+    "name": { "ro": "Cabinetul Zambilei" },
+    "street": { "ro": "Str. Zambilei nr. 3, Cartierul Gheorgheni" },
+    "city": "Cluj-Napoca",
+    "postalCode": "400427",
+    "phone": "+40770961828",
+    "phoneDisplay": "0770 961 828",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Strada+Zambilei+3+Cluj-Napoca",
+    "photo": "/images/clinic/receptie-zambilei.webp",
+    "photoAlt": { "ro": "Recepția cabinetului Harmonia Psihocenter de pe strada Zambilei, cu logo pe peretele verde" }
+  },
+  {
+    "id": "decembrie",
+    "name": { "ro": "Cabinetul 21 Decembrie" },
+    "street": { "ro": "Bulevardul 21 Decembrie 1989 nr. 37" },
+    "city": "Cluj-Napoca",
+    "postalCode": "",
+    "phone": "+40771783002",
+    "phoneDisplay": "0771 783 002",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bulevardul+21+Decembrie+1989+37+Cluj-Napoca",
+    "photo": "/images/clinic/decembrie-exterior.webp",
+    "photoAlt": { "ro": "Clădirea cabinetului Harmonia Psihocenter de pe Bulevardul 21 Decembrie 1989" }
+  }
+]

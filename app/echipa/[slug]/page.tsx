@@ -1,0 +1,161 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CaretRight, MapPin, Translate } from "@phosphor-icons/react/ssr";
+import { languageName, locationName, locations, services, site, t, team } from "@/lib/content";
+import { PersonCard } from "@/components/person-card";
+import { ButtonLink } from "@/components/ui";
+import { PageMotion } from "@/components/motion";
+
+export function generateStaticParams() {
+  return team.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/echipa/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const p = team.find((x) => x.slug === slug);
+  if (!p) return {};
+  return {
+    title: `${p.name} - ${t(p.role)}`,
+    description: `${p.name}, ${t(p.role).toLowerCase()} la Harmonia Psihocenter, Cluj-Napoca. ${p.specialties.map((s) => t(s)).join(", ")}.`,
+    alternates: { canonical: `/echipa/${slug}` },
+    openGraph: { images: [{ url: p.photo }] },
+  };
+}
+
+export default async function ProfilePage({ params }: PageProps<"/echipa/[slug]">) {
+  const { slug } = await params;
+  const p = team.find((x) => x.slug === slug);
+  if (!p) notFound();
+
+  const offers = services.filter((s) => s.team.includes(p.slug));
+  // Same role first, then same location, to always show four.
+  const sameRole = (x: typeof p) => t(x.role) === t(p.role);
+  const more = team
+    .filter((x) => x.slug !== p.slug)
+    .sort((a, b) => Number(sameRole(b)) - Number(sameRole(a)) || Number(b.locations.includes(p.locations[0])) - Number(a.locations.includes(p.locations[0])))
+    .slice(0, 4);
+  const phone = locations.find((l) => l.id === p.locations[0])!;
+
+  return (
+    <>
+      <section className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 lg:px-8 lg:pt-12 lg:pb-28">
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-soft">
+            <li className="flex items-center gap-1.5">
+              <Link href="/" className="hover:text-olive">Acasă</Link>
+              <CaretRight size={10} weight="bold" aria-hidden />
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Link href="/echipa" className="hover:text-olive">Echipa</Link>
+              <CaretRight size={10} weight="bold" aria-hidden />
+            </li>
+            <li aria-current="page" className="text-ink">{p.name}</li>
+          </ol>
+        </nav>
+
+        <div className="mt-6 grid gap-10 border-t border-ink/80 pt-8 lg:grid-cols-12 lg:gap-16 lg:pt-10">
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden bg-lime-100 lg:sticky lg:top-28">
+              <Image
+                src={p.photo}
+                alt={`${p.name}, ${t(p.role)}`}
+                width={800}
+                height={1000}
+                preload
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="aspect-[4/5] w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <p className="text-sm font-semibold text-olive">{t(p.role)}</p>
+            <h1 className="mt-3 text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl">{p.name}</h1>
+
+            <dl className="mt-8 grid border-t border-ink/15 sm:grid-cols-2">
+              <div className="flex gap-3 border-b border-ink/15 py-4">
+                <MapPin size={20} weight="duotone" className="mt-0.5 shrink-0 text-olive" aria-hidden />
+                <div>
+                  <dt className="text-xs font-semibold text-ink-soft">Cabinet</dt>
+                  <dd className="mt-1 font-medium">{p.locations.map(locationName).join(", ")}</dd>
+                </div>
+              </div>
+              <div className="flex gap-3 border-b border-ink/15 py-4">
+                <Translate size={20} weight="duotone" className="mt-0.5 shrink-0 text-olive" aria-hidden />
+                <div>
+                  <dt className="text-xs font-semibold text-ink-soft">Limbi de consultație</dt>
+                  <dd className="mt-1 font-medium">{p.languages.map(languageName).join(", ")}</dd>
+                </div>
+              </div>
+            </dl>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <ButtonLink href={site.bookingHref}>Programează-te</ButtonLink>
+              <a href={`tel:${phone.phone}`} className="inline-flex min-h-11 items-center text-sm font-semibold hover:text-olive">
+                sau sunați la {phone.phoneDisplay}
+              </a>
+            </div>
+
+            {p.specialties.length > 0 && (
+              <div className="mt-12">
+                <h2 className="text-xl font-semibold tracking-tight">Arii de expertiză</h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {p.specialties.map((s) => (
+                    <li key={t(s)} className="border border-olive/30 bg-white px-3 py-2 text-sm font-medium text-olive-900">
+                      {t(s)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {t(p.bio) && (
+              <div className="mt-12">
+                <h2 className="text-xl font-semibold tracking-tight">Despre mine</h2>
+                <div className="mt-4 max-w-[65ch] space-y-4 text-base leading-relaxed text-ink-soft">
+                  {t(p.bio)
+                    .split("\n\n")
+                    .map((para) => (
+                      <p key={para.slice(0, 40)}>{para}</p>
+                    ))}
+                </div>
+              </div>
+            )}
+
+            {offers.length > 0 && (
+              <div className="mt-12">
+                <h2 className="text-xl font-semibold tracking-tight">Servicii</h2>
+                <ul className="mt-4 border-t border-ink/80">
+                  {offers.map((s) => (
+                    <li key={s.slug} className="border-b border-ink/15">
+                      <Link href={`/servicii/${s.slug}`} className="flex min-h-12 items-center justify-between gap-4 py-3 font-medium hover:text-olive">
+                        {t(s.title)}
+                        <CaretRight size={14} weight="bold" className="text-olive" aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-ink/10 bg-lime-50">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Alți specialiști</h2>
+          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6">
+            {more.map((x) => (
+              <li key={x.slug} data-reveal>
+                <PersonCard p={x} sizes="(min-width: 768px) 25vw, 50vw" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <PageMotion />
+    </>
+  );
+}

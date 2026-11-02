@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand palette (Harmonia_ColorPalette.pdf) + derived tints */
+  --color-olive: #64702f;
+  --color-olive-700: #4f5925;
+  --color-olive-900: #2c3215;
+  --color-lime: #d2db95;
+  --color-lime-200: #e4eabf;
+  --color-lime-100: #eff3d9;
+  --color-lime-50: #f8faee;
+  --color-ink: #221f1f;
+  --color-ink-soft: #57544f;
+  --color-paper: #fcfdf8;
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hero motion: pure CSS, compositor-only (transform), no JS, starts at first paint so LCP isn't delayed.
+   ponytail: CSS instead of GSAP here on purpose — it runs before hydration and costs zero main-thread time. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-bg] {
+    animation: hero-settle 2.6s var(--ease-soft) both;
+  }
+  [data-hero-leaf] {
+    transform-origin: 60% 100%;
+    animation: hero-sway 10s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes hero-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(3deg);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+/* Back-to-top: hidden (and unfocusable) at the top, fades in over the first screen of scroll. */
+@supports (animation-timeline: scroll()) {
+  [data-to-top] {
+    animation: to-top-in linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+}
+
+@keyframes to-top-in {
+  0%,
+  40% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* FAQ disclosure marker */
+details > summary::-webkit-details-marker {
+  display: none;
 }

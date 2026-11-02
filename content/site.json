@@ -1,0 +1,24 @@
+{
+  "name": "Harmonia Psihocenter",
+  "url": "https://www.harmoniapsihocenter.ro",
+  "email": "harmoniapsihocenter@gmail.com",
+  "bookingHref": "/programare",
+  "hours": { "ro": "Luni–Vineri, 8:00–20:00" },
+  "socials": {
+    "facebook": "https://www.facebook.com/HarmoniaPsihocenter",
+    "instagram": "https://www.instagram.com/harmoniapsihocenter",
+    "tiktok": "https://www.tiktok.com/@harmoniapsihocenter"
+  },
+  "nav": [
+    { "href": "/servicii", "label": { "ro": "Servicii" } },
+    { "href": "/despre-noi", "label": { "ro": "Despre noi" } },
+    { "href": "/echipa", "label": { "ro": "Echipa" } },
+    { "href": "/preturi", "label": { "ro": "Prețuri" } },
+    { "href": "/contact", "label": { "ro": "Contact" } }
+  ],
+  "legal": [
+    { "href": "/politica-de-confidentialitate", "label": { "ro": "Politica de confidențialitate" } },
+    { "href": "/politica-de-cookie", "label": { "ro": "Politica de cookie" } },
+    { "href": "/termeni-si-conditii", "label": { "ro": "Termeni și condiții" } }
+  ]
+}

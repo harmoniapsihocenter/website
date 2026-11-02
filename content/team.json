@@ -1,0 +1,612 @@
+[
+  {
+    "slug": "vaida-ildiko",
+    "name": "Dr. Vaida Ildikó",
+    "role": {
+      "ro": "Medic specialist psihiatrie"
+    },
+    "locations": [
+      "zambilei"
+    ],
+    "photo": "/images/team/dr-vaida-ildiko.webp",
+    "oldUrl": "/psihiatru-vajda-ildiko-ro.html",
+    "bio": {
+      "ro": "Medic specialist psihiatrie din anul 2020, cu experiență în ambulatorul de specialitate cât și în cadrul clinic.\n\nAm absolvit Facultatea de Medicină și Farmacie Târgu-Mureș în anul 2013, în anul 2014 am început rezidențiatul în cadrul Secției de Psihiatrie al Spitalului Clinic Județean de Urgență Cluj-Napoca. În anul 2020 am obținut diploma de medic specialist în specialitatea Psihiatrie și diplomă de formare în Psihoterapie Pozitivă. Din anul 2020 lucrez ca și medic specialist psihiatru în ambulator și efectuez gărzi la Secția de Psihiatrie a Spitalului Clinic Județean de Urgență, unde am participat la lupta anti-Covid.\n\nÎn practica mea de ambulator evaluez și gestionez afecțiunile mentale, ofer o gamă largă de tratamente care include terapie medicamentoasă, consiliere și alte intervenții terapeutice.\n\nAbordarea față de pacient se bazează pe o combinație între evaluarea medicală și psihologică, încerc să tratez oameni nu numai boli, prin asta încerc să găsesc cel mai potrivit tratament pentru fiecare pacient în parte evaluând cu atenție toate aspectele din viața acestora."
+    },
+    "specialties": [
+      {
+        "ro": "Evaluarea și gestionarea afecțiunilor mentale"
+      },
+      {
+        "ro": "Tratament medicamentos"
+      },
+      {
+        "ro": "Consiliere psihiatrică"
+      },
+      {
+        "ro": "Psihoterapie pozitivă"
+      }
+    ],
+    "languages": [
+      "ro",
+      "hu",
+      "en"
+    ]
+  },
+  {
+    "slug": "ioana-sabaciag",
+    "name": "Dr. Ioana Săbăciag",
+    "role": {
+      "ro": "Medic specialist psihiatrie"
+    },
+    "locations": [
+      "zambilei"
+    ],
+    "photo": "/images/team/dr-ioana-sabaciag.webp",
+    "oldUrl": "/psihiatru-ioana-sabaciag-ro.html",
+    "bio": {
+      "ro": "Dintre ramurile medicinei am ales psihiatria din curiozitate, fascinație și respect pentru tot ceea ce reprezintă mintea umană – ceea ce știm deja și ceea ce putem tolera să nu înțelegem încă.\n\nCred că o bază solidă de cunoștințe medicale poate face casă foarte bună cu răbdarea, empatia și cu un dram de creativitate, astfel încât fiecare pacient să fie mai mult decât un caz sau diagnosticul său; să se înscrie cu demnitate și fără stigmatizare pe un continuum al experiențelor umane, din care eu, ca medic, sunt recunoscător să fac parte."
+    },
+    "specialties": [
+      {
+        "ro": "Evaluare psihiatrică adulți"
+      },
+      {
+        "ro": "Tratament psihiatric"
+      },
+      {
+        "ro": "Psihoterapie pozitivă"
+      }
+    ],
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "slug": "crecan-suciu-bianca",
+    "name": "Dr. Crecan-Suciu Bianca",
+    "role": {
+      "ro": "Medic primar psihiatrie"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/dr-crecan-suciu-bianca.webp",
+    "oldUrl": "/dr-crecan-suciu-bianca.html",
+    "bio": {
+      "ro": "Medic primar psihiatru din anul 2024, cu o vastă experiență în clinica de psihiatrie, urgențe psihiatrice și consulturi în ambulatorul de psihiatrie.\n\nAm absolvit Facultatea de Medicină și Farmacie „Iuliu Hațieganu” din Cluj-Napoca în anul 2014, iar în 2015 am devenit medic rezident în cadrul Secției de Psihiatrie a Spitalului Clinic Județean de Urgență Cluj-Napoca. Ulterior, am obținut titlul de Asistent universitar la Catedra de Psihiatrie și Psihiatrie Pediatrică, din cadrul Universității de Medicină și Farmacie din Cluj-Napoca, unde desfășor activități de predare la studenții Facultății de Medicină Generală (secțiile română, franceză, engleză), precum și activitate de cercetare științifică medicală, obținând titlul de Doctor în Științe Medicale în anul 2020.\n\nDin anul 2021 lucrez ca medic psihiatru în cadrul Secției de Psihiatrie a Spitalului Clinic de Urgență Cluj-Napoca – Clinica Psihiatrie II, secția de femei, efectuând și gărzi în cadrul clinicii.\n\nÎn practica medicală curentă evaluez tulburări mentale diverse, atât în regim de urgență, cât și ambulatoriu, inițiez tratamente psihotrope, ofer consiliere și sunt pregătit în aplicarea terapiei de stimulare magnetică transcerebrală, alături de alte intervenții terapeutice.\n\nAbordarea pacientului este echilibrată, bazată pe evaluare clinică, sprijin psihologic și comunicare clară, în vederea personalizării tratamentului."
+    },
+    "specialties": [
+      {
+        "ro": "Evaluarea tulburărilor mentale"
+      },
+      {
+        "ro": "Urgențe psihiatrice"
+      },
+      {
+        "ro": "Tratament psihotrop"
+      },
+      {
+        "ro": "Consiliere psihiatrică"
+      },
+      {
+        "ro": "Stimulare magnetică transcraniană"
+      }
+    ],
+    "languages": [
+      "ro"
+    ]
+  },
+  {
+    "slug": "simonfi-kinga",
+    "name": "Dr. Simonfi Kinga",
+    "role": {
+      "ro": "Medic specialist psihiatrie pediatrică"
+    },
+    "locations": [
+      "zambilei"
+    ],
+    "photo": "/images/team/simonfi-kinga.webp",
+    "oldUrl": "/pediatru-simonfi-kinga-ro.html",
+    "bio": {
+      "ro": "În decursul activității mele, întâlnesc adesea copii și tineri care sunt anxioși, deprimați, din spectrul autismului sau decompensați, și consider că este de maximă importanță restabilirea echilibrului mental, care include cooperarea cu familia, suport psihologic și uneori tratament medicamentos.\n\nScopul meu este să ajut copiii să-și restabilească și să-și păstreze sănătatea fizică și psihică, astfel încât să se poată integra cât mai armonios în familiile lor, în comunitățile mai înguste și mai largi."
+    },
+    "specialties": [
+      {
+        "ro": "Anxietate la copii și tineri"
+      },
+      {
+        "ro": "Depresie la copii și tineri"
+      },
+      {
+        "ro": "Tulburări din spectrul autist"
+      },
+      {
+        "ro": "Colaborare cu familia"
+      },
+      {
+        "ro": "Tratament medicamentos pediatric"
+      }
+    ],
+    "languages": [
+      "ro",
+      "hu"
+    ]
+  },
+  {
+    "slug": "nistor-raluca",
+    "name": "Dr. Nistor Raluca",
+    "role": {
+      "ro": "Medic specialist psihiatrie pediatrică"
+    },
+    "locations": [
+      "zambilei"
+    ],
+    "photo": "/images/team/dr-raluca-nistor.webp",
+    "oldUrl": "/raluca-nistor-psihiatrie-pediatrica-ro.html",
+    "bio": {
+      "ro": "Mă preocupă întreg spectrul de probleme care pot să apară pe parcursul dezvoltării copiilor și adolescenților.\n\nConsider că fiecare persoană, fie copil, fie adult este unică și importantă și aduce o contribuție valoroasă în lume, indiferent de dificultățile cu care se confruntă.\n\nFiind deopotrivă psihiatru și psihoterapeut, folosesc o abordare holistică, întotdeauna individualizată, centrată atât pe nevoile pacientului, cât și ale familiei sale, pentru a descoperi împreună cele mai bune soluții."
+    },
+    "specialties": [
+      {
+        "ro": "Psihiatrie pediatrică"
+      },
+      {
+        "ro": "Dificultăți de dezvoltare la copii și adolescenți"
+      },
+      {
+        "ro": "Psihoterapie sistemică"
+      },
+      {
+        "ro": "Abordare centrată pe familie"
+      }
+    ],
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "slug": "linta-anna-boglarka",
+    "name": "Dr. Lința Anna Boglárka",
+    "role": {
+      "ro": "Medic specialist psihiatrie pediatrică"
+    },
+    "locations": [
+      "zambilei",
+      "decembrie"
+    ],
+    "photo": "/images/team/linta-anna-boglarka.webp",
+    "oldUrl": "/linta-anna-boglarka-ro.html",
+    "bio": {
+      "ro": "În profesie, m-am convins că nimic nu se compară cu recompensa zâmbetului unui copil, adolescent și al familiei acestuia atunci când planul terapeutic personalizat are succes.\n\nAbordarea integrată a celor mai noi metode terapeutice psihiatrice împreună cu psihoterapia, pasiunea, empatia și multă răbdare oferă fundamentul unui rezultat terapeutic pozitiv pe termen lung atât pentru pacienți, cât și pentru familiile lor."
+    },
+    "specialties": [
+      {
+        "ro": "Psihiatrie pediatrică"
+      },
+      {
+        "ro": "Plan terapeutic personalizat"
+      },
+      {
+        "ro": "Psihoterapie pozitivă"
+      },
+      {
+        "ro": "Terapie cognitiv-comportamentală"
+      },
+      {
+        "ro": "Sprijin pentru familie"
+      }
+    ],
+    "languages": [
+      "ro",
+      "hu",
+      "en"
+    ]
+  },
+  {
+    "slug": "cristina-szekely",
+    "name": "Dr. Cristina Szekely",
+    "role": {
+      "ro": "Medic specialist psihiatrie pediatrică"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/dr-cristina-szekely.webp",
+    "oldUrl": "/dr-cristina-szekely-ro.html",
+    "bio": {
+      "ro": "Medic specialist în psihiatrie pediatrică, cu experiență în evaluarea, diagnosticarea și sprijinirea copiilor și adolescenților care traversează dificultăți emoționale, comportamentale sau de adaptare. Activitatea mea medicală se desfășoară într-un cadru empatic, sigur și atent construit, în care atât copilul, cât și familia sunt ascultați cu blândețe, înțeleși și susținuți.\n\nAm absolvit Universitatea de Medicină și Farmacie „Iuliu Hațieganu” din Cluj-Napoca, iar ulterior mi-am continuat formarea în cadrul Clinicii de Psihiatrie Pediatrică și Toxicomanie Cluj-Napoca, parte a Spitalului Clinic de Urgență pentru Copii Cluj-Napoca. În perioada formării profesionale, am acumulat experiență clinică în psihiatrie pediatrică, inclusiv prin activitate în gardă și prin participarea la contexte medicale complexe, care necesită atenție, responsabilitate și o abordare individualizată.\n\nÎn practica medicală, ofer evaluare psihiatrică pediatrică, diagnostic și recomandări terapeutice adaptate fiecărui copil și fiecărei familii. Atunci când este necesar, tratamentul farmacologic este integrat cu grijă și responsabilitate, fiind însoțit de suport parental, consiliere și colaborare cu familia. Consider că sprijinul oferit părinților este o parte esențială a procesului terapeutic, deoarece echilibrul copilului este strâns legat de mediul emoțional și relațional în care acesta crește.\n\nSunt absolventă a programului de formare profesională de lungă durată în psihoterapie familială sistemică, avizat de Colegiul Psihologilor, în prezent cu drept de practică sub supervizare. Prin această abordare, susțin familiile în procesul de îmbunătățire a comunicării, de restabilire a echilibrului relațional și de reconstruire a încrederii, astfel încât fiecare copil să poată beneficia de un mediu cald, stabil și sigur din punct de vedere emoțional.\n\nAbordarea mea profesională se bazează pe ascultare, empatie și colaborare. Cred că fiecare copil are nevoie să fie privit dincolo de simptome, în contextul său familial, emoțional și social, iar fiecare intervenție trebuie să fie adaptată nevoilor sale reale."
+    },
+    "specialties": [
+      {
+        "ro": "Evaluare psihiatrică pediatrică"
+      },
+      {
+        "ro": "Dificultăți emoționale și comportamentale"
+      },
+      {
+        "ro": "Dificultăți de adaptare"
+      },
+      {
+        "ro": "Tratament farmacologic pediatric"
+      },
+      {
+        "ro": "Suport parental"
+      },
+      {
+        "ro": "Psihoterapie familială sistemică"
+      }
+    ],
+    "languages": [
+      "ro"
+    ]
+  },
+  {
+    "slug": "kontes-tunde-beata",
+    "name": "Köntés Tünde Beáta",
+    "role": {
+      "ro": "Psihoterapeut"
+    },
+    "locations": [
+      "zambilei"
+    ],
+    "photo": "/images/team/kontes-beata.webp",
+    "oldUrl": "/psihoterapeut-kontes-tunde-beata-ro.html",
+    "bio": {
+      "ro": "Ca psihoterapeut, conduc sesiuni individuale și de grup. Ca sesiuni de grup, aș menționa în mod special grupul de autocunoaștere și dezvoltare personală, care, prin trăirea unor experiențe catartice, ne poate ajuta să ne apropiem de procesarea problemelor noastre. Fiecare persoană este subiectivă față de sine, de aceea nimeni nu este capabil să se vadă din exterior și să-și evalueze realist propria stare psihică.\n\nPentru aceasta, este necesară o oglindă externă, în care ne putem vedea pe noi înșine fără distorsiuni și putem observa efectele comportamentului și comunicării noastre asupra celorlalți. Terapiile se concentrează pe faptul ca clientul să poată participa cu mai multă încredere, autocunoaștere și autonomie la propria sa viață.\n\nÎn munca mea, mă străduiesc să îmbunătățesc eficiența gestionării și să ajut la rezolvarea independentă a problemelor. Consider important ca în timpul întâlnirilor terapeutice, pacienții să învețe să își recunoască, să își valideze și să își exprime propriile nevoi emoționale, granițele lor și, de asemenea, să le respecte pe ale altora. Încerc să fac astfel încât fiecare partener să învețe și să facă parte din viața sa acele moduri de gândire și tehnici de gestionare a vieții care îi fac capabili să ducă o viață sănătoasă, fericită și productivă.\n\nÎn munca mea, folosesc metode diferite, personalizate, combinând elemente de terapie cognitiv-comportamentală, gândire sistemică și psihodramă.\n\nMă consider o persoană empatică, conștiincioasă, sinceră și de încredere, plină de energie și interes pentru lucruri noi. Cred că un bun psiholog este definit nu doar de cunoștințele sale profesionale, ci și de profunzimea autocunoașterii sale. Din acest motiv, pun accent continuu pe extinderea autocunoașterii mele. Cred și susțin că posibilitatea de dezvoltare este în noi, deschiderea și prezența sensibilă nu doar că dau sens vieții noastre, ci îi oferă și aripi."
+    },
+    "specialties": [
+      {
+        "ro": "Psihoterapie individuală"
+      },
+      {
+        "ro": "Grupuri de autocunoaștere și dezvoltare personală"
+      },
+      {
+        "ro": "Psihodramă"
+      },
+      {
+        "ro": "Terapie cognitiv-comportamentală"
+      },
+      {
+        "ro": "Consilierea cuplurilor"
+      },
+      {
+        "ro": "Tulburări de anxietate"
+      }
+    ],
+    "languages": [
+      "ro",
+      "hu",
+      "en"
+    ]
+  },
+  {
+    "slug": "kontos-kopal-orsolya",
+    "name": "Köntös-Kőpál Orsolya",
+    "role": {
+      "ro": "Psiholog copii"
+    },
+    "locations": [
+      "zambilei"
+    ],
+    "photo": "/images/team/kontos-kopal-orsolya.webp",
+    "oldUrl": "/psiholog-pediatric-kontos-kopal-orsolya-ro.html",
+    "bio": {
+      "ro": "Ca psiholog, îmi desfășor activitatea cu devotament și corectitudine, având mereu în centrul atenției vindecarea și dezvoltarea persoanei care mi se adresează. Prin formările mele profesionale, îmi îmbunătățesc constant cunoștințele pentru a oferi cel mai bun sprijin posibil. În cadrul întâlnirilor, creez un mediu sigur și de sprijin, care favorizează o înțelegere mai profundă și atingerea schimbărilor pozitive. Cred că munca noastră comună este un drum în care îmi asum un rol de sprijin pentru a ajuta clienții să se dezvolte.\n\nDe-a lungul carierei mele, am lucrat cu numeroși copii, adolescenți și tineri aflați în diferite situații de viață, concentrându-mă în special pe anxietate, dificultăți școlare, integrare, gestionarea conflictelor, dezvoltarea abilităților și competențelor, formarea atitudinilor, autoevaluare, acceptare de sine, autocunoaștere, probleme familiale, precum și pe gestionarea stresului."
+    },
+    "specialties": [
+      {
+        "ro": "Anxietate la copii și adolescenți"
+      },
+      {
+        "ro": "Dificultăți școlare și de integrare"
+      },
+      {
+        "ro": "Gestionarea conflictelor"
+      },
+      {
+        "ro": "Stimă și acceptare de sine"
+      },
+      {
+        "ro": "Probleme familiale"
+      },
+      {
+        "ro": "Gestionarea stresului"
+      }
+    ],
+    "languages": [
+      "hu"
+    ]
+  },
+  {
+    "slug": "farcas-sabina",
+    "name": "Farcaș Sabina",
+    "role": {
+      "ro": "Psiholog clinician"
+    },
+    "locations": [
+      "zambilei"
+    ],
+    "photo": "/images/team/sabina-farcas.webp",
+    "oldUrl": "/farcas-sabina-ro.html",
+    "bio": {
+      "ro": "Sunt pasionată de înțelegerea profundă a ființei umane și de modul în care emoțiile, gândurile, comportamentele și relațiile ne modelează viața de zi cu zi. Domeniile mele de interes includ anxietatea, depresia, tulburările de personalitate, tulburările de comportament alimentar, precum și studiul relațiilor interpersonale și al dinamicilor relaționale, cu accent pe felul în care acestea ne pot influența sănătatea mintală. Cred că în spatele fiecărei dificultăți există o poveste care merită ascultată cu atenție și înțeleasă în profunzime.\n\nÎn munca mea, creez un spațiu în care oamenii se simt primiți cu blândețe, ascultați fără grabă și însoțiți cu grijă în procesul lor personal. Îmi doresc ca fiecare persoană care pășește în cabinet să simtă că este văzută așa cum este, cu tot ce aduce cu sine, neliniști, speranțe, întrebări și dorința de a se redescoperi. Cred cu tărie că relația terapeutică poate deveni un loc de siguranță în care îți poți explora emoțiile și poți învăța să le gestionezi într-un mod care îți susține creșterea.\n\nDe asemenea, armonia dintre corp și minte este pentru mine o temelie a sănătății. Când ne îngrijim corpul, dezvoltăm resurse pentru echilibru emoțional, iar când cultivăm liniștea interioară, luăm decizii mai bune pentru binele nostru fizic. Este un dialog constant între ceea ce simțim, ceea ce gândim și ceea ce facem, un echilibru care se construiește în timp și care ne susține în momentele de provocare.\n\nAm ales psihologia din dorința de a înțelege complexitatea psihicului și de a fi alături de oameni atunci când își caută sensul sau își doresc schimbarea. Cred că sănătatea mintală nu este doar absența problemelor, ci capacitatea de a trăi cu autenticitate, de a construi relații care ne hrănesc și de a găsi echilibrul între nevoile noastre și realitatea în care trăim."
+    },
+    "specialties": [
+      {
+        "ro": "Anxietate"
+      },
+      {
+        "ro": "Depresie"
+      },
+      {
+        "ro": "Tulburări de personalitate"
+      },
+      {
+        "ro": "Tulburări de comportament alimentar"
+      },
+      {
+        "ro": "Relații interpersonale"
+      },
+      {
+        "ro": "Terapie cognitiv-comportamentală"
+      }
+    ],
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "slug": "laszlo-boglarka",
+    "name": "László Boglárka",
+    "role": {
+      "ro": "Psiholog clinician"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/laszlo-boglarka.webp",
+    "oldUrl": "/laszlo-boglarka-ro.html",
+    "bio": {
+      "ro": "Psiholog clinician pentru copii, psihoterapeut integrativ în formare pentru copii și adolescenți, consilier în carieră.\n\nLegătura mea cu copiii s-a format încă din liceu, când, în cadrul taberelor și excursiilor pentru copii, am fost profund impresionată de creativitatea și sufletul lor pur. Aceste experiențe m-au determinat să devin psiholog pentru copii și să contribui la dezvoltarea sănătoasă a generației viitoare.\n\nDomeniul meu de specialitate este deosebit prin faptul că îmi oferă ocazia de a lucra simultan cu copii, adolescenți și, prin intermediul părinților și aparținătorilor, cu adulți. Cred în colaborarea eficientă dintre terapeut, părinte și copil, bazată pe respect și cooperare.\n\nCa psiholog clinician, mă ocup de evaluare și diagnostic, dar ofer și sprijin în gestionarea blocajelor de dezvoltare și a situațiilor de criză, precum și consiliere parentală și de carieră. În practica mea profesională acord o atenție deosebită jocului și aplicării unor metode moderne, validate științific."
+    },
+    "specialties": [
+      {
+        "ro": "Evaluare și diagnostic psihologic la copii"
+      },
+      {
+        "ro": "Blocaje de dezvoltare"
+      },
+      {
+        "ro": "Intervenție în situații de criză"
+      },
+      {
+        "ro": "Consiliere parentală"
+      },
+      {
+        "ro": "Consiliere în carieră"
+      },
+      {
+        "ro": "Psihoterapie integrativă pentru copii și adolescenți"
+      }
+    ],
+    "languages": [
+      "ro",
+      "hu",
+      "en"
+    ]
+  },
+  {
+    "slug": "laura-barariu",
+    "name": "Laura Barariu",
+    "role": {
+      "ro": "Psiholog clinician, psihoterapeut"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/laura-barariu.webp",
+    "oldUrl": "/laura-barariu-ro.html",
+    "bio": {
+      "ro": "Sunt psiholog clinician și psihoterapeut cognitiv-comportamental în supervizare, cu experiență în lucrul cu copii, adolescenți și adulți. Ofer sprijin persoanelor care se confruntă cu anxietate, depresie, dificultăți emoționale și relaționale, stimă de sine scăzută sau perioade de blocaj. De asemenea, lucrez cu copii și adolescenți cu tulburări de neurodezvoltare, precum ADHD, TSA și întârzieri în dezvoltare, într-un cadru sigur, empatic și orientat spre dezvoltare personală și funcționalitate.\n\nConsider că fiecare persoană are resurse interioare valoroase, chiar și în perioade dificile. Obiectivul meu este să sprijin oamenii în descoperirea și utilizarea acestor resurse, pentru a construi o viață mai echilibrată și funcțională."
+    },
+    "specialties": [
+      {
+        "ro": "Anxietate și depresie"
+      },
+      {
+        "ro": "Stimă de sine scăzută"
+      },
+      {
+        "ro": "ADHD și TSA la copii și adolescenți"
+      },
+      {
+        "ro": "Întârzieri în dezvoltare"
+      },
+      {
+        "ro": "Evaluări psihologice pentru CES/CJRAE și grad de handicap"
+      },
+      {
+        "ro": "Evaluarea nivelului cognitiv (IQ)"
+      }
+    ],
+    "languages": [
+      "ro"
+    ]
+  },
+  {
+    "slug": "vekony-henrietta-eva",
+    "name": "Vékony Henrietta-Éva",
+    "role": {
+      "ro": "Psiholog clinician"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/vekony-henrietta-eva.webp",
+    "oldUrl": "/vekony-henrietta-eva-ro.html",
+    "bio": {
+      "ro": "Psiholog clinician, cu formare în psihoterapie și orientare cognitiv-comportamentală. Lucrez cu copii, adolescenți și adulți tineri, oferind evaluare psihologică, consiliere și intervenție psihologică.\n\nMi-am finalizat studiile la Universitatea Babeș–Bolyai, unde am absolvit programul de licență în Psihologie, urmat de programul de master în Psihologie clinică, consiliere psihologică și psihoterapie. Mi-am completat formarea profesională prin programe de lungă durată în consiliere bazată pe terapie cognitivă și comportamentală, precum și în psihoterapie cognitiv-comportamentală. Dețin drept de liberă practică în specialitatea psihologie clinică, respectiv psihoterapie, și am urmat, de asemenea, formare profesională în analiza comportamentală aplicată (ABA).\n\nÎn activitatea mea profesională mă ocup de evaluarea psihologică a copiilor și tinerilor, explorarea dificultăților emoționale și comportamentale, precum și de evaluarea psihologică în situațiile în care există suspiciunea de ADHD sau tulburare de spectru autist. În cadrul intervențiilor psihologice utilizez, printre altele, psihoeducație, strategii de reglare emoțională și coping, dezvoltarea abilităților de rezolvare a problemelor și tehnici cognitiv-comportamentale.\n\nÎn relația cu persoanele care apelează la mine, consider esențială crearea unui cadru sigur, bazat pe acceptare și încredere. Procesul psihologic este adaptat nevoilor individuale, situației de viață, gândurilor și emoțiilor fiecărei persoane. În lucrul cu copiii și adolescenții, colaborarea cu părinții reprezintă, de asemenea, o parte importantă a procesului.\n\nAbordarea cognitiv-comportamentală are un rol central în activitatea mea și urmărește înțelegerea relației dintre gânduri, emoții și comportamente, precum și identificarea unor modalități practice de schimbare. Consider importantă dezvoltarea profesională continuă și aprofundarea mai multor perspective terapeutice, pentru ca intervenția să poată fi adaptată cât mai precis nevoilor fiecărei persoane."
+    },
+    "specialties": [
+      {
+        "ro": "Evaluare psihologică la copii și tineri"
+      },
+      {
+        "ro": "Evaluare în caz de suspiciune de ADHD și TSA"
+      },
+      {
+        "ro": "Dificultăți emoționale și comportamentale"
+      },
+      {
+        "ro": "Reglare emoțională și coping"
+      },
+      {
+        "ro": "Consiliere parentală"
+      },
+      {
+        "ro": "Analiză comportamentală aplicată (ABA)"
+      }
+    ],
+    "languages": [
+      "ro",
+      "hu",
+      "en"
+    ]
+  },
+  {
+    "slug": "fodor-noemi",
+    "name": "Fodor Noémi",
+    "role": {
+      "ro": "Psiholog clinician, psihoterapeut, logoped"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/tuzes-boloni-noemi.webp",
+    "oldUrl": "/fodor-noemi-ro.html",
+    "bio": {
+      "ro": "În calitate de psiholog, sunt angajat și conștiincios în eforturile mele de a utiliza cunoștințele obținute în timpul formării mele profesionale în beneficiul recuperării și dezvoltării pacientului, oferind sprijin, înțelegere și, mai presus de toate, un mediu sigur.\n\nÎn calitate de logoped, obiectivul meu principal este să ofer copiilor cu care lucrez un mediu de încredere, inspirațional și pozitiv, în care învățarea este un joc și care îi încurajează să își descopere potențialul în fiecare zi."
+    },
+    "specialties": [
+      {
+        "ro": "Consiliere psihologică"
+      },
+      {
+        "ro": "Psihoterapie cognitiv-comportamentală"
+      },
+      {
+        "ro": "Logopedie pentru copii"
+      },
+      {
+        "ro": "Copii cu dezvoltare atipică"
+      }
+    ],
+    "languages": [
+      "ro",
+      "hu",
+      "en"
+    ]
+  },
+  {
+    "slug": "halmagyi-eniko",
+    "name": "Halmágyi Enikő Zsuzsa",
+    "role": {
+      "ro": "Logoped"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/halmagyi-eniko.webp",
+    "oldUrl": "/logoped-halmagyi-eniko-ro.html",
+    "bio": {
+      "ro": "Cred că, în interesul copilului, cu expertiză, colaborare și iubire, putem muta munții din loc. De aceea, îmi pun toate cunoștințele, experiența dobândită ca specialist și ca părinte în slujba acestui scop.\n\nÎn viața de zi cu zi, lucrez ca logoped cu copii, și simt că reușesc să găsesc repede o legătură cu ei, astfel încât timpul petrecut împreună este plăcut. Scopul meu este ca dezvoltarea copiilor care vin la mine să fie eficientă, dar și distractivă.\n\nPrincipiul meu este că fiecare copil are nevoi unice și trebuie să găsim drumul către ei, să descoperim punctele lor forte, pentru că astfel putem obține o dezvoltare semnificativă."
+    },
+    "specialties": [
+      {
+        "ro": "Logopedie pentru copii"
+      },
+      {
+        "ro": "Tulburări de limbaj"
+      },
+      {
+        "ro": "Dezvoltare prin joc"
+      }
+    ],
+    "languages": [
+      "ro"
+    ]
+  },
+  {
+    "slug": "joo-anita",
+    "name": "Joó Anita",
+    "role": {
+      "ro": "Logoped"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/joo-anita.webp",
+    "oldUrl": "/joo-anita-ro.html",
+    "bio": {
+      "ro": "Psihopedagog, logoped.\n\nAm absolvit Facultatea de Psihologie și Științele Educației din cadrul Universității Babeș-Bolyai, specializarea Psihopedagogie.\n\nAm avut mereu o legătură strânsă cu copiii, iar anii petrecuți în creșă și grădiniță mi-au întărit convingerea că munca alături de cei mici este vocația mea. Pentru mine este esențial ca în timpul intervenției logopedice copiii să progreseze, dar în același timp procesul să se desfășoare într-un mod ludic și plăcut."
+    },
+    "specialties": [
+      {
+        "ro": "Logopedie pentru copii"
+      },
+      {
+        "ro": "Intervenție logopedică prin joc"
+      },
+      {
+        "ro": "Evaluarea dezvoltării timpurii"
+      }
+    ],
+    "languages": [
+      "ro",
+      "hu"
+    ]
+  },
+  {
+    "slug": "bunduc-nicoleta",
+    "name": "Bunduc Nicoleta",
+    "role": {
+      "ro": "Logoped"
+    },
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/buduc-nicoleta.webp",
+    "oldUrl": "/bunduc-nicoleta-ro.html",
+    "bio": {
+      "ro": "Profesor logoped, cu o experiență de peste 20 de ani în domeniul terapiei tulburărilor de limbaj, absolventă a Facultății de Psihologie și Științele Educației, Cluj-Napoca (1997).\n\nLucrez ca logoped în cadrul Școlii Gimnaziale Speciale Transilvania, Baciu, începând din anul 2001, până în prezent.\n\nAm lucrat de-a lungul timpului cu copii având o mare varietate de tulburări și sindroame (dislalie, disartrie, dislexie, disgrafie, tulburări din spectrul autist - TSA etc). De asemenea, am colaborat cu pacienți adulți care au suferit accidente vasculare cerebrale (AVC), cu afazie, disartrie și alte probleme de comunicare.\n\nRealizez planuri de tratament individualizat și urmăresc evoluția fiecărui pacient. Consilierea și sprijinirea familiilor pacienților în gestionarea și înțelegerea tulburărilor de comunicare reprezintă obiective permanente în abordarea fiecărui caz.\n\nPeriodic, particip la numeroase conferințe și evenimente de formare profesională pentru a fi la curent cu cele mai recente practici din domeniul patologiei vorbirii."
+    },
+    "specialties": [
+      {
+        "ro": "Dislalie și disartrie"
+      },
+      {
+        "ro": "Dislexie și disgrafie"
+      },
+      {
+        "ro": "Logopedie în TSA"
+      },
+      {
+        "ro": "Afazie după AVC la adulți"
+      },
+      {
+        "ro": "Comunicare augmentativă și alternativă (AAC)"
+      },
+      {
+        "ro": "Consilierea familiei"
+      }
+    ],
+    "languages": [
+      "ro"
+    ]
+  }
+]
