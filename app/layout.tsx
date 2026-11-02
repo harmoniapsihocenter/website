@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ro" className={`${montserrat.variable} antialiased`} suppressHydrationWarning>
+    <html lang="ro" data-scroll-behavior="smooth" className={`${montserrat.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available before paint so GSAP start states can be set in CSS (see globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
