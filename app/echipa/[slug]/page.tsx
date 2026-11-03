@@ -92,7 +92,7 @@ export default async function ProfilePage({ params }: PageProps<"/echipa/[slug]"
             </dl>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-              <ButtonLink href={site.bookingHref}>Programează-te</ButtonLink>
+              <ButtonLink href={`${site.bookingHref}?specialist=${p.slug}`}>Programează-te</ButtonLink>
               <a href={`tel:${phone.phone}`} className="inline-flex min-h-11 items-center text-sm font-semibold hover:text-olive">
                 sau sunați la {phone.phoneDisplay}
               </a>
@@ -103,7 +103,7 @@ export default async function ProfilePage({ params }: PageProps<"/echipa/[slug]"
                 <h2 className="text-xl font-semibold tracking-tight">Arii de expertiză</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {p.specialties.map((s) => (
-                    <li key={t(s)} className="border border-olive/30 bg-white px-3 py-2 text-sm font-medium text-olive-900">
+                    <li key={t(s)} className="rounded-xl border border-olive/30 bg-white px-3 py-2 text-sm font-medium text-olive-900">
                       {t(s)}
                     </li>
                   ))}

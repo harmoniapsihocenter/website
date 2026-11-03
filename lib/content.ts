@@ -50,6 +50,8 @@ export type Service = {
   steps: Localized[];
   priceIds: string[];
   team: string[];
+  /** Bookable online (booking page location step). */
+  online?: boolean;
 };
 
 export type PriceCategory = "psihiatrie" | "psihoterapie" | "psihologie" | "logopedie" | "acte";

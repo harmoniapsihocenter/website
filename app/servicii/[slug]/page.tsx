@@ -44,7 +44,7 @@ export default async function ServicePage({ params }: PageProps<"/servicii/[slug
         image={s.image}
         imageAlt={t(s.imageAlt)}
       >
-        <ButtonLink href={site.bookingHref}>Programează-te</ButtonLink>
+        <ButtonLink href={`${site.bookingHref}?serviciu=${s.slug}`}>Programează-te</ButtonLink>
         <ButtonLink href="#preturi" variant="secondary">
           Vezi prețurile
         </ButtonLink>

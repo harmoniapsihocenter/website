@@ -46,6 +46,23 @@ html {
   }
 }
 
+/* Booking steps (components/programare/booking-flow.tsx): cards slide to their new place and resize;
+   the snapshots are pinned top-left instead of stretched, and clipped to the card while it grows/shrinks. */
+::view-transition-group(.step) {
+  overflow: clip;
+  border-radius: 1rem;
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-soft);
+}
+::view-transition-old(.step),
+::view-transition-new(.step) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+  animation-duration: 0.3s;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);

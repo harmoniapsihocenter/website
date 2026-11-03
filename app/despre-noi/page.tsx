@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Certificate, ChatsCircle, Eye, Handshake } from "@phosphor-icons/react/ssr";
 import { locations, site, team } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
 import { Locations } from "@/components/home/locations";
@@ -19,7 +20,12 @@ const story = [
   "În ultimii ani, am reușit să creăm un centru de igienă mentală prietenos, în care pacienții adulți și copii sunt bineveniți. Experții noștri sunt medici de încredere, cu experiență, care au cunoștințele și tehnicile necesare pentru a ajuta pacienții noștri să se recupereze eficient.",
 ];
 
-const values = ["Transparență", "Onestitate", "Încredere", "Expertiză"];
+const values = [
+  { Icon: Eye, title: "Transparență", text: "Vă explicăm clar diagnosticul, opțiunile de tratament și costurile, înainte de orice decizie." },
+  { Icon: ChatsCircle, title: "Onestitate", text: "Vă spunem deschis ce putem face pentru dumneavoastră și când este nevoie de un alt specialist." },
+  { Icon: Handshake, title: "Încredere", text: "Tot ce discutăm rămâne între noi, în condiții de strictă confidențialitate." },
+  { Icon: Certificate, title: "Expertiză", text: "Specialiști calificați și autorizați, cu experiență în psihiatrie, psihologie și logopedie." },
+];
 
 // Ported from the old informatii-harmonia-psihocenter.html
 const approach = [
@@ -92,20 +98,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values: typographic, full bleed. */}
+      {/* Values: icon cards on the dark band. */}
       <section className="bg-olive-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <h2 data-reveal className="max-w-xl text-base leading-relaxed text-lime-100/90 sm:text-lg">
+          <h2 data-reveal className="max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Valorile cu care vă așteptăm la Harmonia Psihocenter
           </h2>
-          <ul className="mt-8 grid border-t border-white/20 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v) => (
-              <li
-                key={v}
-                data-reveal
-                className="border-b border-white/20 py-6 text-3xl font-semibold tracking-tight text-lime sm:text-4xl lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0"
-              >
-                {v}
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-6">
+            {values.map(({ Icon, title, text }) => (
+              <li key={title} data-reveal className="flex flex-col rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 lg:p-8">
+                <span className="grid size-12 place-items-center rounded-full bg-lime text-olive-900">
+                  <Icon size={24} aria-hidden />
+                </span>
+                <h3 className="mt-8 text-2xl font-semibold tracking-tight text-lime">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/75">{text}</p>
               </li>
             ))}
           </ul>

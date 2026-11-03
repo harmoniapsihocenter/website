@@ -19,7 +19,8 @@
       { "ro": "Control la 30 de zile (30 de minute) pentru a urmări evoluția și a ajusta tratamentul." }
     ],
     "priceIds": ["consult-psihiatric", "control-psihiatric", "domiciliu-cluj", "adeverinta-medicala"],
-    "team": ["vaida-ildiko", "ioana-sabaciag", "crecan-suciu-bianca"]
+    "team": ["vaida-ildiko", "ioana-sabaciag", "crecan-suciu-bianca"],
+    "online": true
   },
   {
     "slug": "psihiatrie-pediatrica",
@@ -62,7 +63,8 @@
       { "ro": "Discutarea rezultatelor și predarea raportului scris." }
     ],
     "priceIds": ["examen-psihologic", "certificat-a5", "referat-medical"],
-    "team": ["kontos-kopal-orsolya", "farcas-sabina", "laszlo-boglarka", "laura-barariu", "vekony-henrietta-eva", "fodor-noemi"]
+    "team": ["kontos-kopal-orsolya", "farcas-sabina", "laszlo-boglarka", "laura-barariu", "vekony-henrietta-eva", "fodor-noemi"],
+    "online": true
   },
   {
     "slug": "psihoterapie",
@@ -84,7 +86,8 @@
       { "ro": "Evaluăm periodic progresul și adaptăm ritmul întâlnirilor." }
     ],
     "priceIds": ["psihoterapie", "psihoterapie-online", "psihoterapie-engleza", "psihoterapie-copii"],
-    "team": ["kontes-tunde-beata", "laura-barariu", "fodor-noemi"]
+    "team": ["kontes-tunde-beata", "laura-barariu", "fodor-noemi"],
+    "online": true
   },
   {
     "slug": "logopedie",
@@ -127,6 +130,7 @@
       { "ro": "Continuăm cu controale sau ședințe, acasă, online sau la cabinet." }
     ],
     "priceIds": ["domiciliu-cluj", "domiciliu-judet", "psihoterapie-online"],
-    "team": ["vaida-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "kontes-tunde-beata"]
+    "team": ["vaida-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "kontes-tunde-beata"],
+    "online": true
   }
 ]

@@ -46,3 +46,6 @@ next-env.d.ts
 
 # local tools (Real-ESRGAN binary)
 /.tools/
+
+# brainstorm companion
+/.superpowers/

@@ -113,7 +113,9 @@ export function Cas() {
             ))}
           </ol>
           <div data-reveal className="mt-10 pl-[4.25rem] sm:pl-[4.5rem]">
-            <ButtonLink href="/cas">Detalii despre CAS</ButtonLink>
+            <ButtonLink href="/cas">
+              Află mai multe<span className="sr-only"> despre CAS</span>
+            </ButtonLink>
           </div>
         </div>
       </div>

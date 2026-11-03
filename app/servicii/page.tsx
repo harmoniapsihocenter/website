@@ -68,13 +68,16 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
-              <Link
-                href={`/servicii/${s.slug}`}
-                className="group mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
-              >
-                Detalii despre {t(s.title).toLowerCase()}
-                <ArrowRight size={14} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
-              </Link>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <ButtonLink href={`${site.bookingHref}?serviciu=${s.slug}`}>Programează-te</ButtonLink>
+                <Link
+                  href={`/servicii/${s.slug}`}
+                  className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
+                >
+                  Află mai multe<span className="sr-only"> despre {t(s.title).toLowerCase()}</span>
+                  <ArrowRight size={14} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </article>
         ))}
