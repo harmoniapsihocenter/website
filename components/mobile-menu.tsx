@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { List, Phone, X } from "@phosphor-icons/react";
-import { ButtonLink } from "./ui";
 
 type Item = { href: string; label: string };
 
@@ -32,7 +32,11 @@ export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: 
         onClick={close}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-paper p-0 text-ink"
       >
-        <div className="flex h-16 items-center justify-end px-4 sm:px-6">
+        {/* Same bar as the header, so the logo doesn't move when the menu opens. */}
+        <div className="flex h-16 items-center justify-between px-4 sm:px-6">
+          <Link href="/" aria-label="Harmonia Psihocenter, pagina principală" className="shrink-0">
+            <Image src="/brand/logo.svg" alt="" width={881} height={171} className="h-8 w-auto" unoptimized />
+          </Link>
           <button
             type="button"
             popoverTarget="meniu"
@@ -45,29 +49,31 @@ export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: 
         </div>
         <nav aria-label="Mobil" className="px-6 pt-4">
           <ul className="space-y-1">
-            <li>
+            <li data-menu-item style={{ "--i": 0 } as React.CSSProperties}>
               <Link href="/" className="block py-3 text-3xl font-medium tracking-tight">
                 Acasă
               </Link>
             </li>
-            {nav.map((n) => (
-              <li key={n.href}>
+            {nav.map((n, i) => (
+              <li key={n.href} data-menu-item style={{ "--i": i + 1 } as React.CSSProperties}>
                 <Link href={n.href} className="block py-3 text-3xl font-medium tracking-tight">
                   {n.label}
                 </Link>
               </li>
             ))}
+            <li data-menu-item style={{ "--i": nav.length + 1 } as React.CSSProperties}>
+              <Link href={bookingHref} className="block py-3 text-3xl font-semibold tracking-tight text-olive">
+                Programează-te
+              </Link>
+            </li>
           </ul>
-          <div className="mt-10 space-y-3 border-t border-olive/15 pt-8">
+          <div data-menu-item style={{ "--i": nav.length + 2 } as React.CSSProperties} className="mt-10 space-y-3 border-t border-olive/15 pt-8">
             {phones.map((p) => (
               <a key={p.href} href={p.href} className="flex items-center gap-3 text-lg font-semibold">
                 <Phone size={20} weight="duotone" className="text-olive" aria-hidden />
                 {p.label}
               </a>
             ))}
-            <div className="pt-5">
-              <ButtonLink href={bookingHref}>Programează-te</ButtonLink>
-            </div>
           </div>
         </nav>
       </div>

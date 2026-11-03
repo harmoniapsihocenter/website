@@ -4,7 +4,7 @@ import { locations, site } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
 import { LocationCard } from "@/components/location-card";
 import { Eyebrow } from "@/components/ui";
-import { Consent, Field, SubmitButton, TextArea } from "@/components/form";
+import { ContactForm } from "@/components/contact-form";
 import { PageMotion } from "@/components/motion";
 
 // Ported from the old contact-harmonia-psihocenter.html
@@ -75,18 +75,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* ponytail: no action yet — design only; wire a Server Action + email provider when the contact flow is built. */}
-          <form data-reveal className="grid gap-5 rounded-3xl bg-white p-6 shadow-soft sm:grid-cols-2 sm:p-10 lg:col-span-8">
-            <Field label="Nume" name="name" autoComplete="name" required />
-            <Field label="Telefon" name="phone" type="tel" autoComplete="tel" required />
-            <Field label="Email" name="email" type="email" autoComplete="email" className="sm:col-span-2" required />
-            <Field label="Subiect" name="subject" className="sm:col-span-2" />
-            <TextArea label="Mesaj" name="message" className="sm:col-span-2" required />
-            <div className="flex flex-col gap-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-              <Consent />
-              <SubmitButton>Trimite mesajul</SubmitButton>
-            </div>
-          </form>
+          <ContactForm />
         </div>
       </section>
       <PageMotion />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "@phosphor-icons/react/ssr";
 import { conditions, services, site, t } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
@@ -43,17 +44,22 @@ export default function ServicesPage() {
             <Link
               href={`/servicii/${s.slug}`}
               data-reveal
-              className={`group relative block overflow-hidden lg:col-span-7 ${i % 2 ? "lg:order-last" : ""}`}
+              className={`group relative block lg:col-span-7 ${i % 2 ? "lg:order-last" : ""}`}
             >
-              <Image
-                src={s.image}
-                alt={t(s.imageAlt)}
-                width={1272}
-                height={848}
-                sizes="(min-width: 1024px) 700px, 100vw"
-                className="aspect-[3/2] w-full object-cover transition duration-700 ease-soft group-hover:scale-[1.03]"
-              />
-              <span className="absolute top-0 right-0 grid size-12 place-items-center bg-paper text-olive-900 transition-colors group-hover:bg-lime">
+              {/* Same name as the PageHero photo on /servicii/[slug]: the photo morphs into the hero on click. */}
+              <ViewTransition name={`service-${s.slug}`} share="morph" default="none">
+                <div className="overflow-hidden rounded-3xl">
+                  <Image
+                    src={s.image}
+                    alt={t(s.imageAlt)}
+                    width={1272}
+                    height={848}
+                    sizes="(min-width: 1024px) 700px, 100vw"
+                    className="aspect-[3/2] w-full object-cover transition duration-700 ease-soft group-hover:scale-[1.03]"
+                  />
+                </div>
+              </ViewTransition>
+              <span className="absolute top-4 right-4 grid size-12 place-items-center rounded-full bg-paper text-olive-900 transition-colors group-hover:bg-lime">
                 <ArrowUpRight size={20} aria-hidden />
               </span>
             </Link>

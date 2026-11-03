@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { CaretRight } from "@phosphor-icons/react/ssr";
 
 type Crumb = { href: string; label: string };
@@ -11,6 +12,7 @@ export function PageHero({
   crumbs = [],
   image,
   imageAlt = "",
+  imageTransition,
   children,
 }: {
   title: string;
@@ -18,6 +20,8 @@ export function PageHero({
   crumbs?: Crumb[];
   image?: string;
   imageAlt?: string;
+  /** View-transition name shared with a thumbnail on the previous page (e.g. `service-<slug>`), so it morphs in. */
+  imageTransition?: string;
   children?: React.ReactNode;
 }) {
   return (
@@ -51,17 +55,19 @@ export function PageHero({
       </div>
 
       {image && (
-        <div className="mt-10 overflow-hidden rounded-3xl lg:mt-14">
-          <Image
-            src={image}
-            alt={imageAlt}
-            width={1272}
-            height={848}
-            preload
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]"
-          />
-        </div>
+        <ViewTransition name={imageTransition} share={imageTransition ? "morph" : undefined} default="none">
+          <div className="mt-10 overflow-hidden rounded-3xl lg:mt-14">
+            <Image
+              src={image}
+              alt={imageAlt}
+              width={1272}
+              height={848}
+              preload
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]"
+            />
+          </div>
+        </ViewTransition>
       )}
     </section>
   );

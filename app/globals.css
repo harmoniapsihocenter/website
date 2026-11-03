@@ -46,6 +46,118 @@ html {
   }
 }
 
+/* Mobile menu (components/mobile-menu.tsx): native popover drops down like a curtain (clip-path, so the page
+   never shows through), links follow one by one (--i). Closing rolls it back up (display/overlay allow-discrete). */
+@media (prefers-reduced-motion: no-preference) {
+  #meniu {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.5s var(--ease-soft),
+      display 0.5s allow-discrete,
+      overlay 0.5s allow-discrete;
+  }
+  #meniu:popover-open {
+    clip-path: inset(0);
+  }
+  @starting-style {
+    #meniu:popover-open {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+  #meniu:popover-open [data-menu-item] {
+    animation: menu-item 0.6s var(--ease-soft) calc(0.08s + var(--i, 0) * 0.05s) both;
+  }
+}
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+/* Thank-you screen (components/thank-you.tsx). Visible by default; motion only when the user allows it.
+   Stagger comes from --d on each element. */
+:root:has(dialog.ty[open]) {
+  overflow: hidden;
+}
+.ty-ripple {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ty-glow {
+    animation: ty-fade 1.2s var(--ease-soft) both;
+  }
+  .ty-pop {
+    animation: ty-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .ty-draw {
+    stroke-dasharray: 1;
+    animation: ty-draw 0.6s var(--ease-soft) calc(0.2s + var(--d, 0s)) both;
+  }
+  .ty-ripple {
+    animation: ty-ripple 1.6s var(--ease-soft) calc(0.35s + var(--d, 0s)) both;
+  }
+  .ty-up {
+    animation: ty-up 0.8s var(--ease-soft) var(--d, 0s) both;
+  }
+  .ty-sway {
+    animation: ty-sway 1.6s var(--ease-soft) calc(0.3s + var(--d, 0s)) both;
+  }
+}
+@keyframes ty-fade {
+  from { opacity: 0; }
+}
+@keyframes ty-pop {
+  from { opacity: 0; transform: scale(0.5); }
+}
+@keyframes ty-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ty-ripple {
+  from { opacity: 0.55; transform: scale(0.9); }
+  to { opacity: 0; transform: scale(2.3); }
+}
+@keyframes ty-up {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes ty-sway {
+  from { opacity: 0; translate: 0 24px; scale: 0.92; }
+}
+
+/* Page navigations (React <ViewTransition>): a service photo morphs into the service page hero
+   (share="morph"); snapshots crop like the image itself instead of stretching between aspect ratios. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-soft);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The two crops (3:2 thumbnail, wide hero) crossfade mid-flight; a light blur hides the double image. */
+::view-transition-image-pair(.morph) {
+  animation: morph-blur 0.55s var(--ease-soft);
+}
+@keyframes morph-blur {
+  35% {
+    filter: blur(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 /* Booking steps (components/programare/booking-flow.tsx): cards slide to their new place and resize;
    the snapshots are pinned top-left instead of stretched, and clipped to the card while it grows/shrinks. */
 ::view-transition-group(.step) {

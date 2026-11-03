@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { CaretLeft, CaretRight, Check, CheckCircle, Users } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight, Check, Users } from "@phosphor-icons/react";
 import { Consent, Field, SubmitButton, TextArea } from "@/components/form";
+import { ThankYou } from "@/components/thank-you";
 
 export type ServiceOption = { value: string; label: string; team: string[]; online: boolean };
 export type Person = { slug: string; name: string; role: string; photo: string; locations: string[] };
@@ -158,170 +159,162 @@ export function BookingFlow({
     details: null,
   };
 
-  if (sent) {
-    return (
-      <div className="rounded-3xl bg-white p-6 shadow-soft sm:p-10" role="status">
-        <CheckCircle size={48} weight="duotone" className="text-olive" aria-hidden />
-        <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">Cererea a fost trimisă</h2>
-        <p className="mt-3 max-w-prose leading-relaxed text-ink-soft">
-          Mulțumim! Recepția verifică disponibilitatea și vă contactează pentru a confirma programarea.
-        </p>
-        <dl className="mt-8 grid gap-4 border-t border-ink/15 pt-6 sm:grid-cols-2">
-          {order.slice(0, 4).map((step) => (
-            <div key={step}>
-              <dt className="text-xs font-semibold tracking-wide text-ink-soft uppercase">{titles[step]}</dt>
-              <dd className="mt-1 font-semibold">{summary[step]}</dd>
-            </div>
-          ))}
-        </dl>
-        <button
-          type="button"
-          onClick={() => {
+  return (
+    <>
+      {sent && (
+        <ThankYou
+          title="Cererea a fost trimisă"
+          text="Recepția verifică disponibilitatea și vă contactează pentru a confirma programarea."
+          closeLabel="Programare nouă"
+          onClose={() => {
             setSent(false);
             choose({ service: null, specialist: null });
           }}
-          className="mt-8 inline-flex min-h-11 items-center text-sm font-semibold text-olive underline-offset-4 hover:underline"
         >
-          Programare nouă
-        </button>
-      </div>
-    );
-  }
+          <dl className="grid gap-4 rounded-2xl bg-white p-5 text-left shadow-soft sm:grid-cols-2 sm:p-6">
+            {order.slice(0, 4).map((step) => (
+              <div key={step}>
+                <dt className="text-xs font-semibold tracking-wide text-ink-soft uppercase">{titles[step]}</dt>
+                <dd className="mt-1 font-semibold first-letter:uppercase">{summary[step]}</dd>
+              </div>
+            ))}
+          </dl>
+        </ThankYou>
+      )}
+      <ul className="space-y-3">
+        {[open, ...order.filter((x) => x !== open)].map((step) => {
+          const n = order.indexOf(step) + 1;
+          if (step !== open) {
+            const value = summary[step];
+            return value ? (
+              <li key={step} style={vt(step)} className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3 shadow-soft [view-transition-class:step] sm:px-6">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime-100 text-olive">
+                  <Check size={16} weight="bold" aria-label={`Pasul ${n}, completat`} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold tracking-wide text-ink-soft uppercase">{titles[step]}</span>
+                  <span className="block font-semibold text-pretty first-letter:uppercase">{value}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => animate(() => setOpen(step))}
+                  className="min-h-11 shrink-0 px-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
+                >
+                  Modifică<span className="sr-only"> {titles[step].toLowerCase()}</span>
+                </button>
+              </li>
+            ) : (
+              <li key={step} style={vt(step)} className="flex min-h-16 items-center gap-4 rounded-2xl border border-dashed border-ink/20 px-4 text-ink-soft [view-transition-class:step] sm:px-6">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/20 text-sm tabular-nums">{n}</span>
+                <span className="font-semibold">{titles[step]}</span>
+              </li>
+            );
+          }
 
-  return (
-    <ul className="space-y-3">
-      {[open, ...order.filter((x) => x !== open)].map((step) => {
-        const n = order.indexOf(step) + 1;
-        if (step !== open) {
-          const value = summary[step];
-          return value ? (
-            <li key={step} style={vt(step)} className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3 shadow-soft [view-transition-class:step] sm:px-6">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime-100 text-olive">
-                <Check size={16} weight="bold" aria-label={`Pasul ${n}, completat`} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold tracking-wide text-ink-soft uppercase">{titles[step]}</span>
-                <span className="block font-semibold text-pretty first-letter:uppercase">{value}</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => animate(() => setOpen(step))}
-                className="min-h-11 shrink-0 px-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
-              >
-                Modifică<span className="sr-only"> {titles[step].toLowerCase()}</span>
-              </button>
-            </li>
-          ) : (
-            <li key={step} style={vt(step)} className="flex min-h-16 items-center gap-4 rounded-2xl border border-dashed border-ink/20 px-4 text-ink-soft [view-transition-class:step] sm:px-6">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/20 text-sm tabular-nums">{n}</span>
-              <span className="font-semibold">{titles[step]}</span>
-            </li>
-          );
-        }
+          return (
+            <li key={step} style={vt(step)} className="rounded-3xl border-2 border-olive bg-white p-5 [view-transition-class:step] sm:p-8">
+              <h2 ref={heading} tabIndex={-1} className="flex items-center gap-4 text-xl font-semibold tracking-tight outline-none">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-olive text-sm text-white tabular-nums">{n}</span>
+                {titles[step]}
+              </h2>
+              <div className="mt-6">
+                {step === "service" && (
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {services
+                      .filter((o) => order[0] === "service" || !s.specialist || s.specialist === ANY || o.team.includes(s.specialist))
+                      .map((o) => (
+                        <li key={o.value}>
+                          <button type="button" aria-pressed={s.service === o.value} onClick={() => choose({ service: o.value })} className={`${tile} min-h-14 px-4 py-3 text-sm font-semibold`}>
+                            {o.label}
+                          </button>
+                        </li>
+                      ))}
+                  </ul>
+                )}
 
-        return (
-          <li key={step} style={vt(step)} className="rounded-3xl border-2 border-olive bg-white p-5 [view-transition-class:step] sm:p-8">
-            <h2 ref={heading} tabIndex={-1} className="flex items-center gap-4 text-xl font-semibold tracking-tight outline-none">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-olive text-sm text-white tabular-nums">{n}</span>
-              {titles[step]}
-            </h2>
-            <div className="mt-6">
-              {step === "service" && (
-                <ul className="grid gap-2 sm:grid-cols-2">
-                  {services
-                    .filter((o) => order[0] === "service" || !s.specialist || s.specialist === ANY || o.team.includes(s.specialist))
-                    .map((o) => (
-                      <li key={o.value}>
-                        <button type="button" aria-pressed={s.service === o.value} onClick={() => choose({ service: o.value })} className={`${tile} min-h-14 px-4 py-3 text-sm font-semibold`}>
-                          {o.label}
-                        </button>
-                      </li>
-                    ))}
-                </ul>
-              )}
-
-              {step === "specialist" && (
-                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {svc && (
-                    <li className="sm:col-span-2 lg:col-span-3">
-                      <button type="button" aria-pressed={s.specialist === ANY} onClick={() => choose({ specialist: ANY })} className={`${tile} min-h-16 gap-4 px-4 py-3`}>
-                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime-100 text-olive">
-                          <Users size={20} aria-hidden />
-                        </span>
-                        <span>
-                          <span className="block text-sm font-semibold">Oricare specialist disponibil</span>
-                          <span className="mt-0.5 block text-xs text-ink-soft">Vedeți toate intervalele libere, noi alegem specialistul</span>
-                        </span>
-                      </button>
-                    </li>
-                  )}
-                  {people
-                    .filter((p) => order[0] === "specialist" || !svc || svc.team.includes(p.slug))
-                    .map((p) => (
-                      <li key={p.slug}>
-                        <button type="button" aria-pressed={s.specialist === p.slug} onClick={() => choose({ specialist: p.slug })} className={`${tile} h-full gap-3 p-2 pr-3`}>
-                          <Image src={p.photo} alt="" width={800} height={1000} sizes="56px" className="aspect-[4/5] w-14 shrink-0 rounded-xl object-cover" />
-                          <span className="min-w-0">
-                            <span className="block text-sm leading-snug font-semibold">{p.name}</span>
-                            <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{p.role}</span>
+                {step === "specialist" && (
+                  <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {svc && (
+                      <li className="sm:col-span-2 lg:col-span-3">
+                        <button type="button" aria-pressed={s.specialist === ANY} onClick={() => choose({ specialist: ANY })} className={`${tile} min-h-16 gap-4 px-4 py-3`}>
+                          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime-100 text-olive">
+                            <Users size={20} aria-hidden />
+                          </span>
+                          <span>
+                            <span className="block text-sm font-semibold">Oricare specialist disponibil</span>
+                            <span className="mt-0.5 block text-xs text-ink-soft">Vedeți toate intervalele libere, noi alegem specialistul</span>
                           </span>
                         </button>
                       </li>
+                    )}
+                    {people
+                      .filter((p) => order[0] === "specialist" || !svc || svc.team.includes(p.slug))
+                      .map((p) => (
+                        <li key={p.slug}>
+                          <button type="button" aria-pressed={s.specialist === p.slug} onClick={() => choose({ specialist: p.slug })} className={`${tile} h-full gap-3 p-2 pr-3`}>
+                            <Image src={p.photo} alt="" width={800} height={1000} sizes="56px" className="aspect-[4/5] w-14 shrink-0 rounded-xl object-cover" />
+                            <span className="min-w-0">
+                              <span className="block text-sm leading-snug font-semibold">{p.name}</span>
+                              <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{p.role}</span>
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                  </ul>
+                )}
+
+                {step === "time" && svc && s.specialist && (
+                  <TimePicker
+                    candidates={s.specialist === ANY ? svc.team : [s.specialist]}
+                    showNames={s.specialist === ANY}
+                    people={people}
+                    date={s.date}
+                    time={s.time}
+                    onDate={(date) => setS({ ...s, date, time: null, assigned: null, location: null })}
+                    onTime={(time, assigned) => choose({ time, assigned })}
+                  />
+                )}
+
+                {step === "location" && (
+                  <ul className="grid gap-2 sm:grid-cols-3">
+                    {locationOptions(s).map((o) => (
+                      <li key={o.v}>
+                        <button type="button" aria-pressed={s.location === o.v} onClick={() => choose({ location: o.v })} className={`${tile} min-h-16 flex-col items-start justify-center px-4 py-3`}>
+                          <span className="text-sm font-semibold">{o.label}</span>
+                          <span className="mt-0.5 text-xs text-ink-soft">{o.sub}</span>
+                        </button>
+                      </li>
                     ))}
-                </ul>
-              )}
+                  </ul>
+                )}
 
-              {step === "time" && svc && s.specialist && (
-                <TimePicker
-                  candidates={s.specialist === ANY ? svc.team : [s.specialist]}
-                  showNames={s.specialist === ANY}
-                  people={people}
-                  date={s.date}
-                  time={s.time}
-                  onDate={(date) => setS({ ...s, date, time: null, assigned: null, location: null })}
-                  onTime={(time, assigned) => choose({ time, assigned })}
-                />
-              )}
-
-              {step === "location" && (
-                <ul className="grid gap-2 sm:grid-cols-3">
-                  {locationOptions(s).map((o) => (
-                    <li key={o.v}>
-                      <button type="button" aria-pressed={s.location === o.v} onClick={() => choose({ location: o.v })} className={`${tile} min-h-16 flex-col items-start justify-center px-4 py-3`}>
-                        <span className="text-sm font-semibold">{o.label}</span>
-                        <span className="mt-0.5 text-xs text-ink-soft">{o.sub}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {step === "details" && (
-                // ponytail: no action yet — the request isn't sent or stored; the Server Action comes with the real booking.
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    animate(() => setSent(true));
-                  }}
-                  className="space-y-8"
-                >
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Nume și prenume" name="name" autoComplete="name" required />
-                    <Field label="Telefon" name="phone" type="tel" autoComplete="tel" required />
-                    <Field label="Email" name="email" type="email" autoComplete="email" className="sm:col-span-2" />
-                    <TextArea label="Mențiuni (opțional)" name="message" className="sm:col-span-2" placeholder="De exemplu: programare pentru copil, limba preferată" />
-                  </div>
-                  <div className="flex flex-col gap-6 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                    <Consent />
-                    <SubmitButton>Trimite cererea</SubmitButton>
-                  </div>
-                </form>
-              )}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+                {step === "details" && (
+                  // ponytail: no action yet — the request isn't sent or stored; the Server Action comes with the real booking.
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setSent(true);
+                    }}
+                    className="space-y-8"
+                  >
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field label="Nume și prenume" name="name" autoComplete="name" required />
+                      <Field label="Telefon" name="phone" type="tel" autoComplete="tel" required />
+                      <Field label="Email" name="email" type="email" autoComplete="email" className="sm:col-span-2" />
+                      <TextArea label="Mențiuni (opțional)" name="message" className="sm:col-span-2" placeholder="De exemplu: programare pentru copil, limba preferată" />
+                    </div>
+                    <div className="flex flex-col gap-6 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                      <Consent />
+                      <SubmitButton>Trimite cererea</SubmitButton>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 
