@@ -9,24 +9,29 @@ const steps = [
   { Icon: Stethoscope, text: "Veniți la consultație. Costul este decontat prin CNAS." },
 ];
 
-// Full-bleed olive band; the photo runs flush to the right viewport edge on desktop.
+// Rounded olive panel; the photo fills the right column on desktop.
 export function Cas() {
   return (
-    <section id="cas" className="grid bg-olive text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,34%)]">
+    <section id="cas" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
+      <div className="relative isolate grid overflow-hidden rounded-3xl bg-olive text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,36%)]">
       <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:order-last lg:aspect-auto">
         <Image
           data-parallax
           src="/images/clinic/zambilei-exterior.webp"
           alt="Clădirea cabinetului Harmonia Psihocenter de pe strada Zambilei, cu sigla pe fațadă"
           fill
-          sizes="(min-width: 1024px) 34vw, 100vw"
+          sizes="(min-width: 1280px) 440px, (min-width: 1024px) 36vw, 100vw"
           className="scale-110 object-cover object-[30%_center]"
         />
       </div>
 
-      <div className="px-4 py-16 sm:px-6 lg:py-24 lg:pr-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      <div className="px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
         <div data-reveal className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-lime uppercase">
+            <span aria-hidden className="h-px w-6 bg-lime/60" />
+            Decontat prin CAS
+          </p>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Consultații gratuite cu bilet de trimitere
           </h2>
           <p className="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
@@ -67,6 +72,7 @@ export function Cas() {
             ))}
           </p>
         </div>
+      </div>
       </div>
     </section>
   );

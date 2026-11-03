@@ -1,52 +1,77 @@
 import Image from "next/image";
+import { CalendarCheck, MapPin, UsersThree } from "@phosphor-icons/react/ssr";
 import { locations, team } from "@/lib/content";
-import { TextLink } from "../ui";
+import { ButtonLink, Eyebrow } from "../ui";
 
-// Statement beside a photo, then a ruled facts row.
 const statement =
   "Credem că oricine merită o sănătate mintală bună și că nu trebuie să existe niciun tabu în a cere ajutor. Din 2021, psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru copii și adulți.";
 
+// Statement + facts beside a rounded photo with a floating caption card (page1.png).
 export function About() {
   const facts = [
-    { value: 2021, label: "anul înființării" },
-    { value: team.length, label: "specialiști pentru copii și adulți" },
-    { value: locations.length, label: "cabinete în Cluj-Napoca" },
+    { Icon: CalendarCheck, value: 2021, label: "anul înființării" },
+    { Icon: UsersThree, value: team.length, label: "specialiști" },
+    { Icon: MapPin, value: locations.length, label: "cabinete în Cluj" },
   ];
 
   return (
     <section className="bg-lime-50">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
-        <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
-          <div data-reveal className="lg:col-span-5 lg:pb-4">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Despre noi</h2>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">{statement}</p>
-            <div className="mt-6">
-              <TextLink href="/despre-noi">Povestea Harmonia</TextLink>
-            </div>
+      <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
+        <div data-reveal className="lg:col-span-5">
+          <Eyebrow>Despre noi</Eyebrow>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            O echipă, pentru copii și adulți
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-ink-soft sm:text-lg">{statement}</p>
+          <div className="mt-8">
+            <ButtonLink href="/despre-noi">Povestea Harmonia</ButtonLink>
           </div>
-          <div data-reveal className="overflow-hidden lg:col-span-7">
+
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-ink/10 pt-6">
+            {facts.map(({ Icon, value, label }) => (
+              <div key={label} className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Icon size={26} className="shrink-0 text-olive" aria-hidden />
+                <div className="flex flex-col-reverse">
+                  <dt className="text-xs leading-snug text-ink-soft sm:text-sm">{label}</dt>
+                  <dd
+                    data-count={value < 1000 ? value : undefined}
+                    className="text-xl font-semibold tracking-tight text-ink tabular-nums"
+                  >
+                    {value}
+                  </dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div data-reveal className="relative pb-10 lg:col-span-7 lg:pb-0">
+          <div className="overflow-hidden rounded-3xl">
             <Image
               data-parallax
               src="/images/clinic/decembrie-hol.webp"
               alt="Holul cabinetului de pe Bulevardul 21 Decembrie"
               width={763}
               height={509}
-              sizes="(min-width: 1024px) 700px, 100vw"
+              sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
               className="aspect-[3/2] w-full scale-110 object-cover"
             />
           </div>
+          <div className="absolute right-4 bottom-0 flex max-w-xs items-center gap-4 rounded-2xl bg-white p-4 shadow-soft sm:right-8 lg:-bottom-8 lg:-left-8 lg:right-auto">
+            <Image
+              src="/images/clinic/receptie-zambilei.webp"
+              alt=""
+              width={1272}
+              height={848}
+              sizes="80px"
+              className="size-16 shrink-0 rounded-xl object-cover sm:size-20"
+            />
+            <p className="text-sm leading-snug">
+              <span className="block font-semibold">Două cabinete primitoare</span>
+              <span className="text-ink-soft">În Gheorgheni și pe Bd. 21 Decembrie 1989.</span>
+            </p>
+          </div>
         </div>
-
-        <dl className="mt-16 grid gap-8 sm:grid-cols-3 lg:mt-20">
-          {facts.map((f) => (
-            <div key={f.label} data-reveal className="flex flex-col-reverse border-t border-ink/80 pt-5">
-              <dt className="mt-2 max-w-[14rem] text-sm text-ink-soft">{f.label}</dt>
-              <dd data-count={f.value < 1000 ? f.value : undefined} className="text-5xl font-semibold tracking-tight text-olive tabular-nums lg:text-6xl">
-                {f.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

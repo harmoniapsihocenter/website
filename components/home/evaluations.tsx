@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { priceOf } from "@/lib/content";
 import { PriceList } from "../price-list";
-import { TextLink } from "../ui";
+import { Eyebrow, TextLink } from "../ui";
 
 const items = ["examen-psihologic", "certificat-a5", "referat-medical", "adeverinta-medicala"].map(priceOf);
 
@@ -16,7 +16,7 @@ export function Evaluations() {
           height={636}
           className="pointer-events-none absolute -bottom-10 -left-10 z-10 w-32 opacity-80 lg:w-44"
         />
-        <div className="overflow-hidden">
+        <div className="overflow-hidden rounded-3xl">
           <Image
             data-parallax
             src="/images/clinic/evaluari.webp"
@@ -31,7 +31,8 @@ export function Evaluations() {
 
       <div className="lg:col-span-7">
         <div data-reveal>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <Eyebrow>Evaluări și documente</Eyebrow>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Evaluări psihologice, certificate și dosare CES
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">

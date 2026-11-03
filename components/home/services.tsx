@@ -1,67 +1,78 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
+import { ArrowRight, Baby, Brain, ChatsCircle, ClipboardText, VideoCamera, Waveform } from "@phosphor-icons/react/ssr";
 import { services, t, type Service } from "@/lib/content";
+import { Eyebrow } from "../ui";
 
-// Photo mosaic per service, in services.json order (6 cells). Hairline paper gaps keep the edges crisp.
-const cells = [
-  "md:col-span-2 lg:col-span-7 lg:row-span-2",
-  "lg:col-span-5",
-  "lg:col-span-5",
-  "lg:col-span-5",
-  "lg:col-span-3",
-  "md:col-span-2 lg:col-span-4",
-];
+const icons: Record<string, typeof Brain> = {
+  "psihiatrie-adulti": Brain,
+  "psihiatrie-pediatrica": Baby,
+  "psihologie-clinica": ClipboardText,
+  psihoterapie: ChatsCircle,
+  logopedie: Waveform,
+  "consultatii-domiciliu-online": VideoCamera,
+};
 
 export function Services() {
   return (
-    <section id="servicii" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-      <div data-reveal className="grid gap-4 border-t border-ink/15 pt-8 lg:grid-cols-12 lg:gap-16">
-        <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:col-span-5">
-          Cu ce vă putem ajuta
-        </h2>
-        <p className="max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg lg:col-span-7 lg:pt-1.5">
-          Specialiști care lucrează împreună, pentru adulți și pentru copii.
-        </p>
-      </div>
+    <section id="servicii" className="relative isolate overflow-hidden">
+      <Image
+        src="/images/decor/branch-lineart-b.webp"
+        alt=""
+        aria-hidden
+        width={520}
+        height={636}
+        sizes="208px"
+        className="pointer-events-none absolute -right-12 bottom-0 -z-10 hidden w-52 opacity-30 select-none lg:block"
+      />
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div data-reveal className="mx-auto max-w-2xl text-center">
+          <Eyebrow center>Serviciile noastre</Eyebrow>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Cu ce vă putem ajuta</h2>
+          <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
+            Specialiști care lucrează împreună, pentru adulți și pentru copii.
+          </p>
+        </div>
 
-      <ul className="mt-12 grid gap-1 md:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[17rem]">
-        {services.map((s, i) => (
-          <li key={s.slug} data-reveal className={cells[i]}>
-            <ServiceCard s={s} big={i === 0} />
-          </li>
-        ))}
-      </ul>
+        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <li key={s.slug} data-reveal>
+              <ServiceCard s={s} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
 
-function ServiceCard({ s, big }: { s: Service; big: boolean }) {
+function ServiceCard({ s }: { s: Service }) {
+  const Icon = icons[s.slug] ?? Brain;
   return (
     <Link
       href={`/servicii/${s.slug}`}
-      className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden bg-olive-900 p-6 text-white outline-offset-4 focus-visible:outline-2 focus-visible:outline-olive sm:p-8 lg:min-h-0"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-soft transition duration-500 ease-soft hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive"
     >
-      <Image
-        src={s.image}
-        alt={t(s.imageAlt)}
-        fill
-        sizes={big ? "(min-width: 1024px) 700px, 100vw" : "(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"}
-        className="object-cover transition duration-700 ease-soft group-hover:scale-[1.04]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-olive-900/90 via-olive-900/35 to-olive-900/5 transition-opacity duration-500 group-hover:opacity-90" />
-      {/* Lime rule grows on hover: the one accent per card. */}
-      <span
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-lime transition-transform duration-500 ease-soft group-hover:scale-x-100"
-      />
-      <div className="relative">
-        <h3 className={`font-semibold tracking-tight ${big ? "text-2xl sm:text-3xl" : "text-xl"}`}>{t(s.title)}</h3>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">{t(s.summary)}</p>
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <Image
+          src={s.image}
+          alt={t(s.imageAlt)}
+          fill
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition duration-700 ease-soft group-hover:scale-[1.04]"
+        />
       </div>
-      <span className="absolute top-0 right-0 grid size-12 place-items-center bg-paper text-olive-900 transition-colors duration-300 group-hover:bg-lime">
-        <ArrowUpRight size={20} aria-hidden />
-      </span>
+      <div className="relative flex flex-1 flex-col px-6 pt-10 pb-6">
+        <span className="absolute -top-7 left-6 grid size-14 place-items-center rounded-full bg-white text-olive shadow-soft">
+          <Icon size={26} aria-hidden />
+        </span>
+        <h3 className="text-lg font-semibold tracking-tight">{t(s.title)}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{t(s.summary)}</p>
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-olive">
+          Află mai multe
+          <ArrowRight size={14} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </div>
     </Link>
   );
 }

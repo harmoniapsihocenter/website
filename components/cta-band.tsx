@@ -6,7 +6,7 @@ import { ButtonLink } from "./ui";
 /** Closing booking band: bookends the home hero with the same waiting-room photo under the olive wash. */
 export function CtaBand({ title = "Faceți primul pas spre o viață mai echilibrată." }: { title?: string }) {
   return (
-    <div data-reveal className="relative isolate overflow-hidden bg-olive-900 text-white">
+    <div data-reveal className="relative isolate overflow-hidden rounded-3xl bg-olive-900 text-white">
       <Image
         data-parallax
         src="/images/clinic/zambilei-asteptare.webp"

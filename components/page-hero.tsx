@@ -38,7 +38,7 @@ export function PageHero({
         </ol>
       </nav>
 
-      <div className="mt-6 grid gap-6 border-t border-ink/80 pt-8 lg:grid-cols-12 lg:gap-16 lg:pt-10">
+      <div className="mt-6 grid gap-6 border-t border-ink/15 pt-8 lg:grid-cols-12 lg:gap-16 lg:pt-10">
         <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:col-span-7 lg:text-6xl">
           {title}
         </h1>
@@ -51,7 +51,7 @@ export function PageHero({
       </div>
 
       {image && (
-        <div className="mt-10 overflow-hidden lg:mt-14">
+        <div className="mt-10 overflow-hidden rounded-3xl lg:mt-14">
           <Image
             src={image}
             alt={imageAlt}

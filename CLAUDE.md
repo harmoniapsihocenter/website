@@ -98,7 +98,9 @@ filled so far. Read JSON in Server Components only.
 
 - `components/` — shared: `header.tsx`, `footer.tsx`, `mobile-menu.tsx` (native popover), `ui.tsx` (`ButtonLink`, `TextLink`).
 - `components/<page>/` — one file per section (e.g. `components/home/hero.tsx`), composed in `app/.../page.tsx`.
-- Shape lock: **sharp** — no border-radius on buttons, cards, images, panels or tags. **Circles** (`rounded-full`) only for icon chips, number badges and icon-only buttons (FAQ toggles, rail arrows, socials, menu, back-to-top); corner arrow tabs cut into photos stay square. Structure comes from hairline rules (`border-ink/15`, `border-ink/80` for section tops) and photos, not rounded tiles. One booking CTA label site-wide: **"Programează-te"**.
+- Shape lock: **soft** (follows `sources/design_patterns/page1.png`). Buttons, tags and pills `rounded-full`; cards `rounded-2xl`;
+  large panels, feature photos and bands `rounded-3xl`. White cards on paper get `shadow-soft` (token in `globals.css`), no border.
+  Section labels use `<Eyebrow>` from `ui.tsx`. Circles for icon chips, number badges and icon-only buttons. One booking CTA label site-wide: **"Programează-te"**.
 - Images in `public/images/{clinic,team,decor}`, logos in `public/brand/` (copied from `sources/`, optimized with figaro).
 
 ## Languages

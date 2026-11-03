@@ -16,6 +16,9 @@
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Soft elevation for white cards on paper (page1.png). One shadow, no border. */
+  --shadow-soft: 0 18px 40px -22px rgb(44 50 21 / 0.28), 0 2px 8px -4px rgb(44 50 21 / 0.08);
 }
 
 html {
@@ -35,24 +38,11 @@ html {
   [data-hero-bg] {
     animation: hero-settle 2.6s var(--ease-soft) both;
   }
-  [data-hero-leaf] {
-    transform-origin: 60% 100%;
-    animation: hero-sway 10s ease-in-out infinite alternate;
-  }
 }
 
 @keyframes hero-settle {
   from {
     transform: scale(1.08);
-  }
-}
-
-@keyframes hero-sway {
-  from {
-    transform: rotate(-4deg);
-  }
-  to {
-    transform: translateY(-10px) rotate(3deg);
   }
 }
 

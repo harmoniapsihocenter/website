@@ -1,6 +1,6 @@
-// Sharp, native form controls. Design only for now: forms have no action until the Server Action is wired.
+// Soft (rounded), native form controls. Design only for now: forms have no action until the Server Action is wired.
 const control =
-  "mt-2 block w-full border border-ink/25 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/70 transition focus:border-olive focus:outline-2 focus:outline-offset-0 focus:outline-olive/30";
+  "mt-2 block w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/70 transition focus:border-olive focus:outline-2 focus:outline-offset-0 focus:outline-olive/30";
 
 type Common = { label: string; name: string; required?: boolean; className?: string };
 
@@ -61,7 +61,7 @@ export function SubmitButton({ children }: { children: React.ReactNode }) {
   return (
     <button
       type="submit"
-      className="inline-flex min-h-12 items-center justify-center bg-olive px-8 text-sm font-semibold text-white transition hover:bg-olive-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive active:scale-[0.98]"
+      className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full whitespace-nowrap bg-olive-700 px-8 text-sm font-semibold text-white transition hover:bg-olive-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive active:scale-[0.98]"
     >
       {children}
     </button>

@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * One client island per page drives all motion via data attributes, so sections stay Server Components.
  * Rendered by each page (not the layout) so it re-runs on client navigation.
  * Text is never hidden before JS runs (SEO + LCP); reduced-motion users get no movement at all.
- *  (home hero motion is pure CSS in globals.css: data-hero-bg / data-hero-leaf)
+ *  (home hero motion is pure CSS in globals.css: data-hero-bg)
  *  - data-reveal: fade-up as content enters the viewport (reading order)
  *  - data-cas-line: CAS step connector draws with scroll (sequence of the 3 steps)
  *  - data-count: small numbers count up once

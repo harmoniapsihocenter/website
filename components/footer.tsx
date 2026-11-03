@@ -11,7 +11,16 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="mt-16 bg-olive-900 text-white/80 lg:mt-24">
+    <footer className="relative isolate mt-16 overflow-hidden bg-olive-900 text-white/80 lg:mt-24">
+      <Image
+        src="/images/decor/leaf-white-b.webp"
+        alt=""
+        aria-hidden
+        width={700}
+        height={837}
+        sizes="320px"
+        className="pointer-events-none absolute -bottom-24 -left-24 -z-10 w-80 opacity-[0.07] select-none"
+      />
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
         <div className="space-y-5">
           <Image src="/brand/logo-white.svg" alt="Harmonia Psihocenter" width={881} height={171} className="h-9 w-auto" unoptimized />

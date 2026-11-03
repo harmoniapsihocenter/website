@@ -35,10 +35,10 @@ export default function PricesPage() {
         <Link
           href="/cas"
           data-reveal
-          className="group flex flex-col gap-4 bg-olive p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          className="group flex flex-col gap-4 rounded-3xl bg-olive p-6 text-white transition hover:bg-olive-700 sm:flex-row sm:items-center sm:justify-between sm:p-8"
         >
           <p className="max-w-2xl text-base leading-relaxed">
-            <span className="mr-2 bg-lime px-2 py-0.5 text-xs font-semibold tracking-wide text-olive-900 uppercase">CAS</span>
+            <span className="mr-2 rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold tracking-wide text-olive-900 uppercase">CAS</span>
             Cu bilet de trimitere de la medicul de familie, consultațiile marcate pot fi gratuite, în limita fondurilor lunare.
           </p>
           <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold">
@@ -55,7 +55,7 @@ export default function PricesPage() {
               <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{c.title}</h2>
               {c.note && <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.note}</p>}
             </div>
-            <div className="lg:col-span-8">
+            <div className="rounded-3xl bg-white px-6 py-2 shadow-soft sm:px-8 lg:col-span-8 [&_li:last-child]:border-b-0 [&_ul]:border-t-0">
               <PriceList items={prices.filter((p) => p.category === c.id)} showCas />
             </div>
           </section>

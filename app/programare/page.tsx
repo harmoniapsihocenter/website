@@ -20,7 +20,7 @@ const next = [
 
 // Shared look for radio tiles: the native radio stays in the DOM (keyboard + a11y), the tile reflects :checked.
 const tile =
-  "relative flex cursor-pointer border border-ink/20 bg-white transition hover:border-olive has-[:checked]:border-olive has-[:checked]:bg-lime-50 has-[:checked]:outline-2 has-[:checked]:outline-olive has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-olive";
+  "relative flex cursor-pointer rounded-2xl border border-ink/15 bg-white transition hover:border-olive has-[:checked]:border-olive has-[:checked]:bg-lime-50 has-[:checked]:outline-2 has-[:checked]:outline-olive has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-olive";
 
 function Legend({ n, children }: { n: number; children: React.ReactNode }) {
   return (
@@ -83,7 +83,7 @@ export default function BookingPage() {
                 <li key={p.slug} data-for={options.filter((o) => o.team.includes(p.slug)).map((o) => o.value).join(" ")}>
                   <label className={`${tile} h-full items-center gap-3 p-2 pr-3`}>
                     <input type="radio" name="specialist" value={p.slug} className="sr-only" />
-                    <Image src={p.photo} alt="" width={800} height={1000} sizes="56px" className="aspect-[4/5] w-14 shrink-0 object-cover" />
+                    <Image src={p.photo} alt="" width={800} height={1000} sizes="56px" className="aspect-[4/5] w-14 shrink-0 rounded-xl object-cover" />
                     <span className="min-w-0">
                       <span className="block text-sm leading-snug font-semibold">{p.name}</span>
                       <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{t(p.role)}</span>
@@ -124,14 +124,14 @@ export default function BookingPage() {
             </div>
           </fieldset>
 
-          <div className="flex flex-col gap-6 border-t border-ink/80 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-6 border-t border-ink/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <Consent />
             <SubmitButton>Trimite cererea</SubmitButton>
           </div>
         </form>
 
         <aside className="lg:col-span-4">
-          <div className="space-y-8 bg-olive p-6 text-white sm:p-8 lg:sticky lg:top-28">
+          <div className="space-y-8 rounded-3xl bg-olive p-6 text-white sm:p-8 lg:sticky lg:top-28">
             <div>
               <h2 className="text-xl font-semibold tracking-tight">Ce urmează</h2>
               <ol className="mt-5 space-y-4">

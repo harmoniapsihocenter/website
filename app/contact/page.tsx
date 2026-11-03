@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ArrowUpRight, Clock, EnvelopeSimple, FacebookLogo, InstagramLogo, MapPin, Phone, TiktokLogo } from "@phosphor-icons/react/ssr";
-import { locations, site, t } from "@/lib/content";
+import { EnvelopeSimple, FacebookLogo, InstagramLogo, TiktokLogo } from "@phosphor-icons/react/ssr";
+import { locations, site } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
+import { LocationCard } from "@/components/location-card";
+import { Eyebrow } from "@/components/ui";
 import { Consent, Field, SubmitButton, TextArea } from "@/components/form";
 import { PageMotion } from "@/components/motion";
 
@@ -28,57 +29,25 @@ export default function ContactPage() {
         lede="Aveți întrebări despre servicii, doriți o programare sau vreți să aflați despre consultațiile gratuite cu bilet de trimitere? Vă stăm la dispoziție."
       />
 
-      <section aria-label="Cabinete" className="mx-auto grid max-w-7xl gap-x-6 gap-y-14 px-4 pb-20 sm:px-6 md:grid-cols-2 lg:px-8 lg:pb-28">
-        {locations.map((l, i) => (
-          <article key={l.id} data-reveal>
-            <div className="overflow-hidden">
-              <Image
-                src={l.photo}
-                alt={t(l.photoAlt)}
-                width={1272}
-                height={848}
-                preload={i === 0}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </div>
-            <h2 className="mt-6 border-t border-ink/80 pt-5 text-2xl font-semibold tracking-tight">{t(l.name)}</h2>
-            <ul className="mt-4 divide-y divide-ink/15 border-y border-ink/15">
-              <li className="flex items-start gap-3 py-3 text-ink-soft">
-                <MapPin size={20} weight="duotone" className="mt-0.5 shrink-0 text-olive" aria-hidden />
-                <address className="not-italic">
-                  {t(l.street)}, {l.city}
-                  {l.postalCode && `, ${l.postalCode}`}
-                </address>
-              </li>
-              <li>
-                <a href={`tel:${l.phone}`} className="flex min-h-12 items-center gap-3 py-3 text-lg font-semibold hover:text-olive">
-                  <Phone size={20} weight="duotone" className="text-olive" aria-hidden />
-                  {l.phoneDisplay}
-                </a>
-              </li>
-              <li className="flex items-center gap-3 py-3 text-ink-soft">
-                <Clock size={20} weight="duotone" className="text-olive" aria-hidden />
-                {t(site.hours)}
-              </li>
-            </ul>
-            <a
-              href={l.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-5 inline-flex min-h-11 items-center gap-2 border border-olive/30 px-5 text-sm font-semibold text-olive-900 transition hover:border-olive hover:bg-white"
-            >
-              Deschide în Google Maps
-              <ArrowUpRight size={16} aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </article>
-        ))}
+      <section aria-labelledby="cabinete" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+        <div data-reveal className="max-w-2xl">
+          <Eyebrow>Cabinetele noastre</Eyebrow>
+          <h2 id="cabinete" className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            Vă așteptăm în două locații din Cluj-Napoca
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {locations.map((l, i) => (
+            <LocationCard key={l.id} l={l} preload={i === 0} />
+          ))}
+        </div>
       </section>
 
       <section className="bg-lime-50">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
           <div data-reveal className="lg:col-span-4">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Scrieți-ne</h2>
+            <Eyebrow>Formular de contact</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Scrieți-ne</h2>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
               Completați formularul, iar colegii noștri vă vor contacta în curând pentru a vă ajuta să faceți primul pas.
             </p>
@@ -107,7 +76,7 @@ export default function ContactPage() {
           </div>
 
           {/* ponytail: no action yet — design only; wire a Server Action + email provider when the contact flow is built. */}
-          <form data-reveal className="grid gap-5 bg-white p-6 sm:grid-cols-2 sm:p-10 lg:col-span-8">
+          <form data-reveal className="grid gap-5 rounded-3xl bg-white p-6 shadow-soft sm:grid-cols-2 sm:p-10 lg:col-span-8">
             <Field label="Nume" name="name" autoComplete="name" required />
             <Field label="Telefon" name="phone" type="tel" autoComplete="tel" required />
             <Field label="Email" name="email" type="email" autoComplete="email" className="sm:col-span-2" required />

@@ -31,9 +31,9 @@ export function Header() {
         <div className="flex items-center gap-3">
           <a
             href={`tel:${main.phone}`}
-            className="hidden items-center gap-2 text-sm font-semibold text-ink xl:flex"
+            className="hidden min-h-11 items-center gap-2 rounded-full border border-olive/25 px-4 text-sm font-semibold text-ink transition hover:border-olive xl:flex"
           >
-            <Phone size={18} weight="duotone" className="text-olive" aria-hidden />
+            <Phone size={16} weight="duotone" className="text-olive" aria-hidden />
             {main.phoneDisplay}
           </a>
           <div className="hidden sm:block">
