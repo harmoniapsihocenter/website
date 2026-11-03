@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
 import { Services } from "@/components/home/services";
-import { Cas } from "@/components/home/cas";
-import { Evaluations } from "@/components/home/evaluations";
+import { Cas } from "@/components/home/cas";import { Evaluations } from "@/components/home/evaluations";
 import { About } from "@/components/home/about";
 import { Team } from "@/components/home/team";
 import { Faq } from "@/components/home/faq";

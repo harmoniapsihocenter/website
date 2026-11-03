@@ -1,78 +1,121 @@
 import Image from "next/image";
-import { FileText, Phone, Stethoscope } from "@phosphor-icons/react/ssr";
-import { locations } from "@/lib/content";
-import { ButtonLink } from "../ui";
+import { FileText, IdentificationCard, Phone, Stethoscope } from "@phosphor-icons/react/ssr";
+import { locations, prices, t } from "@/lib/content";
+import { ButtonLink, Eyebrow } from "../ui";
 
-const steps = [
-  { Icon: FileText, text: "Cereți bilet de trimitere de la medicul de familie." },
-  { Icon: Phone, text: "Sunați-ne pentru a afla locurile disponibile luna aceasta." },
-  { Icon: Stethoscope, text: "Veniți la consultație. Costul este decontat prin CNAS." },
+const documents = [
+  { Icon: FileText, text: "Bilet de trimitere" },
+  { Icon: IdentificationCard, text: "Act de identitate" },
+  { Icon: IdentificationCard, text: "Card de sănătate" },
 ];
 
-// Rounded olive panel; the photo fills the right column on desktop.
+const steps = [
+  {
+    Icon: FileText,
+    title: "Bilet de trimitere",
+    text: "Îl cereți de la medicul de familie, pentru specialitatea psihiatrie.",
+  },
+  {
+    Icon: Phone,
+    title: "Programare telefonică",
+    text: "Sunați-ne să aflați locurile disponibile luna aceasta. Fondurile CAS sunt limitate lunar.",
+    extra: (
+      <div className="mt-4 flex flex-wrap gap-2">
+        {locations.map((l) => (
+          <a
+            key={l.id}
+            href={`tel:${l.phone}`}
+            className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-white px-4 text-sm font-semibold whitespace-nowrap text-olive-900 shadow-soft transition-colors hover:bg-lime-100"
+          >
+            <Phone size={16} aria-hidden />
+            <span className="tabular-nums">{l.phoneDisplay}</span>
+            <span className="font-normal text-ink-soft max-sm:sr-only">{t(l.name)}</span>
+          </a>
+        ))}
+      </div>
+    ),
+  },
+  {
+    Icon: Stethoscope,
+    title: "Consultația",
+    text: "Veniți la cabinet cu documentele de mai jos. Nu plătiți nimic.",
+    extra: (
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {documents.map(({ Icon, text }) => (
+          <li key={text} className="inline-flex min-h-9 items-center gap-2 rounded-full bg-lime-100 px-3.5 text-sm text-olive-900">
+            <Icon size={16} aria-hidden />
+            {text}
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+];
+
+// Light panel: CNAS card with what's covered on the left, vertical step timeline on the right.
 export function Cas() {
   return (
-    <section id="cas" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
-      <div className="relative isolate grid overflow-hidden rounded-3xl bg-olive text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,36%)]">
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:order-last lg:aspect-auto">
-        <Image
-          data-parallax
-          src="/images/clinic/zambilei-exterior.webp"
-          alt="Clădirea cabinetului Harmonia Psihocenter de pe strada Zambilei, cu sigla pe fațadă"
-          fill
-          sizes="(min-width: 1280px) 440px, (min-width: 1024px) 36vw, 100vw"
-          className="scale-110 object-cover object-[30%_center]"
-        />
-      </div>
-
-      <div className="px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
-        <div data-reveal className="max-w-2xl">
-          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-lime uppercase">
-            <span aria-hidden className="h-px w-6 bg-lime/60" />
-            Decontat prin CAS
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+    <section id="cas" aria-labelledby="cas-title" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
+      <div className="grid gap-14 rounded-3xl bg-lime-50 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-14 lg:py-20">
+        <div data-reveal className="lg:col-span-5">
+          <Eyebrow>Decontat prin CAS</Eyebrow>
+          <h2 id="cas-title" className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Consultații gratuite cu bilet de trimitere
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/85 sm:text-lg">
-            Pentru unele consultații, costul este acoperit de Casa de Asigurări de Sănătate, în limita fondurilor
-            lunare.
+          <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
+            Costul este acoperit de Casa de Asigurări de Sănătate, în limita fondurilor lunare.
           </p>
+
+          <div className="mt-10 rounded-2xl bg-white p-6 shadow-soft">
+            <div className="flex items-center gap-5">
+              <Image
+                src="/images/partners/cnas.webp"
+                alt="Sigla Casei Naționale de Asigurări de Sănătate (CNAS)"
+                width={400}
+                height={249}
+                sizes="96px"
+                className="h-auto w-24 shrink-0"
+              />
+              <p className="text-sm leading-snug text-ink-soft">Cabinet în contract cu Casa de Asigurări de Sănătate</p>
+            </div>
+            <dl className="mt-6 divide-y divide-ink/10 border-t border-ink/10">
+              {prices
+                .filter((p) => p.cas)
+                .map((p) => (
+                  <div key={p.id} className="flex items-center justify-between gap-4 py-3.5">
+                    <dt className="text-sm leading-snug">{t(p.name)}</dt>
+                    <dd className="shrink-0 text-right">
+                      <span className="block text-sm font-semibold text-olive">Gratuit</span>
+                      <span className="block text-xs text-ink-soft">{p.price} lei fără bilet</span>
+                    </dd>
+                  </div>
+                ))}
+            </dl>
+          </div>
         </div>
 
-        <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          <span
-            data-cas-line
-            aria-hidden
-            className="absolute top-7 left-7 hidden h-px w-[calc(100%-3.5rem)] origin-left bg-lime/60 md:block"
-          />
-          {steps.map(({ Icon, text }) => (
-            <li key={text} data-reveal className="relative flex gap-5 md:block">
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-lime text-olive-900">
-                <Icon size={26} aria-hidden />
-              </span>
-              <p className="pt-3 text-base leading-relaxed md:mt-5 md:max-w-xs md:pt-0">{text}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div data-reveal className="mt-12 flex flex-col gap-4 border-t border-white/20 pt-8 sm:flex-row sm:items-center sm:gap-8">
-          <ButtonLink href="/cas" variant="light">
-            Detalii despre CAS
-          </ButtonLink>
-          <p className="text-sm text-white/85">
-            Programări CNAS:{" "}
-            {locations.map((l, i) => (
-              <span key={l.id}>
-                {i > 0 && " sau "}
-                <a href={`tel:${l.phone}`} className="font-semibold text-white underline-offset-4 hover:underline">
-                  {l.phoneDisplay}
-                </a>
-              </span>
+        <div className="lg:col-span-7 lg:pt-1">
+          <ol>
+            {steps.map(({ Icon, title, text, extra }, i) => (
+              <li key={title} data-reveal className="relative flex gap-5 pb-10 last:pb-0 sm:gap-6">
+                {i < steps.length - 1 && (
+                  <span data-cas-line="y" aria-hidden className="absolute top-14 bottom-2 left-6 w-px origin-top bg-olive/35" />
+                )}
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-olive text-white">
+                  <Icon size={22} aria-hidden />
+                </span>
+                <div className="min-w-0 pt-2.5">
+                  <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-ink-soft">{text}</p>
+                  {extra}
+                </div>
+              </li>
             ))}
-          </p>
+          </ol>
+          <div data-reveal className="mt-10 pl-[4.25rem] sm:pl-[4.5rem]">
+            <ButtonLink href="/cas">Detalii despre CAS</ButtonLink>
+          </div>
         </div>
-      </div>
       </div>
     </section>
   );

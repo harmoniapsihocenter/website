@@ -33,7 +33,7 @@ export function PageMotion() {
 
       gsap.utils.toArray<HTMLElement>("[data-cas-line]").forEach((line) => {
         gsap.from(line, {
-          scaleX: 0,
+          [line.dataset.casLine === "y" ? "scaleY" : "scaleX"]: 0,
           ease: "none",
           scrollTrigger: { trigger: line.parentElement, start: "top 80%", end: "bottom 55%", scrub: 0.6 },
         });
