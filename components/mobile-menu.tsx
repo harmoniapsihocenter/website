@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { List, Phone, X } from "@phosphor-icons/react";
+import { List, MapPin, Phone, X } from "@phosphor-icons/react";
 
 type Item = { href: string; label: string };
 
 // Native popover handles open/close, Esc and focus; JS only closes it after a link click.
-export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: Item[]; bookingHref: string }) {
+export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: (Item & { place: string })[]; bookingHref: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const close = (e: React.MouseEvent) => {
     if ((e.target as HTMLElement).closest("a")) ref.current?.hidePopover();
@@ -67,11 +67,17 @@ export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: 
               </Link>
             </li>
           </ul>
-          <div data-menu-item style={{ "--i": nav.length + 2 } as React.CSSProperties} className="mt-10 space-y-3 border-t border-olive/15 pt-8">
+          <div data-menu-item style={{ "--i": nav.length + 2 } as React.CSSProperties} className="mt-10 space-y-5 border-t border-olive/15 pt-8">
             {phones.map((p) => (
-              <a key={p.href} href={p.href} className="flex items-center gap-3 text-lg font-semibold">
-                <Phone size={20} weight="duotone" className="text-olive" aria-hidden />
-                {p.label}
+              <a key={p.href} href={p.href} className="flex items-center gap-3">
+                <Phone size={20} weight="duotone" className="shrink-0 text-olive" aria-hidden />
+                <span>
+                  <span className="block text-lg leading-tight font-semibold">{p.label}</span>
+                  <span className="mt-0.5 flex items-center gap-1 text-sm text-ink-soft">
+                    <MapPin size={14} className="shrink-0 text-olive" aria-hidden />
+                    {p.place}
+                  </span>
+                </span>
               </a>
             ))}
           </div>

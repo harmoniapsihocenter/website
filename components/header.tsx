@@ -39,7 +39,14 @@ export function Header() {
           <div className="hidden sm:block">
             <ButtonLink href={site.bookingHref}>Programează-te</ButtonLink>
           </div>
-          <MobileMenu nav={nav} bookingHref={site.bookingHref} phones={locations.map((l) => ({ href: `tel:${l.phone}`, label: l.phoneDisplay }))} />
+          <a
+            href={`tel:${main.phone}`}
+            aria-label={`Sunați la ${main.phoneDisplay}`}
+            className="grid size-11 place-items-center text-olive-900 transition hover:text-olive lg:hidden"
+          >
+            <Phone size={24} aria-hidden />
+          </a>
+          <MobileMenu nav={nav} bookingHref={site.bookingHref} phones={locations.map((l) => ({ href: `tel:${l.phone}`, label: l.phoneDisplay, place: t(l.name) }))} />
         </div>
       </div>
     </header>
