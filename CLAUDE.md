@@ -54,7 +54,7 @@ lime is a background color, never text on white.
 
 **Typography**: **Montserrat** only — headings (as on the old site) and body/UI. Load with `next/font/google`
 (subsets `latin` + `latin-ext` for ro/hu diacritics). Build hierarchy with weight, size and tracking, not a second
-family. Scotch Text from the brand docs is not used.
+family. Exception: **all headings (h1–h3) site-wide** use **Scotch Text** from the client's Adobe Fonts kit (`https://use.typekit.net/pyw0nyh.css`, linked in `app/layout.tsx`, weights 400/700). Scotch Text has no ă ș ț ő ű, so **Gelasio** (`next/font`, layout) is next in the stack and supplies only those glyphs. Rule in `app/globals.css`; `/v1` (old design, wrapped in `.design-v1`) is excluded and stays Montserrat-only.
 
 **Assets**:
 - Logos: `sources/logo/SVG/` (Primary / Secondary / Brandmark × Color, DGreen, LGreen, Black, White). Prefer SVG.

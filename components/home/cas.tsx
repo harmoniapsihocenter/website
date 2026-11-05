@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FileText, IdentificationCard, Phone, Stethoscope } from "@phosphor-icons/react/ssr";
 import { locations, prices, t } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../ui";
+import { MarkBackdrop } from "./mark-backdrop";
 
 const documents = [
   { Icon: FileText, text: "Bilet de trimitere" },
@@ -52,11 +53,13 @@ const steps = [
   },
 ];
 
-// Light panel: CNAS card with what's covered on the left, vertical step timeline on the right.
+// Full-bleed band opened by the giant brandmark (MarkBackdrop: logo at the top, lime-50 from its middle down). CNAS card with
+// what's covered on the left, vertical step timeline on the right.
 export function Cas() {
   return (
-    <section id="cas" aria-labelledby="cas-title" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
-      <div className="grid gap-14 rounded-3xl bg-lime-50 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-14 lg:py-20">
+    <section id="cas" aria-labelledby="cas-title" className="@container relative isolate scroll-mt-24 overflow-hidden">
+      <MarkBackdrop />
+      <div className="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
         <div data-reveal className="lg:col-span-5">
           <Eyebrow>Decontat prin CAS</Eyebrow>
           <h2 id="cas-title" className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">

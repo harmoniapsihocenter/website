@@ -32,17 +32,144 @@ html {
   }
 }
 
-/* Hero motion: pure CSS, compositor-only (transform), no JS, starts at first paint so LCP isn't delayed.
-   ponytail: CSS instead of GSAP here on purpose — it runs before hydration and costs zero main-thread time. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-hero-bg] {
-    animation: hero-settle 2.6s var(--ease-soft) both;
+/* Flower loader (components/loader.tsx, sources/flower-loader.html). Only with JS: without it nothing would lift it.
+   html.is-loaded is set by the inline script in app/layout.tsx. */
+.fl-loader {
+  --fl-size: clamp(140px, 32vw, 280px);
+  --fl-open: 1.6s;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  place-items: center;
+  background: var(--color-paper);
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+.js .fl-loader {
+  display: grid;
+}
+.is-loaded .fl-loader {
+  opacity: 0;
+  visibility: hidden;
+}
+.fl-mark {
+  width: var(--fl-size);
+  height: auto;
+  overflow: visible;
+}
+.fl-mark path,
+.fl-mark g {
+  transform-box: view-box;
+}
+/* every petal pivots from the stem at the bottom centre of the mark */
+.fl-wing,
+.fl-petal {
+  transform-origin: 250.75px 248.81px;
+}
+.fl-sprout {
+  transform-origin: 250.75px 110px;
+}
+.fl-wing--l {
+  --closed: rotate(58deg) scale(0.55);
+  animation:
+    fl-open var(--fl-open) cubic-bezier(0.22, 1.2, 0.36, 1) 0.3s both,
+    fl-sway-l 3.2s ease-in-out calc(var(--fl-open) + 0.3s) infinite;
+}
+.fl-wing--r {
+  --closed: rotate(-58deg) scale(0.55);
+  animation:
+    fl-open var(--fl-open) cubic-bezier(0.22, 1.2, 0.36, 1) 0.3s both,
+    fl-sway-r 3.2s ease-in-out calc(var(--fl-open) + 0.3s) infinite;
+}
+.fl-petal--l {
+  --closed: rotate(28deg) scale(0.6);
+  animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
+}
+.fl-petal--r {
+  --closed: rotate(-28deg) scale(0.6);
+  animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
+}
+.fl-sprout {
+  --closed: scale(0.2, 0);
+  animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
+}
+.fl-shade,
+.fl-shine {
+  opacity: 0;
+  animation: fl-fade 0.8s ease calc(var(--fl-open) * 0.8) forwards;
+}
+@keyframes fl-open {
+  from {
+    transform: var(--closed);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fl-fade {
+  to {
+    opacity: 0.5;
+  }
+}
+@keyframes fl-sway-l {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes fl-sway-r {
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-mark * {
+    animation: none !important;
+  }
+  .fl-shade,
+  .fl-shine {
+    opacity: 0.5;
   }
 }
 
+/* v1 home hero (components/v1/home/hero.tsx): CSS-only settle from first paint, transform-only so LCP isn't delayed. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-bg-v1] {
+    animation: hero-settle 2.6s var(--ease-soft) both;
+  }
+}
 @keyframes hero-settle {
   from {
     transform: scale(1.08);
+  }
+}
+
+/* Home hero: while the loader covers the page the photo waits slightly zoomed in, then settles as the loader lifts,
+   and the supporting rows rise in after it (stagger via --d). The H1 is never hidden. Transform/opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-hero-bg] {
+    transform: scale(1.08);
+    transition: transform 2.8s var(--ease-soft);
+  }
+  .js [data-hero-in] {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+      opacity 0.9s var(--ease-soft) var(--d, 0s),
+      translate 0.9s var(--ease-soft) var(--d, 0s);
+  }
+  .is-loaded [data-hero-bg] {
+    transform: none;
+  }
+  .is-loaded [data-hero-in] {
+    opacity: 1;
+    translate: 0;
   }
 }
 
@@ -173,6 +300,13 @@ html {
   object-fit: none;
   object-position: top left;
   animation-duration: 0.3s;
+}
+
+/* Headings site-wide: Scotch Text (Adobe Fonts), Gelasio only for the ro/hu letters Scotch Text lacks.
+   The frozen old design at /v1 (wrapped in .design-v1) keeps Montserrat headings, so the whole document is excluded. */
+:root:not(:has(.design-v1)) :is(h1, h2, h3) {
+  font-family: "scotch-text", var(--font-gelasio), Georgia, serif;
+  letter-spacing: normal;
 }
 
 body {

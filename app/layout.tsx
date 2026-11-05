@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Gelasio, Montserrat } from "next/font/google";
 import { ArrowUp } from "@phosphor-icons/react/ssr";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -10,6 +10,10 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin", "latin-ext"],
 });
+
+// Headings: Scotch Text from the client's Adobe Fonts kit (pyw0nyh, 400/700, linked in <head>). It has no ă ș ț ő ű,
+// so Gelasio (closest free Scotch-style serif) supplies just those glyphs; only its latin-ext file is preloaded.
+const gelasio = Gelasio({ variable: "--font-gelasio", subsets: ["latin-ext"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -29,10 +33,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ro" data-scroll-behavior="smooth" className={`${montserrat.variable} antialiased`} suppressHydrationWarning>
+    <html lang="ro" data-scroll-behavior="smooth" className={`${montserrat.variable} ${gelasio.variable} antialiased`} suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
+        <link rel="stylesheet" href="https://use.typekit.net/pyw0nyh.css" />
         {/* Marks JS as available before paint so GSAP start states can be set in CSS (see globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Flower loader: lifts on window load, but not before the flower has opened (~2.2s from navigation start). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){function h(){setTimeout(function(){document.documentElement.classList.add('is-loaded')},Math.max(0,2200-performance.now()))}document.readyState==='complete'?h():addEventListener('load',h)})()",
+          }}
+        />
       </head>
       <body className="flex min-h-dvh flex-col">
         <a

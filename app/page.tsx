@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
 import { Services } from "@/components/home/services";
-import { Cas } from "@/components/home/cas";import { Evaluations } from "@/components/home/evaluations";
+import { Cas } from "@/components/home/cas";
+import { Evaluations } from "@/components/home/evaluations";
 import { About } from "@/components/home/about";
 import { Team } from "@/components/home/team";
 import { Faq } from "@/components/home/faq";
 import { Locations } from "@/components/home/locations";
 import { PageMotion } from "@/components/motion";
+import { Loader } from "@/components/loader";
 import { faq, locations, site, t } from "@/lib/content";
 
 // Ported from the old index.html
@@ -66,6 +68,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
+      <Loader />
       <Hero />
       <Services />
       <Cas />
