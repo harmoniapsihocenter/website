@@ -42,6 +42,18 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <ul className="flex flex-wrap gap-3">
+            {[
+              { href: "https://anpc.ro/", src: "/images/legal/anpc-sal.webp", alt: "ANPC – Soluționarea alternativă a litigiilor" },
+              { href: "https://ec.europa.eu/consumers/odr", src: "/images/legal/anpc-sol.webp", alt: "Soluționarea online a litigiilor" },
+            ].map((b) => (
+              <li key={b.src}>
+                <a href={b.href} target="_blank" rel="noopener noreferrer" className="block transition hover:opacity-80">
+                  <Image src={b.src} alt={b.alt} width={500} height={124} sizes="161px" className="h-10 w-auto" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <nav aria-label="Subsol">
@@ -85,11 +97,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer" className="transition hover:text-lime">
-                ANPC
-              </a>
-            </li>
           </ul>
         </div>
       </div>

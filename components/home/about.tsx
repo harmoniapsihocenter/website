@@ -4,9 +4,9 @@ import { locations, team } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../ui";
 
 const statement =
-  "Credem că oricine merită o sănătate mintală bună și că nu trebuie să existe niciun tabu în a cere ajutor. Din 2021, psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru copii și adulți.";
+  "Harmonia a pornit în 2021, din inițiativa Dr. Vaida Ildikó, medic psihiatru, și a soțului ei, Vaida István Gellért, preot reformat. Amândoi cred că grija pentru sănătatea sufletească ne ajută să trăim în armonie cu noi înșine și cu cei din jur. Astăzi, psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru copii și adulți, fără niciun tabu în a cere ajutor.";
 
-// Dark olive band (same as the values band on /despre-noi): statement + facts beside a rounded photo with a
+// Dark olive band (same as the values band on /despre-noi): statement + facts beside the founders' portrait with a
 // floating caption card.
 export function About() {
   const facts = [
@@ -18,7 +18,7 @@ export function About() {
   return (
     <section className="bg-olive-900 text-white">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
-        <div data-reveal className="lg:col-span-5">
+        <div data-reveal className="lg:col-span-6">
           <Eyebrow light>Despre noi</Eyebrow>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             O echipă, pentru copii și adulți
@@ -48,32 +48,22 @@ export function About() {
           </dl>
         </div>
 
-        <div data-reveal className="relative pb-10 lg:col-span-7 lg:pb-0">
+        <div data-reveal className="relative mx-auto w-full max-w-md pb-10 lg:col-span-5 lg:col-start-8 lg:max-w-none lg:pb-0">
           <div className="overflow-hidden rounded-3xl">
             <Image
               data-parallax
-              src="/images/clinic/decembrie-hol.webp"
-              alt="Holul cabinetului de pe Bulevardul 21 Decembrie"
-              width={763}
-              height={509}
-              sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
-              className="aspect-[3/2] w-full scale-110 object-cover"
+              src="/images/team/vaida-ildiko-si-gellert.webp"
+              alt="Dr. Vaida Ildikó și Vaida István Gellért, fondatorii Harmonia Psihocenter"
+              width={773}
+              height={1000}
+              sizes="(min-width: 1280px) 510px, (min-width: 1024px) 40vw, (min-width: 448px) 448px, 100vw"
+              className="aspect-[4/5] w-full scale-110 object-cover object-top"
             />
           </div>
-          <div className="absolute right-4 bottom-0 flex max-w-xs items-center gap-4 rounded-2xl bg-white p-4 text-ink shadow-soft sm:right-8 lg:-bottom-8 lg:-left-8 lg:right-auto">
-            <Image
-              src="/images/clinic/receptie-zambilei.webp"
-              alt=""
-              width={1272}
-              height={848}
-              sizes="80px"
-              className="size-16 shrink-0 rounded-xl object-cover sm:size-20"
-            />
-            <p className="text-sm leading-snug">
-              <span className="block font-semibold">Două cabinete primitoare</span>
-              <span className="text-ink-soft">În Gheorgheni și pe Bd. 21 Decembrie 1989.</span>
-            </p>
-          </div>
+          <p className="absolute right-4 bottom-0 max-w-xs rounded-2xl bg-white p-4 text-sm leading-snug text-ink shadow-soft sm:right-8 lg:-bottom-8 lg:-left-8 lg:right-auto">
+            <span className="block font-semibold">Dr. Vaida Ildikó și Vaida István Gellért</span>
+            <span className="text-ink-soft">Fondatorii Harmonia Psihocenter</span>
+          </p>
         </div>
       </div>
     </section>
