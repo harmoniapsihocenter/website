@@ -1,347 +1,379 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette (Harmonia_ColorPalette.pdf) + derived tints */
-  --color-olive: #64702f;
-  --color-olive-700: #4f5925;
-  --color-olive-900: #2c3215;
-  --color-lime: #d2db95;
-  --color-lime-200: #e4eabf;
-  --color-lime-100: #eff3d9;
-  --color-lime-50: #f8faee;
-  --color-ink: #221f1f;
-  --color-ink-soft: #57544f;
-  --color-paper: #fcfdf8;
+	/* Brand palette (Harmonia_ColorPalette.pdf) + derived tints */
+	--color-olive: #64702f;
+	--color-olive-700: #4f5925;
+	--color-olive-900: #2c3215;
+	--color-lime: #d2db95;
+	--color-lime-200: #e4eabf;
+	--color-lime-100: #eff3d9;
+	--color-lime-50: #f8faee;
+	--color-ink: #221f1f;
+	--color-ink-soft: #57544f;
+	--color-paper: #fcfdf8;
 
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+	--font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
-  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Soft elevation for white cards on paper (page1.png). One shadow, no border. */
-  --shadow-soft: 0 18px 40px -22px rgb(44 50 21 / 0.28), 0 2px 8px -4px rgb(44 50 21 / 0.08);
+	/* Soft elevation for white cards on paper (page1.png). One shadow, no border. */
+	--shadow-soft:
+		0 18px 40px -22px rgb(44 50 21 / 0.28), 0 2px 8px -4px rgb(44 50 21 / 0.08);
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+	scroll-behavior: smooth;
+	scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+	html {
+		scroll-behavior: auto;
+	}
 }
 
 /* Flower loader (components/loader.tsx, sources/flower-loader.html). Only with JS: without it nothing would lift it.
    html.is-loaded is set by the inline script in app/layout.tsx. */
 .fl-loader {
-  --fl-size: clamp(140px, 32vw, 280px);
-  --fl-open: 1.6s;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: none;
-  place-items: center;
-  background: var(--color-paper);
-  transition:
-    opacity 0.6s ease,
-    visibility 0.6s ease;
+	--fl-size: clamp(140px, 32vw, 280px);
+	--fl-open: 1.6s;
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: none;
+	place-items: center;
+	background: var(--color-paper);
+	transition:
+		opacity 0.6s ease,
+		visibility 0.6s ease;
 }
 .js .fl-loader {
-  display: grid;
+	display: grid;
 }
 .is-loaded .fl-loader {
-  opacity: 0;
-  visibility: hidden;
+	opacity: 0;
+	visibility: hidden;
 }
 .fl-mark {
-  width: var(--fl-size);
-  height: auto;
-  overflow: visible;
+	width: var(--fl-size);
+	height: auto;
+	overflow: visible;
 }
 .fl-mark path,
 .fl-mark g {
-  transform-box: view-box;
+	transform-box: view-box;
 }
 /* every petal pivots from the stem at the bottom centre of the mark */
 .fl-wing,
 .fl-petal {
-  transform-origin: 250.75px 248.81px;
+	transform-origin: 250.75px 248.81px;
 }
 .fl-sprout {
-  transform-origin: 250.75px 110px;
+	transform-origin: 250.75px 110px;
 }
 .fl-wing--l {
-  --closed: rotate(58deg) scale(0.55);
-  animation:
-    fl-open var(--fl-open) cubic-bezier(0.22, 1.2, 0.36, 1) 0.3s both,
-    fl-sway-l 3.2s ease-in-out calc(var(--fl-open) + 0.3s) infinite;
+	--closed: rotate(58deg) scale(0.55);
+	animation:
+		fl-open var(--fl-open) cubic-bezier(0.22, 1.2, 0.36, 1) 0.3s both,
+		fl-sway-l 3.2s ease-in-out calc(var(--fl-open) + 0.3s) infinite;
 }
 .fl-wing--r {
-  --closed: rotate(-58deg) scale(0.55);
-  animation:
-    fl-open var(--fl-open) cubic-bezier(0.22, 1.2, 0.36, 1) 0.3s both,
-    fl-sway-r 3.2s ease-in-out calc(var(--fl-open) + 0.3s) infinite;
+	--closed: rotate(-58deg) scale(0.55);
+	animation:
+		fl-open var(--fl-open) cubic-bezier(0.22, 1.2, 0.36, 1) 0.3s both,
+		fl-sway-r 3.2s ease-in-out calc(var(--fl-open) + 0.3s) infinite;
 }
 .fl-petal--l {
-  --closed: rotate(28deg) scale(0.6);
-  animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
+	--closed: rotate(28deg) scale(0.6);
+	animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
 }
 .fl-petal--r {
-  --closed: rotate(-28deg) scale(0.6);
-  animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
+	--closed: rotate(-28deg) scale(0.6);
+	animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
 }
 .fl-sprout {
-  --closed: scale(0.2, 0);
-  animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
+	--closed: scale(0.2, 0);
+	animation: fl-open var(--fl-open) cubic-bezier(0.22, 1.15, 0.36, 1) 0.1s both;
 }
 .fl-shade,
 .fl-shine {
-  opacity: 0;
-  animation: fl-fade 0.8s ease calc(var(--fl-open) * 0.8) forwards;
+	opacity: 0;
+	animation: fl-fade 0.8s ease calc(var(--fl-open) * 0.8) forwards;
 }
 @keyframes fl-open {
-  from {
-    transform: var(--closed);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
+	from {
+		transform: var(--closed);
+		opacity: 0;
+	}
+	20% {
+		opacity: 1;
+	}
+	to {
+		transform: none;
+		opacity: 1;
+	}
 }
 @keyframes fl-fade {
-  to {
-    opacity: 0.5;
-  }
+	to {
+		opacity: 0.5;
+	}
 }
 @keyframes fl-sway-l {
-  50% {
-    transform: rotate(3deg);
-  }
+	50% {
+		transform: rotate(3deg);
+	}
 }
 @keyframes fl-sway-r {
-  50% {
-    transform: rotate(-3deg);
-  }
+	50% {
+		transform: rotate(-3deg);
+	}
 }
 @media (prefers-reduced-motion: reduce) {
-  .fl-mark * {
-    animation: none !important;
-  }
-  .fl-shade,
-  .fl-shine {
-    opacity: 0.5;
-  }
+	.fl-mark * {
+		animation: none !important;
+	}
+	.fl-shade,
+	.fl-shine {
+		opacity: 0.5;
+	}
 }
 
 /* v1 home hero (components/v1/home/hero.tsx): CSS-only settle from first paint, transform-only so LCP isn't delayed. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-hero-bg-v1] {
-    animation: hero-settle 2.6s var(--ease-soft) both;
-  }
+	[data-hero-bg-v1] {
+		animation: hero-settle 2.6s var(--ease-soft) both;
+	}
 }
 @keyframes hero-settle {
-  from {
-    transform: scale(1.08);
-  }
+	from {
+		transform: scale(1.08);
+	}
 }
 
 /* Home hero: while the loader covers the page the photo waits slightly zoomed in, then settles as the loader lifts,
    and the supporting rows rise in after it (stagger via --d). The H1 is never hidden. Transform/opacity only. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-hero-bg] {
-    transform: scale(1.08);
-    transition: transform 2.8s var(--ease-soft);
-  }
-  .js [data-hero-in] {
-    opacity: 0;
-    translate: 0 18px;
-    transition:
-      opacity 0.9s var(--ease-soft) var(--d, 0s),
-      translate 0.9s var(--ease-soft) var(--d, 0s);
-  }
-  .is-loaded [data-hero-bg] {
-    transform: none;
-  }
-  .is-loaded [data-hero-in] {
-    opacity: 1;
-    translate: 0;
-  }
+	.js [data-hero-bg] {
+		transform: scale(1.08);
+		transition: transform 2.8s var(--ease-soft);
+	}
+	.js [data-hero-in] {
+		opacity: 0;
+		translate: 0 18px;
+		transition:
+			opacity 0.9s var(--ease-soft) var(--d, 0s),
+			translate 0.9s var(--ease-soft) var(--d, 0s);
+	}
+	.is-loaded [data-hero-bg] {
+		transform: none;
+	}
+	.is-loaded [data-hero-in] {
+		opacity: 1;
+		translate: 0;
+	}
 }
 
 /* Mobile menu (components/mobile-menu.tsx): native popover drops down like a curtain (clip-path, so the page
    never shows through), links follow one by one (--i). Closing rolls it back up (display/overlay allow-discrete). */
 @media (prefers-reduced-motion: no-preference) {
-  #meniu {
-    clip-path: inset(0 0 100% 0);
-    transition:
-      clip-path 0.5s var(--ease-soft),
-      display 0.5s allow-discrete,
-      overlay 0.5s allow-discrete;
-  }
-  #meniu:popover-open {
-    clip-path: inset(0);
-  }
-  @starting-style {
-    #meniu:popover-open {
-      clip-path: inset(0 0 100% 0);
-    }
-  }
-  #meniu:popover-open [data-menu-item] {
-    animation: menu-item 0.6s var(--ease-soft) calc(0.08s + var(--i, 0) * 0.05s) both;
-  }
+	#meniu {
+		clip-path: inset(0 0 100% 0);
+		transition:
+			clip-path 0.5s var(--ease-soft),
+			display 0.5s allow-discrete,
+			overlay 0.5s allow-discrete;
+	}
+	#meniu:popover-open {
+		clip-path: inset(0);
+	}
+	@starting-style {
+		#meniu:popover-open {
+			clip-path: inset(0 0 100% 0);
+		}
+	}
+	#meniu:popover-open [data-menu-item] {
+		animation: menu-item 0.6s var(--ease-soft) calc(0.08s + var(--i, 0) * 0.05s)
+			both;
+	}
 }
 @keyframes menu-item {
-  from {
-    opacity: 0;
-    translate: 0 1rem;
-  }
+	from {
+		opacity: 0;
+		translate: 0 1rem;
+	}
 }
 
 /* Thank-you screen (components/thank-you.tsx). Visible by default; motion only when the user allows it.
    Stagger comes from --d on each element. */
 :root:has(dialog.ty[open]) {
-  overflow: hidden;
+	overflow: hidden;
 }
 .ty-ripple {
-  opacity: 0;
+	opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ty-glow {
-    animation: ty-fade 1.2s var(--ease-soft) both;
-  }
-  .ty-pop {
-    animation: ty-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-  .ty-draw {
-    stroke-dasharray: 1;
-    animation: ty-draw 0.6s var(--ease-soft) calc(0.2s + var(--d, 0s)) both;
-  }
-  .ty-ripple {
-    animation: ty-ripple 1.6s var(--ease-soft) calc(0.35s + var(--d, 0s)) both;
-  }
-  .ty-up {
-    animation: ty-up 0.8s var(--ease-soft) var(--d, 0s) both;
-  }
-  .ty-sway {
-    animation: ty-sway 1.6s var(--ease-soft) calc(0.3s + var(--d, 0s)) both;
-  }
+	.ty-glow {
+		animation: ty-fade 1.2s var(--ease-soft) both;
+	}
+	.ty-pop {
+		animation: ty-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+	}
+	.ty-draw {
+		stroke-dasharray: 1;
+		animation: ty-draw 0.6s var(--ease-soft) calc(0.2s + var(--d, 0s)) both;
+	}
+	.ty-ripple {
+		animation: ty-ripple 1.6s var(--ease-soft) calc(0.35s + var(--d, 0s)) both;
+	}
+	.ty-up {
+		animation: ty-up 0.8s var(--ease-soft) var(--d, 0s) both;
+	}
+	.ty-sway {
+		animation: ty-sway 1.6s var(--ease-soft) calc(0.3s + var(--d, 0s)) both;
+	}
 }
 @keyframes ty-fade {
-  from { opacity: 0; }
+	from {
+		opacity: 0;
+	}
 }
 @keyframes ty-pop {
-  from { opacity: 0; transform: scale(0.5); }
+	from {
+		opacity: 0;
+		transform: scale(0.5);
+	}
 }
 @keyframes ty-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
 }
 @keyframes ty-ripple {
-  from { opacity: 0.55; transform: scale(0.9); }
-  to { opacity: 0; transform: scale(2.3); }
+	from {
+		opacity: 0.55;
+		transform: scale(0.9);
+	}
+	to {
+		opacity: 0;
+		transform: scale(2.3);
+	}
 }
 @keyframes ty-up {
-  from { opacity: 0; transform: translateY(18px); }
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
 }
 @keyframes ty-sway {
-  from { opacity: 0; translate: 0 24px; scale: 0.92; }
+	from {
+		opacity: 0;
+		translate: 0 24px;
+		scale: 0.92;
+	}
 }
 
 /* Page navigations (React <ViewTransition>): a service photo morphs into the service page hero
    (share="morph"); snapshots crop like the image itself instead of stretching between aspect ratios. */
 ::view-transition {
-  pointer-events: none;
+	pointer-events: none;
 }
 ::view-transition-group(.morph) {
-  animation-duration: 0.55s;
-  animation-timing-function: var(--ease-soft);
+	animation-duration: 0.55s;
+	animation-timing-function: var(--ease-soft);
 }
 ::view-transition-old(.morph),
 ::view-transition-new(.morph) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 /* The two crops (3:2 thumbnail, wide hero) crossfade mid-flight; a light blur hides the double image. */
 ::view-transition-image-pair(.morph) {
-  animation: morph-blur 0.55s var(--ease-soft);
+	animation: morph-blur 0.55s var(--ease-soft);
 }
 @keyframes morph-blur {
-  35% {
-    filter: blur(4px);
-  }
+	35% {
+		filter: blur(4px);
+	}
 }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
-  }
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation-duration: 0s !important;
+		animation-delay: 0s !important;
+	}
 }
 
 /* Booking steps (components/programare/booking-flow.tsx): cards slide to their new place and resize;
    the snapshots are pinned top-left instead of stretched, and clipped to the card while it grows/shrinks. */
 ::view-transition-group(.step) {
-  overflow: clip;
-  border-radius: 1rem;
-  animation-duration: 0.5s;
-  animation-timing-function: var(--ease-soft);
+	overflow: clip;
+	border-radius: 1rem;
+	animation-duration: 0.5s;
+	animation-timing-function: var(--ease-soft);
 }
 ::view-transition-old(.step),
 ::view-transition-new(.step) {
-  width: 100%;
-  height: 100%;
-  object-fit: none;
-  object-position: top left;
-  animation-duration: 0.3s;
+	width: 100%;
+	height: 100%;
+	object-fit: none;
+	object-position: top left;
+	animation-duration: 0.3s;
 }
 
 /* Headings site-wide: Scotch Text (Adobe Fonts), Gelasio only for the ro/hu letters Scotch Text lacks.
    The frozen old design at /v1 (wrapped in .design-v1) keeps Montserrat headings, so the whole document is excluded. */
 :root:not(:has(.design-v1)) :is(h1, h2, h3) {
-  font-family: "scotch-text", var(--font-gelasio), Georgia, serif;
-  letter-spacing: normal;
+	font-family: "scotch-text", var(--font-gelasio), Georgia, serif;
+	letter-spacing: normal;
+}
+
+/* Body copy at medium weight for readability. In the base layer so a font-* utility on a <p> still wins; /v1 excluded. */
+@layer base {
+	:root:not(:has(.design-v1)) p,
+	span {
+		font-weight: 500;
+	}
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
 }
 
 ::selection {
-  background: var(--color-lime);
-  color: var(--color-ink);
+	background: var(--color-lime);
+	color: var(--color-ink);
 }
 
 /* Back-to-top: hidden (and unfocusable) at the top, fades in over the first screen of scroll. */
 @supports (animation-timeline: scroll()) {
-  [data-to-top] {
-    animation: to-top-in linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 100svh;
-  }
+	[data-to-top] {
+		animation: to-top-in linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0 100svh;
+	}
 }
 
 @keyframes to-top-in {
-  0%,
-  40% {
-    opacity: 0;
-    visibility: hidden;
-  }
-  to {
-    opacity: 1;
-    visibility: visible;
-  }
+	0%,
+	40% {
+		opacity: 0;
+		visibility: hidden;
+	}
+	to {
+		opacity: 1;
+		visibility: visible;
+	}
 }
 
 /* FAQ disclosure marker */
 details > summary::-webkit-details-marker {
-  display: none;
+	display: none;
 }

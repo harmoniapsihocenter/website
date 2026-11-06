@@ -181,6 +181,23 @@ export function BookingFlow({
           </dl>
         </ThankYou>
       )}
+      <ol
+        role="progressbar"
+        aria-label="Progresul programării"
+        aria-valuemin={1}
+        aria-valuemax={order.length}
+        aria-valuenow={order.indexOf(open) + 1}
+        className="mb-4 flex items-center justify-center gap-2"
+      >
+        {order.map((step) => (
+          <li
+            key={step}
+            className={`h-2.5 rounded-full transition-all duration-300 ${
+              step === open ? "w-8 bg-olive" : done(step, s) ? "w-2.5 bg-olive" : "w-2.5 border-2 border-olive/40"
+            }`}
+          />
+        ))}
+      </ol>
       <ul className="space-y-3">
         {[open, ...order.filter((x) => x !== open)].map((step) => {
           const n = order.indexOf(step) + 1;
