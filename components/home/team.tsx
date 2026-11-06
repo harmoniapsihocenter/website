@@ -6,7 +6,7 @@ import { Rail } from "./rail";
 
 export function Team() {
   return (
-    <section className="relative isolate overflow-hidden py-20 lg:py-28">
+    <section className="relative isolate overflow-hidden pt-20 pb-15 lg:pt-28 lg:pb-21">
       <Image
         src="/images/decor/leaf-lineart.webp"
         alt=""

@@ -5,7 +5,7 @@ import { ButtonLink, Eyebrow } from "../ui";
 
 export function Faq() {
   return (
-    <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
+    <section className="mx-auto grid max-w-7xl gap-12 px-4 py-15 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-21">
       <div className="lg:col-span-8">
         <div data-reveal>
           <Eyebrow>Întrebări frecvente</Eyebrow>

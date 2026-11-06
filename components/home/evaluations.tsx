@@ -14,7 +14,7 @@ export function Evaluations() {
   return (
     // Same lime-50 as the CAS band above, so the colour runs on uninterrupted.
     <section className="bg-lime-50">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-15 pb-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:pt-21 lg:pb-28">
         <div
           data-reveal
           className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none"

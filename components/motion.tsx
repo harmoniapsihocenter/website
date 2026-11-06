@@ -15,7 +15,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *  - data-cas-line: CAS step connector draws with scroll (sequence of the 3 steps)
  *  - data-count: small numbers count up once
  *  - data-parallax: images drift inside their frame (depth)
- *  - data-bloom: the giant brandmark rises out of a section's top edge as it scrolls in (components/home/mark-backdrop.tsx)
  */
 export function PageMotion() {
   useGSAP(() => {
@@ -49,19 +48,6 @@ export function PageMotion() {
           snap: { v: 1 },
           onUpdate: () => void (el.textContent = String(n.v)),
           scrollTrigger: { trigger: el, start: "top 90%", once: true },
-        });
-      });
-
-      // Everything below the logo's middle is covered by the section's band,
-      // so starting it half its height lower hides it completely; scrolling raises it out of the edge, petals last.
-      gsap.utils.toArray<SVGSVGElement>("[data-bloom]").forEach((svg) => {
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: svg, start: "top bottom", end: "top 35%", scrub: 0.8 },
-        });
-        svg.querySelectorAll<SVGPathElement>("[data-bloom-from]").forEach((part, i) => {
-          const [y, scale] = part.dataset.bloomFrom!.split(",").map(Number);
-          // scale pivots on the stem (bottom centre of the viewBox)
-          tl.from(part, { y, scale, svgOrigin: "250.75 249.81", ease: "power2.out", duration: 1 }, i * 0.25);
         });
       });
 

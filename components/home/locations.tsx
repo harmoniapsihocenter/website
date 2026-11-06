@@ -5,7 +5,7 @@ import { Eyebrow } from "../ui";
 
 export function Locations() {
   return (
-    <section id="cabinete" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section id="cabinete" className="mx-auto max-w-7xl px-4 pt-15 pb-2 sm:px-6 lg:px-8 lg:pt-21">
       <div data-reveal className="max-w-2xl">
         <Eyebrow>Cabinete și contact</Eyebrow>
         <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
