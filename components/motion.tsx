@@ -18,7 +18,11 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  */
 export function PageMotion() {
   useGSAP(() => {
+    // Accessibility widget "Oprește animațiile" (components/a11y-widget.tsx): skip, or revert live when switched on.
+    if (document.documentElement.classList.contains("a11y-no-motion")) return;
     const mm = gsap.matchMedia();
+    const stop = () => mm.revert();
+    window.addEventListener("a11y-no-motion", stop);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ease = "power3.out";
 
@@ -59,6 +63,7 @@ export function PageMotion() {
         );
       });
     });
+    return () => window.removeEventListener("a11y-no-motion", stop);
   });
 
   return null;

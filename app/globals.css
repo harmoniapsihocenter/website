@@ -377,3 +377,120 @@ body {
 details > summary::-webkit-details-marker {
 	display: none;
 }
+
+/* Floating buttons (marketing-site-dod A11Y-05), stacked bottom-right in one column: back-to-top at the bottom
+   (app/layout.tsx), accessibility trigger one slot above it (components/a11y-widget.tsx, .fab-up).
+   If something ever takes the bottom edge, raise --fab-offset for both. */
+.fab {
+	--fab-offset: 1rem;
+	position: fixed;
+	right: calc(var(--fab-offset) + env(safe-area-inset-right, 0px));
+	bottom: calc(var(--fab-offset) + env(safe-area-inset-bottom, 0px));
+	z-index: 30;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: 9999px;
+	background: var(--color-olive);
+	color: #fff;
+	box-shadow: 0 8px 24px -8px rgb(44 50 21 / 0.5);
+	transition: background-color 0.2s;
+}
+@media (width >= 40rem) {
+	.fab {
+		--fab-offset: 1.5rem;
+	}
+}
+.fab:hover {
+	background: var(--color-olive-700);
+}
+.fab:focus-visible {
+	outline: 2px solid var(--color-olive);
+	outline-offset: 2px;
+}
+.fab-up {
+	bottom: calc(var(--fab-offset) + 3.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Accessibility panel: right-docked drawer, slides in from the right. */
+@media (prefers-reduced-motion: no-preference) {
+	.a11y-panel[open] {
+		animation: a11y-in 0.3s var(--ease-soft);
+	}
+}
+@keyframes a11y-in {
+	from {
+		opacity: 0;
+		translate: 1.5rem 0;
+	}
+}
+
+/* Accessibility settings, toggled on <html> by applyA11y (lib/a11y.ts). Font size, cursor and the colour
+   filters (contrast/saturation/grayscale/invert) are inline styles set there. */
+.a11y-lh * {
+	line-height: calc(1.5 * var(--a11y-lh)) !important;
+}
+.a11y-ls * {
+	letter-spacing: var(--a11y-ls) !important;
+}
+.a11y-font *:not(code, pre) {
+	font-family: var(--a11y-font) !important;
+}
+/* Invert flips the whole page; flip photos back so they look natural. */
+.a11y-invert :is(img, video, picture) {
+	filter: invert(1) hue-rotate(180deg);
+}
+.a11y-links a {
+	background-color: #ff0 !important;
+	color: #000 !important;
+	text-decoration: underline !important;
+	font-weight: 600 !important;
+}
+.a11y-headings :is(h1, h2, h3, h4, h5, h6) {
+	outline: 2px solid var(--color-olive) !important;
+	outline-offset: 4px;
+	background-color: color-mix(in srgb, var(--color-lime) 35%, transparent) !important;
+}
+/* WCAG 1.4.12 text spacing values */
+.a11y-spacing * {
+	letter-spacing: 0.12em !important;
+	word-spacing: 0.16em !important;
+	line-height: 1.5 !important;
+}
+.a11y-spacing p {
+	margin-bottom: 2em !important;
+}
+.a11y-no-images :is(img, video, picture, [style*="background-image"]) {
+	opacity: 0.08 !important;
+}
+html[style*="cursor"] :is(a, button, input, select, textarea, label, summary) {
+	cursor: inherit !important;
+}
+/* CSS motion off (GSAP is reverted by components/motion.tsx). The scroll-driven back-to-top fade is left alone. */
+.a11y-no-motion,
+.a11y-no-motion *:not([data-to-top]),
+.a11y-no-motion *::before,
+.a11y-no-motion *::after {
+	animation-duration: 0.001ms !important;
+	animation-delay: 0s !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.001ms !important;
+	transition-delay: 0s !important;
+	scroll-behavior: auto !important;
+}
+/* The panel itself stays readable whatever the text settings. */
+.a11y-panel,
+.a11y-panel * {
+	line-height: 1.5 !important;
+	letter-spacing: 0 !important;
+	word-spacing: normal !important;
+}
+.a11y-links .a11y-panel a {
+	background: none !important;
+}
+@media print {
+	.fab {
+		display: none !important;
+	}
+}

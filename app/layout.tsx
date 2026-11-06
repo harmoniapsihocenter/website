@@ -3,6 +3,8 @@ import { Gelasio, Montserrat } from "next/font/google";
 import { ArrowUp } from "@phosphor-icons/react/ssr";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { A11yWidget } from "@/components/a11y-widget";
+import { a11yInitScript } from "@/lib/a11y";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -39,6 +41,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href="https://use.typekit.net/pyw0nyh.css" />
         {/* Marks JS as available before paint so GSAP start states can be set in CSS (see globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Saved accessibility settings (components/a11y-widget.tsx) apply before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: a11yInitScript }} />
         {/* Flower loader: lifts on window load, but not before the flower has opened (~2.2s from navigation start). */}
         <script
           dangerouslySetInnerHTML={{
@@ -64,10 +68,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="#"
           data-to-top
           aria-label="Înapoi sus"
-          className="fixed right-4 bottom-4 z-30 grid size-12 place-items-center rounded-full bg-olive text-white shadow-[0_8px_24px_-8px_rgb(44_50_21/0.5)] transition-colors hover:bg-olive-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive sm:right-6 sm:bottom-6"
+          className="fab"
         >
           <ArrowUp size={20} weight="bold" aria-hidden />
         </a>
+        <A11yWidget />
       </body>
     </html>
   );
