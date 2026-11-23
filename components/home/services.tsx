@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, Baby, Brain, ChatsCircle, ClipboardText, VideoCamera, Waveform } from "@phosphor-icons/react/ssr";
@@ -13,7 +14,8 @@ const icons: Record<string, typeof Brain> = {
   "consultatii-domiciliu-online": VideoCamera,
 };
 
-export function Services() {
+export async function Services() {
+  const t = await getTranslations("Home.Services");
   return (
     <section id="servicii" className="relative isolate overflow-hidden">
       <Image
@@ -27,17 +29,17 @@ export function Services() {
       />
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div data-reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow center>Serviciile noastre</Eyebrow>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Cu ce vă putem ajuta</h2>
+          <Eyebrow center>{t("eyebrow")}</Eyebrow>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t("title")}</h2>
           <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
-            Specialiști care lucrează împreună, pentru adulți și pentru copii.
+            {t("lede")}
           </p>
         </div>
 
         <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {services.map((s) => (
             <li key={s.slug} data-reveal>
-              <ServiceCard s={s} />
+              <ServiceCard s={s} more={t("more")} />
             </li>
           ))}
         </ul>
@@ -46,7 +48,7 @@ export function Services() {
   );
 }
 
-function ServiceCard({ s }: { s: Service }) {
+function ServiceCard({ s, more }: { s: Service; more: string }) {
   const Icon = icons[s.slug] ?? Brain;
   return (
     <Link
@@ -69,7 +71,7 @@ function ServiceCard({ s }: { s: Service }) {
         <h3 className="text-base leading-snug font-semibold tracking-tight text-balance sm:text-lg">{t(s.title)}</h3>
         <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-soft sm:line-clamp-none">{t(s.summary)}</p>
         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-olive sm:mt-5">
-          Află mai multe
+          {more}
           <ArrowRight size={14} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>

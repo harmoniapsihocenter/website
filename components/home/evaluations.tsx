@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { priceOf } from "@/lib/content";
 import { PriceList } from "../price-list";
@@ -10,7 +11,8 @@ const items = [
   "adeverinta-medicala",
 ].map(priceOf);
 
-export function Evaluations() {
+export async function Evaluations() {
+  const t = await getTranslations("Home.Evaluations");
   return (
     // Same lime-50 as the CAS band above, so the colour runs on uninterrupted.
     <section className="bg-lime-50">
@@ -30,7 +32,7 @@ export function Evaluations() {
             <Image
               data-parallax
               src="/images/clinic/evaluari.webp"
-              alt="Materiale pentru evaluarea psihologică a copiilor"
+              alt={t("photoAlt")}
               width={848}
               height={1272}
               sizes="(min-width: 1024px) 440px, 384px"
@@ -41,13 +43,12 @@ export function Evaluations() {
 
         <div className="lg:col-span-7">
           <div data-reveal>
-            <Eyebrow>Evaluări și documente</Eyebrow>
+            <Eyebrow>{t("eyebrow")}</Eyebrow>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              Evaluări psihologice, certificate și dosare CES
+              {t("title")}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-              Evaluări pentru diagnostic, școală sau comisii, în limba română și
-              maghiară. Vă ajutăm să completați dosarul CES.
+              {t("lede")}
             </p>
           </div>
 
@@ -56,8 +57,8 @@ export function Evaluations() {
           </div>
 
           <div data-reveal className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-            <TextLink href="/ces">Despre dosarul CES</TextLink>
-            <TextLink href="/preturi">Toate prețurile</TextLink>
+            <TextLink href="/ces">{t("ces")}</TextLink>
+            <TextLink href="/preturi">{t("prices")}</TextLink>
           </div>
         </div>
       </div>

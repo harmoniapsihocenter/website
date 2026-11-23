@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import {
 	FileText,
@@ -9,22 +10,24 @@ import { locations, prices, t } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../ui";
 import { MarkBackdrop } from "./mark-backdrop";
 
-const documents = [
-	{ Icon: FileText, text: "Bilet de trimitere" },
-	{ Icon: IdentificationCard, text: "Act de identitate" },
-	{ Icon: IdentificationCard, text: "Card de sănătate" },
-];
+export async function Cas() {
+	const tr = await getTranslations("Home.Cas");
+	const documents = [
+		{ Icon: FileText, text: tr("docReferral") },
+		{ Icon: IdentificationCard, text: tr("docId") },
+		{ Icon: IdentificationCard, text: tr("docCard") },
+	];
 
-const steps = [
+	const steps = [
 	{
 		Icon: FileText,
-		title: "Bilet de trimitere",
-		text: "Îl cereți de la medicul de familie, pentru specialitatea psihiatrie.",
+		title: tr("step1Title"),
+		text: tr("step1Text"),
 	},
 	{
 		Icon: Phone,
-		title: "Programare telefonică",
-		text: "Sunați-ne să aflați locurile disponibile luna aceasta. Fondurile CAS sunt limitate lunar.",
+		title: tr("step2Title"),
+		text: tr("step2Text"),
 		extra: (
 			<div className="mt-4 flex flex-wrap gap-2">
 				{locations.map((l) => (
@@ -44,8 +47,8 @@ const steps = [
 	},
 	{
 		Icon: Stethoscope,
-		title: "Consultația",
-		text: "Veniți la cabinet cu documentele de mai jos. Nu plătiți nimic.",
+		title: tr("step3Title"),
+		text: tr("step3Text"),
 		extra: (
 			<ul className="mt-4 flex flex-wrap gap-2">
 				{documents.map(({ Icon, text }) => (
@@ -59,11 +62,10 @@ const steps = [
 			</ul>
 		),
 	},
-];
+	];
 
-// Full-bleed band opened by the giant brandmark (MarkBackdrop: logo at the top, lime-50 from its middle down). CNAS card with
-// what's covered on the left, vertical step timeline on the right.
-export function Cas() {
+	// Full-bleed band opened by the giant brandmark (MarkBackdrop: logo at the top, lime-50 from its middle down). CNAS card with
+	// what's covered on the left, vertical step timeline on the right.
 	return (
 		<section
 			id="cas"
@@ -72,29 +74,28 @@ export function Cas() {
 			<MarkBackdrop />
 			<div className="mx-auto grid max-w-7xl gap-14 px-4 pt-20 pb-15 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:pt-28 lg:pb-21">
 				<div data-reveal className="lg:col-span-5">
-					<Eyebrow>Decontat prin CAS</Eyebrow>
+					<Eyebrow>{tr("eyebrow")}</Eyebrow>
 					<h2
 						id="cas-title"
 						className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-						Consultații gratuite cu bilet de trimitere
+						{tr("title")}
 					</h2>
 					<p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
-						Costul este acoperit de Casa de Asigurări de Sănătate, în limita
-						fondurilor lunare.
+						{tr("lede")}
 					</p>
 
 					<div className="mt-10 rounded-2xl bg-white p-6 shadow-soft">
 						<div className="flex items-center gap-5">
 							<Image
 								src="/images/partners/cnas.webp"
-								alt="Sigla Casei Naționale de Asigurări de Sănătate (CNAS)"
+								alt={tr("cnasAlt")}
 								width={400}
 								height={249}
 								sizes="96px"
 								className="h-auto w-24 shrink-0"
 							/>
 							<p className="text-sm leading-snug text-ink-soft">
-								Cabinet în contract cu Casa de Asigurări de Sănătate
+								{tr("contract")}
 							</p>
 						</div>
 						<dl className="mt-6 divide-y divide-ink/10 border-t border-ink/10">
@@ -107,10 +108,10 @@ export function Cas() {
 										<dt className="text-sm leading-snug">{t(p.name)}</dt>
 										<dd className="shrink-0 text-right">
 											<span className="block text-sm font-semibold text-olive">
-												Gratuit
+												{tr("free")}
 											</span>
 											<span className="block text-xs text-ink-soft">
-												{p.price} lei fără bilet
+												{tr("withoutReferral", { price: p.price })}
 											</span>
 										</dd>
 									</div>
@@ -148,7 +149,7 @@ export function Cas() {
 					</ol>
 					<div data-reveal className="mt-10 pl-[4.25rem] sm:pl-[4.5rem]">
 						<ButtonLink href="/cas">
-							Află mai multe<span className="sr-only"> despre CAS</span>
+							{tr("more")}<span className="sr-only"> {tr("moreSr")}</span>
 						</ButtonLink>
 					</div>
 				</div>

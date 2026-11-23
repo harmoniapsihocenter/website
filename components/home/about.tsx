@@ -1,32 +1,31 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { CalendarCheck, MapPin, UsersThree } from "@phosphor-icons/react/ssr";
 import { locations, team } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../ui";
 
-const statement =
-  "Harmonia a pornit în 2021, din inițiativa Dr. Vaida Ildikó, medic psihiatru, și a soțului ei, Vaida István Gellért, preot reformat. Amândoi cred că grija pentru sănătatea sufletească ne ajută să trăim în armonie cu noi înșine și cu cei din jur. Astăzi, psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru copii și adulți, fără niciun tabu în a cere ajutor.";
-
 // Dark olive band (same as the values band on /despre-noi): statement + facts beside the founders' portrait with a
 // floating caption card.
-export function About() {
+export async function About() {
+  const t = await getTranslations("Home.About");
   const facts = [
-    { Icon: CalendarCheck, value: 2021, label: "anul înființării" },
-    { Icon: UsersThree, value: team.length, label: "specialiști" },
-    { Icon: MapPin, value: locations.length, label: "cabinete în Cluj" },
+    { Icon: CalendarCheck, value: 2021, label: t("factYear") },
+    { Icon: UsersThree, value: team.length, label: t("factTeam") },
+    { Icon: MapPin, value: locations.length, label: t("factLocations") },
   ];
 
   return (
     <section className="bg-olive-900 text-white">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
         <div data-reveal className="lg:col-span-6">
-          <Eyebrow light>Despre noi</Eyebrow>
+          <Eyebrow light>{t("eyebrow")}</Eyebrow>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            O echipă, pentru copii și adulți
+            {t("title")}
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">{statement}</p>
+          <p className="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">{t("statement")}</p>
           <div className="mt-8">
             <ButtonLink href="/despre-noi" variant="lime">
-              Povestea Harmonia
+              {t("story")}
             </ButtonLink>
           </div>
 
@@ -53,7 +52,7 @@ export function About() {
             <Image
               data-parallax
               src="/images/team/vaida-ildiko-si-gellert.webp"
-              alt="Dr. Vaida Ildikó și Vaida István Gellért, fondatorii Harmonia Psihocenter"
+              alt={t("photoAlt")}
               width={773}
               height={1000}
               sizes="(min-width: 1280px) 510px, (min-width: 1024px) 40vw, (min-width: 448px) 448px, 100vw"
@@ -61,8 +60,8 @@ export function About() {
             />
           </div>
           <p className="absolute right-4 bottom-0 max-w-xs rounded-2xl bg-white p-4 text-sm leading-snug text-ink shadow-soft sm:right-8 lg:-bottom-8 lg:-left-8 lg:right-auto">
-            <span className="block font-semibold">Dr. Vaida Ildikó și Vaida István Gellért</span>
-            <span className="text-ink-soft">Fondatorii Harmonia Psihocenter</span>
+            <span className="block font-semibold">{t("foundersNames")}</span>
+            <span className="text-ink-soft">{t("founders")}</span>
           </p>
         </div>
       </div>

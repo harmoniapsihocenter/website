@@ -93,5 +93,84 @@
     "pages": "Oldalak",
     "anpcSal": "ANPC – Alternatív vitarendezés",
     "anpcSol": "Online vitarendezés"
+  },
+  "Home": {
+    "Hero": {
+      "aiImage": "MI által generált kép",
+      "eyebrow": "Kolozsvári <br></br>mentálhigiénés központ",
+      "title": "Támogatás <em>a lelki egyensúlyáért</em>",
+      "lede": "Pszichiátria, pszichológia, pszichoterápia és logopédia gyermekeknek és felnőtteknek. Konzultáció román és magyar nyelven.",
+      "seeServices": "Szolgáltatásaink",
+      "trustAges": "Gyermekek és felnőttek",
+      "trustLanguages": "Román és magyar nyelven",
+      "trustPrivate": "Diszkrét, bizalmas környezet",
+      "scroll": "Görgetés a szolgáltatásokhoz"
+    },
+    "Services": {
+      "eyebrow": "Szolgáltatásaink",
+      "title": "Miben segíthetünk",
+      "lede": "Együtt dolgozó szakemberek felnőtteknek és gyermekeknek.",
+      "more": "Tudjon meg többet"
+    },
+    "About": {
+      "eyebrow": "Rólunk",
+      "title": "Egy csapat gyermekekért és felnőttekért",
+      "statement": "A Harmonia 2021-ben indult Dr. Vajda Ildikó pszichiáter és férje, Vajda István Gellért református lelkész kezdeményezésére. Mindketten hiszik, hogy a lelki egészségünkre való odafigyelés segít harmóniában élni önmagunkkal és a környezetünkkel. Ma pszichiáterek, pszichológusok, pszichoterapeuták és logopédusok dolgoznak együtt gyermekekért és felnőttekért, tabuk nélkül a segítségkérés körül.",
+      "story": "A Harmonia története",
+      "factYear": "alapítás éve",
+      "factTeam": "szakember",
+      "factLocations": "rendelő Kolozsváron",
+      "photoAlt": "Dr. Vajda Ildikó és Vajda István Gellért, a Harmonia Psihocenter alapítói",
+      "foundersNames": "Dr. Vajda Ildikó és Vajda István Gellért",
+      "founders": "A Harmonia Psihocenter alapítói"
+    },
+    "Team": {
+      "eyebrow": "Csapatunk",
+      "title": "Szakembereink",
+      "lede": "Tapasztalt orvosok, pszichológusok és logopédusok, minden lépésnél Ön mellett.",
+      "railLabel": "A Harmonia Psihocenter szakemberei",
+      "prev": "Előző",
+      "next": "Következő",
+      "all": "A teljes csapat"
+    },
+    "Cas": {
+      "eyebrow": "CAS által támogatott",
+      "title": "Ingyenes konzultáció beutalóval",
+      "lede": "A költséget az Egészségbiztosítási Pénztár (CAS) fedezi, a havi keret erejéig.",
+      "cnasAlt": "Az Országos Egészségbiztosítási Pénztár (CNAS) logója",
+      "contract": "Az Egészségbiztosítási Pénztárral szerződött rendelő",
+      "free": "Ingyenes",
+      "withoutReferral": "{price} lej beutaló nélkül",
+      "docReferral": "Beutaló",
+      "docId": "Személyi igazolvány",
+      "docCard": "Egészségügyi kártya",
+      "step1Title": "Beutaló",
+      "step1Text": "Kérje a háziorvosától, pszichiátriai szakrendelésre.",
+      "step2Title": "Telefonos bejelentkezés",
+      "step2Text": "Hívjon minket, és megtudhatja az e havi szabad időpontokat. A CAS-keret havonta korlátozott.",
+      "step3Title": "A konzultáció",
+      "step3Text": "Jöjjön a rendelőbe az alábbi iratokkal. Nem kell fizetnie.",
+      "more": "Tudjon meg többet",
+      "moreSr": "a CAS-ról"
+    },
+    "Evaluations": {
+      "photoAlt": "Gyermekek pszichológiai felméréséhez használt eszközök",
+      "eyebrow": "Felmérések és iratok",
+      "title": "Pszichológiai felmérések, igazolások és CES-dossziék",
+      "lede": "Felmérések diagnózishoz, iskolához vagy bizottságokhoz, román és magyar nyelven. Segítünk összeállítani a CES-dossziét.",
+      "ces": "A CES-dossziéról",
+      "prices": "Minden ár"
+    },
+    "Faq": {
+      "eyebrow": "Gyakori kérdések",
+      "title": "Válaszok a leggyakoribb kérdésekre",
+      "asideTitle": "Nem találta a választ?",
+      "asideText": "Hívjon vagy írjon nekünk, szívesen segítünk.",
+      "contact": "Lépjen kapcsolatba velünk"
+    },
+    "Locations": {
+      "eyebrow": "Rendelők és elérhetőség",
+      "title": "Két kolozsvári helyszínen várjuk"
+    }
   }
 }

@@ -6,10 +6,14 @@ import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 // Native scroll-snap row; buttons only nudge the scroll position for mouse users.
 export function Rail({
   label,
+  prev,
+  next,
   footer,
   children,
 }: {
   label: string;
+  prev: string;
+  next: string;
   footer: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -31,10 +35,10 @@ export function Rail({
       <div className="mx-auto mt-2 flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {footer}
         <div className="hidden gap-2 sm:flex">
-          <button type="button" onClick={() => nudge(-1)} aria-label="Înapoi" className={btn}>
+          <button type="button" onClick={() => nudge(-1)} aria-label={prev} className={btn}>
             <ArrowLeft size={18} aria-hidden />
           </button>
-          <button type="button" onClick={() => nudge(1)} aria-label="Înainte" className={btn}>
+          <button type="button" onClick={() => nudge(1)} aria-label={next} className={btn}>
             <ArrowRight size={18} aria-hidden />
           </button>
         </div>

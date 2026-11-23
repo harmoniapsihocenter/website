@@ -1,16 +1,18 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ChatCircleDots, Phone, Plus } from "@phosphor-icons/react/ssr";
 import { faq, locations, t } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../ui";
 
-export function Faq() {
+export async function Faq() {
+  const tr = await getTranslations("Home.Faq");
   return (
     <section className="mx-auto grid max-w-7xl gap-12 px-4 py-15 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-21">
       <div className="lg:col-span-8">
         <div data-reveal>
-          <Eyebrow>Întrebări frecvente</Eyebrow>
+          <Eyebrow>{tr("eyebrow")}</Eyebrow>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Răspunsuri la cele mai comune întrebări
+            {tr("title")}
           </h2>
         </div>
 
@@ -43,8 +45,8 @@ export function Faq() {
           <span className="grid size-14 place-items-center rounded-full bg-white text-olive shadow-soft">
             <ChatCircleDots size={26} aria-hidden />
           </span>
-          <h3 className="mt-6 text-xl font-semibold tracking-tight">Nu ați găsit răspunsul?</h3>
-          <p className="mt-2 text-base leading-relaxed text-ink-soft">Sunați-ne sau scrieți-ne, vă ajutăm cu drag.</p>
+          <h3 className="mt-6 text-xl font-semibold tracking-tight">{tr("asideTitle")}</h3>
+          <p className="mt-2 text-base leading-relaxed text-ink-soft">{tr("asideText")}</p>
           <ul className="mt-5 space-y-1">
             {locations.map((l) => (
               <li key={l.id}>
@@ -59,7 +61,7 @@ export function Faq() {
             ))}
           </ul>
           <div className="mt-6">
-            <ButtonLink href="/contact">Contactează-ne</ButtonLink>
+            <ButtonLink href="/contact">{tr("contact")}</ButtonLink>
           </div>
         </div>
       </aside>

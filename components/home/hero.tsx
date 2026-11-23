@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import Image, { getImageProps } from "next/image";
 import {
 	CalendarBlank,
@@ -7,14 +8,13 @@ import {
 	Translate,
 	UsersThree,
 } from "@phosphor-icons/react/ssr";
-import { site } from "@/lib/content";
 import { ButtonLink } from "../ui";
 
 const trust = [
-	{ Icon: UsersThree, label: "Copii și adulți" },
-	{ Icon: Translate, label: "Română și maghiară" },
-	{ Icon: ShieldCheck, label: "Cadru discret și confidențial" },
-];
+	{ Icon: UsersThree, key: "trustAges" },
+	{ Icon: Translate, key: "trustLanguages" },
+	{ Icon: ShieldCheck, key: "trustPrivate" },
+] as const;
 
 // Art-directed background (sources/new_hero_background/original): landscape from lg up, portrait below.
 // Decorative render, not a photo of the clinic → empty alt.
@@ -35,7 +35,9 @@ const { srcSet: mobile, ...img } = getImageProps({
 }).props;
 
 // Full-bleed hero: centered copy over a calm, sunlit green reading nook.
-export function Hero() {
+export async function Hero() {
+	const t = await getTranslations("Home.Hero");
+	const tc = await getTranslations("Common");
 	return (
 		<section className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-olive-900 text-white lg:min-h-[calc(100svh-72px)]">
 			<picture>
@@ -52,7 +54,7 @@ export function Hero() {
 			{/* EU AI Act art. 50: the room is an AI render that reads as a real place, so it's labelled on every breakpoint.
           Bottom-left, clear of the floating buttons on the right. */}
 			<p className="absolute bottom-3 left-4 px-3 py-1 text-[0.6875rem] font-medium text-white/20 backdrop-blur-sm sm:bottom-4 sm:left-6">
-				Imagine generată cu AI
+				{t("aiImage")}
 			</p>
 			{/* Dims the room so the copy reads; darkest behind the text column, the room stays visible at the edges. */}
 			<div
@@ -79,8 +81,7 @@ export function Hero() {
 							className="h-px w-6 shrink-0 bg-white/50 sm:w-12"
 						/>
 						<span>
-							Centrul de sănătate mintală <br />
-							din Cluj-Napoca
+							{t.rich("eyebrow", { br: () => <br /> })}
 						</span>
 						<span
 							aria-hidden
@@ -88,8 +89,7 @@ export function Hero() {
 						/>
 					</span>
 					<span className="mt-5 block sm:mt-7 text-[clamp(2.375rem,1.4rem+3.9vw,4.5rem)] leading-[1.08] font-medium tracking-tight text-balance">
-						Sprijin pentru{" "}
-						<span className="font-bold text-lime">echilibrul tău mental</span>
+						{t.rich("title", { em: (c) => <span className="font-bold text-lime">{c}</span> })}
 					</span>
 				</h1>
 
@@ -97,8 +97,7 @@ export function Hero() {
 					data-hero-in
 					style={{ "--d": "0.1s" } as React.CSSProperties}
 					className="mx-auto mt-6 max-w-[36rem] sm:mt-9 text-base leading-relaxed text-white/90 sm:text-xl">
-					Psihiatrie, psihologie, psihoterapie și logopedie pentru copii și
-					adulți. Consultații în română și maghiară.
+					{t("lede")}
 				</p>
 
 				<div
@@ -110,7 +109,7 @@ export function Hero() {
 						variant="lime"
 						size="lg"
 						icon={<CalendarBlank size={20} aria-hidden />}>
-						Programează-te
+						{tc("book")}
 					</ButtonLink>
 					<ButtonLink
 						href="#servicii"
@@ -118,7 +117,7 @@ export function Hero() {
 						size="lg"
 						arrow={false}
 						icon={<SquaresFour size={20} aria-hidden />}>
-						Vezi serviciile
+						{t("seeServices")}
 					</ButtonLink>
 				</div>
 
@@ -126,12 +125,12 @@ export function Hero() {
 					data-hero-in
 					style={{ "--d": "0.3s" } as React.CSSProperties}
 					className="mx-auto mt-8 grid max-w-md grid-cols-3 divide-x divide-white/25 sm:mt-14 lg:mt-10">
-					{trust.map(({ Icon, label }) => (
+					{trust.map(({ Icon, key }) => (
 						<li
-							key={label}
+							key={key}
 							className="flex flex-col items-center gap-2.5 px-3 text-xs leading-snug font-semibold sm:text-sm">
 							<Icon size={28} weight="light" aria-hidden />
-							{label}
+							{t(key)}
 						</li>
 					))}
 				</ul>
@@ -143,7 +142,7 @@ export function Hero() {
 				href="#servicii"
 				data-hero-in
 				style={{ "--d": "0.5s" } as React.CSSProperties}
-				aria-label="Derulează la servicii"
+				aria-label={t("scroll")}
 				className="absolute inset-x-0 bottom-2 mx-auto grid size-12 place-items-center rounded-full text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white sm:bottom-4">
 				<CaretDown size={30} aria-hidden className="hero-scroll-caret" />
 			</a>

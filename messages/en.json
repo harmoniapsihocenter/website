@@ -93,5 +93,84 @@
     "pages": "Pages",
     "anpcSal": "ANPC – Alternative dispute resolution",
     "anpcSol": "Online dispute resolution"
+  },
+  "Home": {
+    "Hero": {
+      "aiImage": "AI-generated image",
+      "eyebrow": "Mental health centre <br></br>in Cluj-Napoca",
+      "title": "Support for <em>your mental balance</em>",
+      "lede": "Psychiatry, psychology, psychotherapy and speech therapy for children and adults. Consultations in Romanian and Hungarian.",
+      "seeServices": "See our services",
+      "trustAges": "Children and adults",
+      "trustLanguages": "Romanian and Hungarian",
+      "trustPrivate": "Discreet and confidential",
+      "scroll": "Scroll to services"
+    },
+    "Services": {
+      "eyebrow": "Our services",
+      "title": "How we can help",
+      "lede": "Specialists working together, for adults and for children.",
+      "more": "Learn more"
+    },
+    "About": {
+      "eyebrow": "About us",
+      "title": "One team, for children and adults",
+      "statement": "Harmonia was founded in 2021 on the initiative of Dr. Vaida Ildikó, psychiatrist, and her husband, Vaida István Gellért, a Reformed minister. Both believe that caring for our mental health helps us live in harmony with ourselves and with those around us. Today, psychiatrists, psychologists, psychotherapists and speech therapists work together, for children and adults, with no taboo around asking for help.",
+      "story": "The Harmonia story",
+      "factYear": "year founded",
+      "factTeam": "specialists",
+      "factLocations": "clinics in Cluj",
+      "photoAlt": "Dr. Vaida Ildikó and Vaida István Gellért, founders of Harmonia Psihocenter",
+      "foundersNames": "Dr. Vaida Ildikó and Vaida István Gellért",
+      "founders": "Founders of Harmonia Psihocenter"
+    },
+    "Team": {
+      "eyebrow": "Our team",
+      "title": "Our specialists",
+      "lede": "Experienced doctors, psychologists and speech therapists, by your side at every step.",
+      "railLabel": "Harmonia Psihocenter specialists",
+      "prev": "Previous",
+      "next": "Next",
+      "all": "Meet the whole team"
+    },
+    "Cas": {
+      "eyebrow": "Covered by CAS",
+      "title": "Free consultations with a referral",
+      "lede": "The cost is covered by the Health Insurance House (CAS), within its monthly funds.",
+      "cnasAlt": "Logo of the National Health Insurance House (CNAS)",
+      "contract": "Clinic under contract with the Health Insurance House",
+      "free": "Free",
+      "withoutReferral": "{price} lei without referral",
+      "docReferral": "Referral",
+      "docId": "ID document",
+      "docCard": "Health card",
+      "step1Title": "Referral",
+      "step1Text": "Ask your family doctor for a referral to psychiatry.",
+      "step2Title": "Book by phone",
+      "step2Text": "Call us to find out this month's available slots. CAS funds are limited each month.",
+      "step3Title": "The consultation",
+      "step3Text": "Come to the clinic with the documents below. You pay nothing.",
+      "more": "Learn more",
+      "moreSr": "about CAS"
+    },
+    "Evaluations": {
+      "photoAlt": "Materials for the psychological assessment of children",
+      "eyebrow": "Assessments and documents",
+      "title": "Psychological assessments, certificates and CES files",
+      "lede": "Assessments for diagnosis, school or committees, in Romanian and Hungarian. We help you complete your CES file.",
+      "ces": "About the CES file",
+      "prices": "All prices"
+    },
+    "Faq": {
+      "eyebrow": "Frequently asked questions",
+      "title": "Answers to the most common questions",
+      "asideTitle": "Didn't find your answer?",
+      "asideText": "Call or write to us, we are happy to help.",
+      "contact": "Contact us"
+    },
+    "Locations": {
+      "eyebrow": "Clinics and contact",
+      "title": "Visit us at two locations in Cluj-Napoca"
+    }
   }
 }
