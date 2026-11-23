@@ -16,9 +16,9 @@ export function LanguageSwitcher({ inline = false }: { inline?: boolean }) {
   const t = useTranslations("Lang");
   const locale = useLocale();
   const pathname = usePathname();
-  const { locale: _, ...params } = useParams<{ locale: string; slug?: string }>();
+  const { slug } = useParams<{ slug?: string }>();
   // ponytail: cast — every route's params are a subset of { slug }; typed per-route hrefs add nothing here.
-  const href = { pathname, params } as Parameters<typeof getPathname>[0]["href"];
+  const href = { pathname, params: slug ? { slug } : {} } as Parameters<typeof getPathname>[0]["href"];
 
   const items = routing.locales.map((l) => (
     <li key={l}>

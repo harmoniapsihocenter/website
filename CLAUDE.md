@@ -106,8 +106,20 @@ filled so far. Read JSON in Server Components only.
 ## Languages
 
 Three locales, matching the old site: **ro** (default, at `/`), **en** (`/en/...`), **hu** (`/hu/...`).
-Follow the Next i18n guide in `node_modules/next/dist/docs/`. Set `<html lang>` per locale. Every page has
-`alternates.languages` (hreflang ro-RO / en / hu-HU + x-default → ro).
+Built with **next-intl** (`localePrefix: "as-needed"`, no browser-language redirect, no locale cookie):
+
+- Routes live under `app/[locale]/` with RO folder names. Translated slugs (`/en/services`, `/hu/szolgaltatasok`, …)
+  are the `pathnames` map in `i18n/routing.ts` — the one place to add a route. `proxy.ts` runs the next-intl middleware.
+- Locale comes from the `[locale]` root param (`i18n/request.ts` reads `next/root-params`), so pages stay static.
+- **All static UI text** goes in `messages/{ro,en,hu}.json` (one namespace per page/section). Server Components use
+  `getTranslations`; when a file also uses the content `t()` from `lib/content.ts`, name the translator `tr`.
+  Client components use `useTranslations` with only their namespaces passed down: site-wide ones via the layout
+  provider (`A11y`, `Menu`, `Lang`), page forms via a nested `NextIntlClientProvider` + `pick()` (`lib/i18n.ts`).
+- Internal links: `Link` / `getPathname` from `@/i18n/navigation`; dynamic routes as `{ pathname: "/servicii/[slug]", params }`.
+- Metadata: `pageMetadata()` in `lib/metadata.ts` sets title, description, OG, canonical and hreflang (ro-RO / en / hu-HU + x-default → ro).
+- `npm run check:i18n` — key parity across the three files + no Romanian left hardcoded in `app/`/`components/`. Run it with build + lint.
+- `content/*.json` (services, team, faq, legal, …) is still RO only and goes to Payload CMS later — see `docs/payload-handoff.md`.
+- `/v1` (old design) stays RO only.
 
 ## SEO — nothing from the old site gets lost
 
