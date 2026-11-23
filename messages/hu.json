@@ -420,5 +420,94 @@
     ],
     "linkTests": "Pszichológiai tesztek",
     "linkPrices": "Minden ár"
+  },
+  "Contact": {
+    "meta": {
+      "title": "Hívjon ma - Harmonia Psihocenter",
+      "description": "Harmonia Psihocenter, Kolozsvár: Zambilei utca 3. és 21 Decembrie 1989 sugárút 37. Telefon, e-mail és kapcsolatfelvételi űrlap."
+    },
+    "title": "Kapcsolat",
+    "lede": "Kérdése van szolgáltatásainkkal kapcsolatban, időpontot szeretne foglalni, vagy a beutalóval igénybe vehető ingyenes konzultációról érdeklődne? Állunk rendelkezésére.",
+    "locationsEyebrow": "Rendelőink",
+    "locationsTitle": "Két kolozsvári helyszínen várjuk",
+    "formEyebrow": "Kapcsolatfelvételi űrlap",
+    "formTitle": "Írjon nekünk",
+    "formLede": "Töltse ki az űrlapot, és munkatársaink hamarosan felveszik Önnel a kapcsolatot, hogy segítsenek megtenni az első lépést.",
+    "casNote": "Ingyenes konzultáció csak háziorvosi beutalóval lehetséges. Kérjük, előre telefonáljon.",
+    "form": {
+      "name": "Név",
+      "phone": "Telefon",
+      "email": "E-mail",
+      "subject": "Tárgy",
+      "message": "Üzenet",
+      "submit": "Üzenet küldése",
+      "sentTitle": "Üzenetét elküldtük",
+      "sentText": "Munkatársaink hamarosan felveszik Önnel a kapcsolatot, hogy segítsenek megtenni az első lépést.",
+      "close": "Bezárás"
+    }
+  },
+  "Forms": {
+    "consent": "Hozzájárulok adataim kezeléséhez az <link>adatvédelmi szabályzat</link> szerint.",
+    "thanks": "Köszönjük!",
+    "backHome": "Vissza a főoldalra"
+  },
+  "BookingPage": {
+    "metaTitle": "Online időpontfoglalás",
+    "metaDescription": "Kérjen időpontot pszichiáterhez, pszichológushoz, pszichoterapeutához vagy logopédushoz a kolozsvári Harmonia Psihocenterben.",
+    "title": "Időpontfoglalás",
+    "lede": "Válassza ki a szolgáltatást, a szakembert és a megfelelő időpontot. A kérés még nem foglalás: a recepció ellenőrzi, és visszaigazolással jelentkezik.",
+    "optionCes": "Felmérések a CES-dossziéhoz",
+    "optionCas": "Konzultáció CAS-támogatással (beutalóval)",
+    "nextTitle": "Mi következik",
+    "next": [
+      "A recepció ellenőrzi a választott szakember elérhetőségét.",
+      "Felhívjuk vagy írunk Önnek, hogy egyeztessük a napot és az órát.",
+      "Megkapja az időpont visszaigazolását. Szeretettel várjuk!"
+    ],
+    "phoneTitle": "Inkább telefonálna?",
+    "casNote": "A CAS által támogatott konzultációhoz háziorvosi beutaló szükséges."
+  },
+  "Booking": {
+    "steps": {
+      "service": "Szolgáltatás",
+      "specialist": "Szakember",
+      "time": "Dátum és időpont",
+      "location": "Helyszín",
+      "details": "Az Ön adatai"
+    },
+    "online": "Online",
+    "onlineSub": "Videókonzultáció",
+    "any": "Bármely szabad szakember",
+    "anyAssigned": "Bármely → {name}",
+    "anySub": "Minden szabad időpontot lát, a szakembert mi választjuk",
+    "sentTitle": "Kérését elküldtük",
+    "sentText": "A recepció ellenőrzi az elérhetőséget, és felveszi Önnel a kapcsolatot az időpont visszaigazolásához.",
+    "again": "Új időpont",
+    "progress": "A foglalás állapota",
+    "stepDone": "{n}. lépés, kész",
+    "edit": "Módosítás",
+    "name": "Teljes név",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "notes": "Megjegyzés (nem kötelező)",
+    "notesPlaceholder": "Például: gyermek részére, preferált nyelv",
+    "submit": "Kérés elküldése",
+    "prevMonth": "Előző hónap",
+    "nextMonth": "Következő hónap",
+    "weekdays": [
+      "H",
+      "K",
+      "Sze",
+      "Cs",
+      "P",
+      "Szo",
+      "V"
+    ],
+    "dayUnavailable": "{day}, nem elérhető",
+    "slotBusy": "{time}, foglalt",
+    "busy": "foglalt",
+    "pickDay": "Válasszon egy napot a naptárban a szabad időpontokhoz.",
+    "free": "Szabad",
+    "busyLegend": "Foglalt"
   }
 }

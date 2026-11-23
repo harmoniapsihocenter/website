@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import { EnvelopeSimple, FacebookLogo, InstagramLogo, TiktokLogo } from "@phosphor-icons/react/ssr";
-import { locations, site } from "@/lib/content";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import { locations, site, type Locale } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { LocationCard } from "@/components/location-card";
 import { Eyebrow } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
 import { PageMotion } from "@/components/motion";
 
-// Ported from the old contact-harmonia-psihocenter.html
-export const metadata: Metadata = {
-  title: { absolute: "Sunați Harmonia Psihocenter" },
-  description:
-    "Contact Harmonia Psihocenter: Str. Zambilei nr. 3 și Bd. 21 Decembrie 1989 nr. 37, Cluj-Napoca. Telefon, email și formular de contact.",
-  alternates: { canonical: "/contact" },
-};
+// Title ported from the old contact-harmonia-psihocenter.html (+ hu/kapcsolat-harmonia-psihocenter-hu.html).
+export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
+  const tr = await getTranslations("Contact.meta");
+  return pageMetadata({ locale: (await params).locale as Locale, href: "/contact", title: tr("title"), absolute: true, description: tr("description") });
+}
 
 const socials = [
   { href: site.socials.facebook, label: "Facebook", Icon: FacebookLogo },
@@ -21,19 +23,20 @@ const socials = [
   { href: site.socials.tiktok, label: "TikTok", Icon: TiktokLogo },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const tr = await getTranslations("Contact");
   return (
     <>
       <PageHero
-        title="Contact"
-        lede="Aveți întrebări despre servicii, doriți o programare sau vreți să aflați despre consultațiile gratuite cu bilet de trimitere? Vă stăm la dispoziție."
+        title={tr("title")}
+        lede={tr("lede")}
       />
 
       <section aria-labelledby="cabinete" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
         <div data-reveal className="max-w-2xl">
-          <Eyebrow>Cabinetele noastre</Eyebrow>
+          <Eyebrow>{tr("locationsEyebrow")}</Eyebrow>
           <h2 id="cabinete" className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Vă așteptăm în două locații din Cluj-Napoca
+            {tr("locationsTitle")}
           </h2>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -46,10 +49,10 @@ export default function ContactPage() {
       <section className="bg-lime-50">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
           <div data-reveal className="lg:col-span-4">
-            <Eyebrow>Formular de contact</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Scrieți-ne</h2>
+            <Eyebrow>{tr("formEyebrow")}</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("formTitle")}</h2>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Completați formularul, iar colegii noștri vă vor contacta în curând pentru a vă ajuta să faceți primul pas.
+              {tr("formLede")}
             </p>
             <a href={`mailto:${site.email}`} className="mt-8 flex min-h-11 items-center gap-3 font-semibold break-all hover:text-olive">
               <EnvelopeSimple size={20} className="shrink-0 text-olive" aria-hidden />
@@ -71,11 +74,14 @@ export default function ContactPage() {
               ))}
             </ul>
             <p className="mt-10 border-t border-ink/15 pt-5 text-sm leading-relaxed text-ink-soft">
-              Consultația gratuită este posibilă doar cu bilet de trimitere de la medicul de familie. Vă rugăm să sunați în avans.
+              {tr("casNote")}
             </p>
           </div>
 
-          <ContactForm />
+          {/* Only the namespaces the form (client) reads. */}
+          <NextIntlClientProvider messages={pick(await getMessages(), ["Contact", "Forms"])}>
+            <ContactForm />
+          </NextIntlClientProvider>
         </div>
       </section>
       <PageMotion />

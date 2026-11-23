@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui";
 
 /**
@@ -21,6 +22,7 @@ export function ThankYou({
   onClose: () => void;
   children?: React.ReactNode;
 }) {
+  const t = useTranslations("Forms");
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -68,7 +70,7 @@ export function ThankYou({
         </div>
 
         <p className="ty-up mt-10 text-xs font-semibold tracking-[0.18em] text-olive uppercase" style={{ "--d": "0.55s" } as React.CSSProperties}>
-          Mulțumim!
+          {t("thanks")}
         </p>
         <h2 id="ty-title" className="ty-up mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl" style={{ "--d": "0.65s" } as React.CSSProperties}>
           {title}
@@ -82,7 +84,7 @@ export function ThankYou({
           </div>
         )}
         <div className="ty-up mt-10 flex flex-col items-center gap-3 sm:flex-row" style={{ "--d": "0.95s" } as React.CSSProperties}>
-          <ButtonLink href="/">Înapoi la pagina principală</ButtonLink>
+          <ButtonLink href="/">{t("backHome")}</ButtonLink>
           <button
             type="button"
             onClick={() => ref.current?.close()}

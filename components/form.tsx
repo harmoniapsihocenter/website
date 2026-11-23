@@ -1,3 +1,6 @@
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+
 // Soft (rounded), native form controls. Design only for now: forms have no action until the Server Action is wired.
 const control =
   "mt-2 block w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/70 transition focus:border-olive focus:outline-2 focus:outline-offset-0 focus:outline-olive/30";
@@ -43,15 +46,18 @@ export function TextArea({ label, name, required, className = "", ...rest }: Com
 }
 
 export function Consent() {
+  const t = useTranslations("Forms");
   return (
     <label className="flex items-start gap-3 text-sm text-ink-soft">
       <input type="checkbox" name="consent" required className="mt-0.5 size-5 shrink-0 accent-olive" />
       <span>
-        Sunt de acord cu prelucrarea datelor conform{" "}
-        <a href="/politica-de-confidentialitate" className="font-semibold text-olive underline underline-offset-4">
-          politicii de confidențialitate
-        </a>
-        .
+        {t.rich("consent", {
+          link: (c) => (
+            <Link href="/politica-de-confidentialitate" className="font-semibold text-olive underline underline-offset-4">
+              {c}
+            </Link>
+          ),
+        })}
       </span>
     </label>
   );

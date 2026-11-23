@@ -1,56 +1,59 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Clock, Phone } from "@phosphor-icons/react/ssr";
-import { locations, services, site, t, team } from "@/lib/content";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import { locations, services, t, team, type Locale } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { BookingFlow, BookingFromParams } from "@/components/programare/booking-flow";
 import { PageMotion } from "@/components/motion";
 
-export const metadata: Metadata = {
-  title: "Programare online",
-  description: "Cereți o programare la psihiatru, psiholog, psihoterapeut sau logoped la Harmonia Psihocenter, Cluj-Napoca.",
-  alternates: { canonical: "/programare" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/programare">): Promise<Metadata> {
+  const tr = await getTranslations("BookingPage");
+  return pageMetadata({ locale: (await params).locale as Locale, href: "/programare", title: tr("metaTitle"), description: tr("metaDescription") });
+}
 
 const teamOf = (...slugs: string[]) => services.filter((s) => slugs.includes(s.slug)).flatMap((s) => s.team);
 
 // Service options + who offers each (from services.json `team`). CES/CAS reuse the matching service teams.
-const flow = {
+const flowData = (ces: string, cas: string) => ({
   services: [
     ...services.map((s) => ({ value: s.slug, label: t(s.title), team: s.team, online: !!s.online })),
-    { value: "ces", label: "Evaluări pentru dosarul CES", team: teamOf("psihologie-clinica", "psihiatrie-pediatrica", "logopedie"), online: false },
-    { value: "cas", label: "Consultație prin CAS (cu bilet de trimitere)", team: teamOf("psihiatrie-adulti", "psihiatrie-pediatrica"), online: false },
+    { value: "ces", label: ces, team: teamOf("psihologie-clinica", "psihiatrie-pediatrica", "logopedie"), online: false },
+    { value: "cas", label: cas, team: teamOf("psihiatrie-adulti", "psihiatrie-pediatrica"), online: false },
   ].map((o) => ({ ...o, team: [...new Set(o.team)] })),
   people: team.map((p) => ({ slug: p.slug, name: p.name, role: t(p.role), photo: p.photo, locations: p.locations })),
   places: locations.map((l) => ({ id: l.id, name: t(l.name), street: t(l.street) })),
-};
+});
 
-const next = [
-  "Recepția verifică disponibilitatea specialistului ales.",
-  "Vă sunăm sau vă scriem pentru a confirma ziua și ora.",
-  "Primiți confirmarea programării. Vă așteptăm!",
-];
-
-export default function BookingPage() {
+export default async function BookingPage() {
+  const [tr, tc] = await Promise.all([getTranslations("BookingPage"), getTranslations("Common")]);
+  const flow = flowData(tr("optionCes"), tr("optionCas"));
+  const next = tr.raw("next") as string[];
   return (
     <>
       <PageHero
-        title="Programare"
-        lede="Alegeți serviciul, specialistul și ora potrivită. Cererea nu este încă o programare: recepția o verifică și revine cu o confirmare."
+        title={tr("title")}
+        lede={tr("lede")}
       />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 pb-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:pb-28">
         <div className="min-w-0 lg:col-span-8">
           {/* ?serviciu= / ?specialist= are read on the client; the fallback is the plain flow, prerendered. */}
-          <Suspense fallback={<BookingFlow {...flow} />}>
-            <BookingFromParams {...flow} />
-          </Suspense>
+          {/* Only the namespaces the booking flow (client) reads. */}
+          <NextIntlClientProvider messages={pick(await getMessages(), ["Booking", "Forms"])}>
+            <Suspense fallback={<BookingFlow {...flow} />}>
+              <BookingFromParams {...flow} />
+            </Suspense>
+          </NextIntlClientProvider>
         </div>
 
         <aside className="lg:col-span-4">
           <div className="space-y-8 rounded-3xl bg-olive p-6 text-white sm:p-8 lg:sticky lg:top-28">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight">Ce urmează</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{tr("nextTitle")}</h2>
               <ol className="mt-5 space-y-4">
                 {next.map((n, i) => (
                   <li key={n} className="flex gap-4 text-sm leading-relaxed">
@@ -61,7 +64,7 @@ export default function BookingPage() {
               </ol>
             </div>
             <div className="border-t border-white/20 pt-6">
-              <h2 className="text-sm font-semibold">Preferați telefonul?</h2>
+              <h2 className="text-sm font-semibold">{tr("phoneTitle")}</h2>
               <ul className="mt-3 space-y-1">
                 {locations.map((l) => (
                   <li key={l.id}>
@@ -73,11 +76,11 @@ export default function BookingPage() {
                 ))}
               </ul>
               <p className="mt-3 flex items-center gap-3 text-sm text-white/80">
-                <Clock size={18} aria-hidden /> {t(site.hours)}
+                <Clock size={18} aria-hidden /> {tc("hours")}
               </p>
             </div>
             <p className="border-t border-white/20 pt-6 text-sm leading-relaxed text-white/80">
-              Pentru consultații prin CAS aveți nevoie de bilet de trimitere de la medicul de familie.
+              {tr("casNote")}
             </p>
           </div>
         </aside>

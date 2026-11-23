@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { CaretLeft, CaretRight, Check, Users } from "@phosphor-icons/react";
 import { Consent, Field, SubmitButton, TextArea } from "@/components/form";
 import { ThankYou } from "@/components/thank-you";
@@ -27,14 +28,6 @@ const ANY = "any";
 const HOURS = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
 const WINDOW_DAYS = 45;
 
-const titles: Record<Step, string> = {
-  service: "Serviciul",
-  specialist: "Specialistul",
-  time: "Data și ora",
-  location: "Locația",
-  details: "Datele dumneavoastră",
-};
-
 // ponytail: mock availability — deterministic hash, same answer on every render. Replace with the real
 // calendar (reception / booking tool) when the request turns into a real booking.
 function hash(s: string) {
@@ -52,8 +45,7 @@ const fromIso = (s: string) => {
   const [y, m, d] = s.split("-").map(Number);
   return new Date(y, m - 1, d);
 };
-const longDate = new Intl.DateTimeFormat("ro-RO", { weekday: "long", day: "numeric", month: "long" });
-const monthName = new Intl.DateTimeFormat("ro-RO", { month: "long", year: "numeric" });
+const longDateIn = (locale: string) => new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" });
 
 function done(step: Step, st: State) {
   if (step === "service") return !!st.service;
@@ -100,6 +92,9 @@ export function BookingFlow({
     ? ["specialist", "service", "time", "location", "details"]
     : ["service", "specialist", "time", "location", "details"];
 
+  const t = useTranslations("Booking");
+  const longDate = longDateIn(useLocale());
+  const title = (step: Step) => t(`steps.${step}`);
   const start: State = { service: initialService, specialist: initialSpecialist, date: null, time: null, assigned: null, location: null };
   const [s, setS] = useState<State>(start);
   const [open, setOpen] = useState<Step>(() => firstOpen(order, start));
@@ -113,7 +108,7 @@ export function BookingFlow({
     const who = person(st.assigned);
     if (!who) return [];
     const opts = places.filter((p) => who.locations.includes(p.id)).map((p) => ({ v: p.id, label: p.name, sub: p.street }));
-    if (services.find((o) => o.value === st.service)?.online) opts.push({ v: "online", label: "Online", sub: "Consultație video" });
+    if (services.find((o) => o.value === st.service)?.online) opts.push({ v: "online", label: t("online"), sub: t("onlineSub") });
     return opts;
   };
 
@@ -151,8 +146,8 @@ export function BookingFlow({
     specialist:
       s.specialist === ANY
         ? s.assigned
-          ? `Oricare → ${person(s.assigned)?.name}`
-          : "Oricare specialist disponibil"
+          ? t("anyAssigned", { name: person(s.assigned)?.name ?? "" })
+          : t("any")
         : (person(s.specialist)?.name ?? null),
     time: s.date && s.time ? `${longDate.format(fromIso(s.date))} · ${s.time}` : null,
     location: locationOptions(s).find((o) => o.v === s.location)?.label ?? null,
@@ -163,9 +158,9 @@ export function BookingFlow({
     <>
       {sent && (
         <ThankYou
-          title="Cererea a fost trimisă"
-          text="Recepția verifică disponibilitatea și vă contactează pentru a confirma programarea."
-          closeLabel="Programare nouă"
+          title={t("sentTitle")}
+          text={t("sentText")}
+          closeLabel={t("again")}
           onClose={() => {
             setSent(false);
             choose({ service: null, specialist: null });
@@ -174,7 +169,7 @@ export function BookingFlow({
           <dl className="grid gap-4 rounded-2xl bg-white p-5 text-left shadow-soft sm:grid-cols-2 sm:p-6">
             {order.slice(0, 4).map((step) => (
               <div key={step}>
-                <dt className="text-xs font-semibold tracking-wide text-ink-soft uppercase">{titles[step]}</dt>
+                <dt className="text-xs font-semibold tracking-wide text-ink-soft uppercase">{title(step)}</dt>
                 <dd className="mt-1 font-semibold first-letter:uppercase">{summary[step]}</dd>
               </div>
             ))}
@@ -183,7 +178,7 @@ export function BookingFlow({
       )}
       <ol
         role="progressbar"
-        aria-label="Progresul programării"
+        aria-label={t("progress")}
         aria-valuemin={1}
         aria-valuemax={order.length}
         aria-valuenow={order.indexOf(open) + 1}
@@ -206,10 +201,10 @@ export function BookingFlow({
             return value ? (
               <li key={step} style={vt(step)} className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3 shadow-soft [view-transition-class:step] sm:px-6">
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime-100 text-olive">
-                  <Check size={16} weight="bold" aria-label={`Pasul ${n}, completat`} />
+                  <Check size={16} weight="bold" aria-label={t("stepDone", { n })} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-semibold tracking-wide text-ink-soft uppercase">{titles[step]}</span>
+                  <span className="block text-xs font-semibold tracking-wide text-ink-soft uppercase">{title(step)}</span>
                   <span className="block font-semibold text-pretty first-letter:uppercase">{value}</span>
                 </span>
                 <button
@@ -217,13 +212,13 @@ export function BookingFlow({
                   onClick={() => animate(() => setOpen(step))}
                   className="min-h-11 shrink-0 px-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
                 >
-                  Modifică<span className="sr-only"> {titles[step].toLowerCase()}</span>
+                  {t("edit")}<span className="sr-only"> {title(step).toLowerCase()}</span>
                 </button>
               </li>
             ) : (
               <li key={step} style={vt(step)} className="flex min-h-16 items-center gap-4 rounded-2xl border border-dashed border-ink/20 px-4 text-ink-soft [view-transition-class:step] sm:px-6">
                 <span className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/20 text-sm tabular-nums">{n}</span>
-                <span className="font-semibold">{titles[step]}</span>
+                <span className="font-semibold">{title(step)}</span>
               </li>
             );
           }
@@ -232,7 +227,7 @@ export function BookingFlow({
             <li key={step} style={vt(step)} className="rounded-3xl border-2 border-olive bg-white p-5 [view-transition-class:step] sm:p-8">
               <h2 ref={heading} tabIndex={-1} className="flex items-center gap-4 text-xl font-semibold tracking-tight outline-none">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-olive text-sm text-white tabular-nums">{n}</span>
-                {titles[step]}
+                {title(step)}
               </h2>
               <div className="mt-6">
                 {step === "service" && (
@@ -258,8 +253,8 @@ export function BookingFlow({
                             <Users size={20} aria-hidden />
                           </span>
                           <span>
-                            <span className="block text-sm font-semibold">Oricare specialist disponibil</span>
-                            <span className="mt-0.5 block text-xs text-ink-soft">Vedeți toate intervalele libere, noi alegem specialistul</span>
+                            <span className="block text-sm font-semibold">{t("any")}</span>
+                            <span className="mt-0.5 block text-xs text-ink-soft">{t("anySub")}</span>
                           </span>
                         </button>
                       </li>
@@ -315,14 +310,14 @@ export function BookingFlow({
                     className="space-y-8"
                   >
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <Field label="Nume și prenume" name="name" autoComplete="name" required />
-                      <Field label="Telefon" name="phone" type="tel" autoComplete="tel" required />
-                      <Field label="Email" name="email" type="email" autoComplete="email" className="sm:col-span-2" />
-                      <TextArea label="Mențiuni (opțional)" name="message" className="sm:col-span-2" placeholder="De exemplu: programare pentru copil, limba preferată" />
+                      <Field label={t("name")} name="name" autoComplete="name" required />
+                      <Field label={t("phone")} name="phone" type="tel" autoComplete="tel" required />
+                      <Field label={t("email")} name="email" type="email" autoComplete="email" className="sm:col-span-2" />
+                      <TextArea label={t("notes")} name="message" className="sm:col-span-2" placeholder={t("notesPlaceholder")} />
                     </div>
                     <div className="flex flex-col gap-6 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
                       <Consent />
-                      <SubmitButton>Trimite cererea</SubmitButton>
+                      <SubmitButton>{t("submit")}</SubmitButton>
                     </div>
                   </form>
                 )}
@@ -352,6 +347,10 @@ function TimePicker({
   onDate: (date: string) => void;
   onTime: (time: string, assigned: string) => void;
 }) {
+  const tr = useTranslations("Booking");
+  const locale = useLocale();
+  const longDate = longDateIn(locale);
+  const monthName = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
   // Only mounted after the visitor picks a specialist, so "today" is always the visitor's today.
   const [today] = useState(() => {
     const d = new Date();
@@ -381,18 +380,18 @@ function TimePicker({
     <div className="grid gap-8 md:grid-cols-[1.15fr_1fr] md:gap-10">
       <div>
         <div className="flex items-center justify-between">
-          <button type="button" disabled={!canPrev} onClick={() => setMonth(new Date(y, m - 1, 1))} aria-label="Luna anterioară" className="grid size-11 place-items-center rounded-full text-olive transition hover:bg-lime-100 disabled:opacity-30 disabled:hover:bg-transparent">
+          <button type="button" disabled={!canPrev} onClick={() => setMonth(new Date(y, m - 1, 1))} aria-label={tr("prevMonth")} className="grid size-11 place-items-center rounded-full text-olive transition hover:bg-lime-100 disabled:opacity-30 disabled:hover:bg-transparent">
             <CaretLeft size={18} weight="bold" aria-hidden />
           </button>
           <p className="font-semibold first-letter:uppercase" aria-live="polite">
             {monthName.format(month)}
           </p>
-          <button type="button" disabled={!canNext} onClick={() => setMonth(new Date(y, m + 1, 1))} aria-label="Luna următoare" className="grid size-11 place-items-center rounded-full text-olive transition hover:bg-lime-100 disabled:opacity-30 disabled:hover:bg-transparent">
+          <button type="button" disabled={!canNext} onClick={() => setMonth(new Date(y, m + 1, 1))} aria-label={tr("nextMonth")} className="grid size-11 place-items-center rounded-full text-olive transition hover:bg-lime-100 disabled:opacity-30 disabled:hover:bg-transparent">
             <CaretRight size={18} weight="bold" aria-hidden />
           </button>
         </div>
         <div className="mt-3 grid grid-cols-7 gap-1 text-center">
-          {["L", "Ma", "Mi", "J", "V", "S", "D"].map((d) => (
+          {(tr.raw("weekdays") as string[]).map((d) => (
             <span key={d} className="py-1 text-xs font-semibold text-ink-soft" aria-hidden>
               {d}
             </span>
@@ -411,7 +410,7 @@ function TimePicker({
                 type="button"
                 disabled={!ok}
                 aria-pressed={on}
-                aria-label={`${longDate.format(d)}${ok ? "" : ", indisponibil"}`}
+                aria-label={ok ? longDate.format(d) : tr("dayUnavailable", { day: longDate.format(d) })}
                 onClick={() => onDate(key)}
                 className={`mx-auto grid size-10 place-items-center rounded-full text-sm tabular-nums transition sm:size-11 ${
                   on
@@ -442,7 +441,7 @@ function TimePicker({
                       type="button"
                       disabled={!free}
                       aria-pressed={on}
-                      aria-label={free ? `${t}${showNames ? `, ${name(free)}` : ""}` : `${t}, ocupat`}
+                      aria-label={free ? `${t}${showNames ? `, ${name(free)}` : ""}` : tr("slotBusy", { time: t })}
                       onClick={() => free && onTime(t, free)}
                       className={`flex min-h-11 w-full flex-col items-center justify-center px-2 py-2 text-sm font-semibold tabular-nums transition ${
                         showNames ? "rounded-2xl" : "rounded-full"
@@ -457,7 +456,7 @@ function TimePicker({
                       {t}
                       {showNames && (
                         <span className={`mt-0.5 block max-w-full truncate text-xs font-medium ${on ? "text-lime-100" : "text-ink-soft"}`}>
-                          {free ? name(free) : "ocupat"}
+                          {free ? name(free) : tr("busy")}
                         </span>
                       )}
                     </button>
@@ -468,15 +467,15 @@ function TimePicker({
           </>
         ) : (
           <p className="grid h-full min-h-32 place-items-center rounded-2xl bg-lime-50 p-6 text-center text-sm text-ink-soft">
-            Alegeți o zi din calendar pentru a vedea orele libere.
+            {tr("pickDay")}
           </p>
         )}
         <p className="mt-4 flex gap-5 text-xs text-ink-soft">
           <span className="flex items-center gap-2">
-            <span className="size-3 rounded-full border border-olive/40" aria-hidden /> Liber
+            <span className="size-3 rounded-full border border-olive/40" aria-hidden /> {tr("free")}
           </span>
           <span className="flex items-center gap-2">
-            <span className="size-3 rounded-full bg-ink/10" aria-hidden /> Ocupat
+            <span className="size-3 rounded-full bg-ink/10" aria-hidden /> {tr("busyLegend")}
           </span>
         </p>
       </div>
