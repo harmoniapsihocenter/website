@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, Baby, Brain, ChatsCircle, ClipboardText, VideoCamera, Waveform } from "@phosphor-icons/react/ssr";
 import { services, t, type Service } from "@/lib/content";
 import { Eyebrow } from "../ui";
@@ -50,7 +50,7 @@ function ServiceCard({ s }: { s: Service }) {
   const Icon = icons[s.slug] ?? Brain;
   return (
     <Link
-      href={`/servicii/${s.slug}`}
+      href={{ pathname: "/servicii/[slug]", params: { slug: s.slug } }}
       className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-soft transition duration-500 ease-soft hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive"
     >
       <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">

@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 // Flower loader (sources/flower-loader.html), rendered by the new home (app/page.tsx). Shown only with JS (.js) until window load + the open animation;
 // the inline script in app/layout.tsx adds html.is-loaded, CSS in globals.css fades it out. Markup stays raw SVG
 // on purpose: copied 1:1 from the source file.
@@ -18,6 +19,7 @@ const svg = `<svg class="fl-mark" viewBox="0 0 501.47 248.81" xmlns="http://www.
   </g>
 </svg>`;
 
-export function Loader() {
-  return <div className="fl-loader" role="status" aria-label="Se încarcă" dangerouslySetInnerHTML={{ __html: svg }} />;
+export async function Loader() {
+  const t = await getTranslations("Common");
+  return <div className="fl-loader" role="status" aria-label={t("loading")} dangerouslySetInnerHTML={{ __html: svg }} />;
 }

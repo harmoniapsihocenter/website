@@ -126,7 +126,7 @@ export default function AboutPage() {
               Fiecare persoană este unică. Veți beneficia de un plan de tratament personalizat, adaptat nevoilor dumneavoastră.
             </p>
             <div className="mt-6">
-              <ButtonLink href={site.bookingHref}>Programează-te</ButtonLink>
+              <ButtonLink href="/programare">Programează-te</ButtonLink>
             </div>
           </div>
         </div>

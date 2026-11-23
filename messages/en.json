@@ -8,5 +8,90 @@
       "title": "Harmonia Psihocenter - Mental Hygiene Center Cluj",
       "description": "Mental hygiene center in Cluj-Napoca. Professional psychiatrists, psychologists, psychotherapists and speech therapists - services for treating mental hygiene problems."
     }
+  },
+  "A11y": {
+    "open": "Accessibility settings",
+    "title": "Accessibility",
+    "subtitle": "Adapt the site to your needs",
+    "close": "Close accessibility settings",
+    "categories": "Categories",
+    "tab": {
+      "vision": "Vision",
+      "motor": "Navigation",
+      "reading": "Reading"
+    },
+    "contrast": "Contrast",
+    "normal": "Normal",
+    "high": "High",
+    "max": "Maximum",
+    "saturation": "Saturation: {v}%",
+    "invert": "Invert colours",
+    "grayscale": "Greyscale",
+    "hideImages": "Hide images",
+    "cursor": "Cursor",
+    "large": "Large",
+    "extraLarge": "Extra large",
+    "highlightLinks": "Highlight links",
+    "stopAnimations": "Stop animations",
+    "fontSize": "Text size: {v}%",
+    "lineHeight": "Line height: {v}%",
+    "airy": "Airy",
+    "wide": "Wide",
+    "letterSpacing": "Letter spacing: {v}px",
+    "broad": "Wide",
+    "extraBroad": "Extra wide",
+    "font": "Font",
+    "fontDefault": "Default",
+    "fontDyslexia": "Dyslexia-friendly",
+    "highlightHeadings": "Highlight headings",
+    "textSpacing": "Increased text spacing",
+    "reset": "Reset all",
+    "done": "Done"
+  },
+  "Common": {
+    "book": "Book an appointment",
+    "home": "Home",
+    "homeAria": "Harmonia Psihocenter, home page",
+    "call": "Call {phone}",
+    "hours": "Monday–Friday, 8:00–20:00",
+    "openMaps": "Open in Google Maps",
+    "currency": "lei",
+    "loading": "Loading",
+    "ctaTitle": "Take the first step towards a more balanced life.",
+    "breadcrumb": "Breadcrumb"
+  },
+  "Nav": {
+    "main": "Main",
+    "servicii": "Services",
+    "despre-noi": "About us",
+    "echipa": "Team",
+    "preturi": "Prices",
+    "contact": "Contact",
+    "politica-de-confidentialitate": "Privacy policy",
+    "politica-de-cookie": "Cookie policy",
+    "termeni-si-conditii": "Terms and conditions"
+  },
+  "Menu": {
+    "label": "Mobile",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "Lang": {
+    "label": "Language: {current}",
+    "ro": "Română",
+    "en": "English",
+    "hu": "Magyar"
+  },
+  "Languages": {
+    "ro": "Engleză",
+    "en": "English",
+    "hu": "Angol"
+  },
+  "Footer": {
+    "label": "Footer",
+    "tagline": "Mental health centre for children and adults in Cluj-Napoca.",
+    "pages": "Pages",
+    "anpcSal": "ANPC – Alternative dispute resolution",
+    "anpcSol": "Online dispute resolution"
   }
 }

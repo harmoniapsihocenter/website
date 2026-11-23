@@ -1,14 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
 import { List, MapPin, Phone, X } from "@phosphor-icons/react";
+import { Link } from "@/i18n/navigation";
+import type { Pathname } from "@/i18n/routing";
+import { LanguageSwitcher } from "./language-switcher";
 
-type Item = { href: string; label: string };
+type Item = { href: Pathname; label: string };
 
 // Native popover handles open/close, Esc and focus; JS only closes it after a link click.
-export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: (Item & { place: string })[]; bookingHref: string }) {
+export function MobileMenu({
+  nav,
+  phones,
+  labels,
+}: {
+  nav: Item[];
+  phones: { href: string; label: string; place: string }[];
+  labels: { home: string; homeAria: string; book: string };
+}) {
+  const t = useTranslations("Menu");
   const ref = useRef<HTMLDivElement>(null);
   const close = (e: React.MouseEvent) => {
     if ((e.target as HTMLElement).closest("a")) ref.current?.hidePopover();
@@ -19,7 +31,7 @@ export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: 
       <button
         type="button"
         popoverTarget="meniu"
-        aria-label="Deschide meniul"
+        aria-label={t("open")}
         className="grid size-11 place-items-center rounded-full text-ink transition hover:bg-lime-100 lg:hidden"
       >
         <List size={24} aria-hidden />
@@ -34,24 +46,24 @@ export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: 
       >
         {/* Same bar as the header, so the logo doesn't move when the menu opens. */}
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
-          <Link href="/" aria-label="Harmonia Psihocenter, pagina principală" className="shrink-0">
+          <Link href="/" aria-label={labels.homeAria} className="shrink-0">
             <Image src="/brand/logo.svg" alt="" width={881} height={171} className="h-8 w-auto" unoptimized />
           </Link>
           <button
             type="button"
             popoverTarget="meniu"
             popoverTargetAction="hide"
-            aria-label="Închide meniul"
+            aria-label={t("close")}
             className="grid size-11 place-items-center rounded-full hover:bg-lime-100"
           >
             <X size={24} aria-hidden />
           </button>
         </div>
-        <nav aria-label="Mobil" className="px-6 pt-4">
+        <nav aria-label={t("label")} className="px-6 pt-4">
           <ul className="space-y-1">
             <li data-menu-item style={{ "--i": 0 } as React.CSSProperties}>
               <Link href="/" className="block py-3 text-3xl font-medium tracking-tight">
-                Acasă
+                {labels.home}
               </Link>
             </li>
             {nav.map((n, i) => (
@@ -62,8 +74,8 @@ export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: 
               </li>
             ))}
             <li data-menu-item style={{ "--i": nav.length + 1 } as React.CSSProperties}>
-              <Link href={bookingHref} className="block py-3 text-3xl font-semibold tracking-tight text-olive">
-                Programează-te
+              <Link href="/programare" className="block py-3 text-3xl font-semibold tracking-tight text-olive">
+                {labels.book}
               </Link>
             </li>
           </ul>
@@ -80,6 +92,7 @@ export function MobileMenu({ nav, phones, bookingHref }: { nav: Item[]; phones: 
                 </span>
               </a>
             ))}
+            <LanguageSwitcher inline />
           </div>
         </nav>
       </div>

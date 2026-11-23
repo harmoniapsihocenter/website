@@ -1,12 +1,14 @@
+import type { Href } from "./ui";
+import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import Link from "next/link";
 import { ViewTransition } from "react";
 import { CaretRight } from "@phosphor-icons/react/ssr";
 
-type Crumb = { href: string; label: string };
+type Crumb = { href: Exclude<Href, `#${string}`>; label: string };
 
 /** Inner-page opener: breadcrumbs, ruled title block, optional full-width photo (the page's LCP, so preloaded). */
-export function PageHero({
+export async function PageHero({
   title,
   lede,
   crumbs = [],
@@ -24,12 +26,13 @@ export function PageHero({
   imageTransition?: string;
   children?: React.ReactNode;
 }) {
+  const t = await getTranslations("Common");
   return (
     <section className="mx-auto max-w-7xl px-4 pt-8 pb-14 sm:px-6 lg:px-8 lg:pt-12 lg:pb-20">
-      <nav aria-label="Breadcrumb">
+      <nav aria-label={t("breadcrumb")}>
         <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-soft">
-          {[{ href: "/", label: "Acasă" }, ...crumbs].map((c) => (
-            <li key={c.href} className="flex items-center gap-1.5">
+          {[{ href: "/" as Crumb["href"], label: t("home") }, ...crumbs].map((c) => (
+            <li key={c.label} className="flex items-center gap-1.5">
               <Link href={c.href} className="hover:text-olive">
                 {c.label}
               </Link>

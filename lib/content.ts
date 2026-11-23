@@ -89,5 +89,3 @@ export const priceOf = (id: string) => prices.find((p) => p.id === id)!;
 export const specialist = (slug: string) => team.find((p) => p.slug === slug);
 export const locationName = (id: string) => t(locations.find((l) => l.id === id)!.name);
 
-const languageNames: Record<string, string> = { ro: "Română", hu: "Maghiară", en: "Engleză" };
-export const languageName = (code: string) => languageNames[code] ?? code;

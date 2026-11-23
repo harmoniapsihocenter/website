@@ -1,5 +1,8 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "@phosphor-icons/react/ssr";
+
+/** Localized route ("/servicii", { pathname: "/servicii/[slug]", params }, { pathname, query }) or an on-page "#anchor". */
+export type Href = React.ComponentProps<typeof Link>["href"] | `#${string}`;
 
 const base =
   "group inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition duration-300 ease-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -25,7 +28,7 @@ export function ButtonLink({
   icon,
   arrow = true,
 }: {
-  href: string;
+  href: Href;
   children: React.ReactNode;
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
@@ -33,18 +36,28 @@ export function ButtonLink({
   icon?: React.ReactNode;
   arrow?: boolean;
 }) {
-  return (
-    <Link href={href} className={`${base} ${sizes[size]} ${variants[variant]}`}>
+  const className = `${base} ${sizes[size]} ${variants[variant]}`;
+  const body = (
+    <>
       {icon}
       {children}
       {arrow && (
         <ArrowRight size={16} weight="bold" aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
       )}
+    </>
+  );
+  return typeof href === "string" && href.startsWith("#") ? (
+    <a href={href} className={className}>
+      {body}
+    </a>
+  ) : (
+    <Link href={href as Exclude<Href, `#${string}`>} className={className}>
+      {body}
     </Link>
   );
 }
 
-export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+export function TextLink({ href, children }: { href: Exclude<Href, `#${string}`>; children: React.ReactNode }) {
   return (
     <Link
       href={href}

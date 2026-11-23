@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ViewTransition } from "react";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "@phosphor-icons/react/ssr";
 import { conditions, services, site, t } from "@/lib/content";
@@ -31,7 +31,7 @@ export default function ServicesPage() {
         lede="Sănătatea mintală este la fel de importantă ca și cea fizică. Psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru adulți și pentru copii."
         crumbs={[]}
       >
-        <ButtonLink href={site.bookingHref}>Programează-te</ButtonLink>
+        <ButtonLink href="/programare">Programează-te</ButtonLink>
         <ButtonLink href="/preturi" variant="secondary">
           Prețuri
         </ButtonLink>
@@ -42,7 +42,7 @@ export default function ServicesPage() {
         {services.map((s, i) => (
           <article key={s.slug} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
             <Link
-              href={`/servicii/${s.slug}`}
+              href={{ pathname: "/servicii/[slug]", params: { slug: s.slug } }}
               data-reveal
               className={`group relative block lg:col-span-7 ${i % 2 ? "lg:order-last" : ""}`}
             >
@@ -75,9 +75,9 @@ export default function ServicesPage() {
                 ))}
               </ul>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <ButtonLink href={`${site.bookingHref}?serviciu=${s.slug}`}>Programează-te</ButtonLink>
+                <ButtonLink href={{ pathname: "/programare", query: { serviciu: s.slug } }}>Programează-te</ButtonLink>
                 <Link
-                  href={`/servicii/${s.slug}`}
+                  href={{ pathname: "/servicii/[slug]", params: { slug: s.slug } }}
                   className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
                 >
                   Află mai multe<span className="sr-only"> despre {t(s.title).toLowerCase()}</span>

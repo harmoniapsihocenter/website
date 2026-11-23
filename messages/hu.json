@@ -8,5 +8,90 @@
       "title": "Harmonia Psihocenter - Kolozsvári mentálhigiénés központ",
       "description": "Kolozsvári mentálhigiénés központ. Hivatásos pszichiáterek, pszichológusok, pszichoterapeuták és logopédusok - mentálhigiénés problémák kezelése."
     }
+  },
+  "A11y": {
+    "open": "Akadálymentességi beállítások",
+    "title": "Akadálymentesség",
+    "subtitle": "Igazítsa az oldalt az igényeihez",
+    "close": "Akadálymentességi beállítások bezárása",
+    "categories": "Kategóriák",
+    "tab": {
+      "vision": "Látás",
+      "motor": "Navigáció",
+      "reading": "Olvasás"
+    },
+    "contrast": "Kontraszt",
+    "normal": "Normál",
+    "high": "Magas",
+    "max": "Maximális",
+    "saturation": "Telítettség: {v}%",
+    "invert": "Színek invertálása",
+    "grayscale": "Fekete-fehér",
+    "hideImages": "Képek elrejtése",
+    "cursor": "Kurzor",
+    "large": "Nagy",
+    "extraLarge": "Nagyon nagy",
+    "highlightLinks": "Hivatkozások kiemelése",
+    "stopAnimations": "Animációk leállítása",
+    "fontSize": "Betűméret: {v}%",
+    "lineHeight": "Sormagasság: {v}%",
+    "airy": "Levegős",
+    "wide": "Tág",
+    "letterSpacing": "Betűköz: {v}px",
+    "broad": "Széles",
+    "extraBroad": "Nagyon széles",
+    "font": "Betűtípus",
+    "fontDefault": "Alapértelmezett",
+    "fontDyslexia": "Diszlexiabarát",
+    "highlightHeadings": "Címsorok kiemelése",
+    "textSpacing": "Megnövelt szövegtávolság",
+    "reset": "Minden visszaállítása",
+    "done": "Kész"
+  },
+  "Common": {
+    "book": "Időpontfoglalás",
+    "home": "Főoldal",
+    "homeAria": "Harmonia Psihocenter, főoldal",
+    "call": "Hívja: {phone}",
+    "hours": "Hétfő–péntek, 8:00–20:00",
+    "openMaps": "Megnyitás a Google Mapsben",
+    "currency": "lej",
+    "loading": "Betöltés",
+    "ctaTitle": "Tegye meg az első lépést egy kiegyensúlyozottabb élet felé.",
+    "breadcrumb": "Morzsamenü"
+  },
+  "Nav": {
+    "main": "Fő",
+    "servicii": "Szolgáltatások",
+    "despre-noi": "Rólunk",
+    "echipa": "Csapat",
+    "preturi": "Árak",
+    "contact": "Kapcsolat",
+    "politica-de-confidentialitate": "Adatvédelmi szabályzat",
+    "politica-de-cookie": "Sütiszabályzat",
+    "termeni-si-conditii": "ÁSZF"
+  },
+  "Menu": {
+    "label": "Mobil",
+    "open": "Menü megnyitása",
+    "close": "Menü bezárása"
+  },
+  "Lang": {
+    "label": "Nyelv: {current}",
+    "ro": "Română",
+    "en": "English",
+    "hu": "Magyar"
+  },
+  "Languages": {
+    "ro": "Maghiară",
+    "en": "Hungarian",
+    "hu": "Magyar"
+  },
+  "Footer": {
+    "label": "Lábléc",
+    "tagline": "Mentális egészségközpont gyermekeknek és felnőtteknek Kolozsváron.",
+    "pages": "Oldalak",
+    "anpcSal": "ANPC – Alternatív vitarendezés",
+    "anpcSol": "Online vitarendezés"
   }
 }

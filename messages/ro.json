@@ -8,5 +8,90 @@
       "title": "Harmonia Psihocenter - Centru de igienă mentală Cluj-Napoca",
       "description": "Centru de igienă mentală din Cluj-Napoca. Psihiatri, psihologi, psihoterapeuți și logopezi profesioniști - servicii de tratarea problemelor de igienă mentală."
     }
+  },
+  "A11y": {
+    "open": "Setări de accesibilitate",
+    "title": "Accesibilitate",
+    "subtitle": "Adaptează site-ul la nevoile tale",
+    "close": "Închide setările de accesibilitate",
+    "categories": "Categorii",
+    "tab": {
+      "vision": "Vedere",
+      "motor": "Navigare",
+      "reading": "Lectură"
+    },
+    "contrast": "Contrast",
+    "normal": "Normal",
+    "high": "Ridicat",
+    "max": "Maxim",
+    "saturation": "Saturație: {v}%",
+    "invert": "Inversează culorile",
+    "grayscale": "Alb-negru",
+    "hideImages": "Ascunde imaginile",
+    "cursor": "Cursor",
+    "large": "Mare",
+    "extraLarge": "Foarte mare",
+    "highlightLinks": "Evidențiază linkurile",
+    "stopAnimations": "Oprește animațiile",
+    "fontSize": "Mărime text: {v}%",
+    "lineHeight": "Înălțimea rândului: {v}%",
+    "airy": "Aerisit",
+    "wide": "Larg",
+    "letterSpacing": "Spațiere litere: {v}px",
+    "broad": "Lat",
+    "extraBroad": "Foarte lat",
+    "font": "Font",
+    "fontDefault": "Implicit",
+    "fontDyslexia": "Pentru dislexie",
+    "highlightHeadings": "Evidențiază titlurile",
+    "textSpacing": "Spațiere text mărită",
+    "reset": "Resetează tot",
+    "done": "Gata"
+  },
+  "Common": {
+    "book": "Programează-te",
+    "home": "Acasă",
+    "homeAria": "Harmonia Psihocenter, pagina principală",
+    "call": "Sunați la {phone}",
+    "hours": "Luni–Vineri, 8:00–20:00",
+    "openMaps": "Deschide în Google Maps",
+    "currency": "lei",
+    "loading": "Se încarcă",
+    "ctaTitle": "Faceți primul pas spre o viață mai echilibrată.",
+    "breadcrumb": "Breadcrumb"
+  },
+  "Nav": {
+    "main": "Principal",
+    "servicii": "Servicii",
+    "despre-noi": "Despre noi",
+    "echipa": "Echipa",
+    "preturi": "Prețuri",
+    "contact": "Contact",
+    "politica-de-confidentialitate": "Politica de confidențialitate",
+    "politica-de-cookie": "Politica de cookie",
+    "termeni-si-conditii": "Termeni și condiții"
+  },
+  "Menu": {
+    "label": "Mobil",
+    "open": "Deschide meniul",
+    "close": "Închide meniul"
+  },
+  "Lang": {
+    "label": "Limba: {current}",
+    "ro": "Română",
+    "en": "English",
+    "hu": "Magyar"
+  },
+  "Languages": {
+    "ro": "Română",
+    "en": "Romanian",
+    "hu": "Román"
+  },
+  "Footer": {
+    "label": "Subsol",
+    "tagline": "Centru de sănătate mintală pentru copii și adulți, în Cluj-Napoca.",
+    "pages": "Pagini",
+    "anpcSal": "ANPC – Soluționarea alternativă a litigiilor",
+    "anpcSol": "Soluționarea online a litigiilor"
   }
 }

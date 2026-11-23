@@ -1,5 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import type { Pathname } from "@/i18n/routing";
 import { EnvelopeSimple, FacebookLogo, InstagramLogo, Phone, TiktokLogo } from "@phosphor-icons/react/ssr";
 import { locations, site, t } from "@/lib/content";
 
@@ -9,7 +11,8 @@ const socials = [
   { href: site.socials.tiktok, label: "TikTok", Icon: TiktokLogo },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const [tf, tn] = await Promise.all([getTranslations("Footer"), getTranslations("Nav")]);
   return (
     <footer className="relative isolate mt-16 overflow-hidden bg-olive-900 text-white/80 lg:mt-24">
       <Image
@@ -24,9 +27,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
         <div className="space-y-5">
           <Image src="/brand/logo-white.svg" alt="Harmonia Psihocenter" width={881} height={171} className="h-9 w-auto" unoptimized />
-          <p className="max-w-xs text-sm leading-relaxed">
-            Centru de sănătate mintală pentru copii și adulți, în Cluj-Napoca.
-          </p>
+          <p className="max-w-xs text-sm leading-relaxed">{tf("tagline")}</p>
           <ul className="flex gap-2">
             {socials.map(({ href, label, Icon }) => (
               <li key={label}>
@@ -44,8 +45,8 @@ export function Footer() {
           </ul>
           <ul className="flex flex-wrap gap-3">
             {[
-              { href: "https://anpc.ro/", src: "/images/legal/anpc-sal.webp", alt: "ANPC – Soluționarea alternativă a litigiilor" },
-              { href: "https://ec.europa.eu/consumers/odr", src: "/images/legal/anpc-sol.webp", alt: "Soluționarea online a litigiilor" },
+              { href: "https://anpc.ro/", src: "/images/legal/anpc-sal.webp", alt: tf("anpcSal") },
+              { href: "https://ec.europa.eu/consumers/odr", src: "/images/legal/anpc-sol.webp", alt: tf("anpcSol") },
             ].map((b) => (
               <li key={b.src}>
                 <a href={b.href} target="_blank" rel="noopener noreferrer" className="block transition hover:opacity-80">
@@ -56,13 +57,13 @@ export function Footer() {
           </ul>
         </div>
 
-        <nav aria-label="Subsol">
-          <h2 className="text-sm font-semibold text-white">Pagini</h2>
+        <nav aria-label={tf("label")}>
+          <h2 className="text-sm font-semibold text-white">{tf("pages")}</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             {site.nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="transition hover:text-lime">
-                  {t(n.label)}
+                <Link href={n.href as Pathname} className="transition hover:text-lime">
+                  {tn(n.href.slice(1))}
                 </Link>
               </li>
             ))}
@@ -92,8 +93,8 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {site.legal.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition hover:text-lime">
-                  {t(l.label)}
+                <Link href={l.href as Pathname} className="transition hover:text-lime">
+                  {tn(l.href.slice(1))}
                 </Link>
               </li>
             ))}

@@ -1,10 +1,12 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { EnvelopeSimple } from "@phosphor-icons/react/ssr";
 import { site } from "@/lib/content";
 import { ButtonLink } from "./ui";
 
 /** Closing booking band: bookends the home hero with the same waiting-room photo under the olive wash. */
-export function CtaBand({ title = "Faceți primul pas spre o viață mai echilibrată." }: { title?: string }) {
+export async function CtaBand({ title }: { title?: string }) {
+  const t = await getTranslations("Common");
   return (
     <div data-reveal className="relative isolate overflow-hidden rounded-3xl bg-olive-900 text-white">
       <Image
@@ -18,7 +20,7 @@ export function CtaBand({ title = "Faceți primul pas spre o viață mai echilib
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(44_50_21/0.94)_30%,rgb(44_50_21/0.6))]" />
       <div className="flex flex-col items-start gap-8 p-6 py-14 sm:p-12 lg:flex-row lg:items-end lg:justify-between lg:p-16">
         <div>
-          <p className="max-w-xl text-2xl font-semibold tracking-tight text-balance sm:text-3xl lg:text-4xl">{title}</p>
+          <p className="max-w-xl text-2xl font-semibold tracking-tight text-balance sm:text-3xl lg:text-4xl">{title ?? t("ctaTitle")}</p>
           <a
             href={`mailto:${site.email}`}
             className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-lime-100 hover:text-white"
@@ -26,8 +28,8 @@ export function CtaBand({ title = "Faceți primul pas spre o viață mai echilib
             <EnvelopeSimple size={18} aria-hidden /> {site.email}
           </a>
         </div>
-        <ButtonLink href={site.bookingHref} variant="light">
-          Programează-te
+        <ButtonLink href="/programare" variant="light">
+          {t("book")}
         </ButtonLink>
       </div>
     </div>

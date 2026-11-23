@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "@phosphor-icons/react/ssr";
 import { priceOf, services, site, specialist, t } from "@/lib/content";
@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
         imageAlt={t(s.imageAlt)}
         imageTransition={`service-${s.slug}`}
       >
-        <ButtonLink href={`${site.bookingHref}?serviciu=${s.slug}`}>Programează-te</ButtonLink>
+        <ButtonLink href={{ pathname: "/programare", query: { serviciu: s.slug } }}>Programează-te</ButtonLink>
         <ButtonLink href="#preturi" variant="secondary">
           Vezi prețurile
         </ButtonLink>
@@ -119,7 +119,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
         <ul className="mt-6 grid border-t border-ink/80 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
           {others.map((o) => (
             <li key={o.slug} className="border-b border-ink/15">
-              <Link href={`/servicii/${o.slug}`} className="group flex min-h-14 items-center justify-between gap-4 py-3 font-semibold hover:text-olive">
+              <Link href={{ pathname: "/servicii/[slug]", params: { slug: o.slug } }} className="group flex min-h-14 items-center justify-between gap-4 py-3 font-semibold hover:text-olive">
                 {t(o.title)}
                 <ArrowUpRight size={18} aria-hidden className="text-olive transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>

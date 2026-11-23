@@ -8,7 +8,8 @@ import { a11yInitScript } from "@/lib/a11y";
 import { site } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
+import { pick } from "@/lib/i18n";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -61,8 +62,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         />
       </head>
       <body className="flex min-h-dvh flex-col">
-        {/* Locale only (no messages): lets client components use the localized Link. Strings reach them as props. */}
-        <NextIntlClientProvider locale={locale} messages={null}>
+        {/* Locale + only the namespaces of site-wide client components (a11y widget, mobile menu, language switcher). */}
+        <NextIntlClientProvider locale={locale} messages={pick(await getMessages(), ["A11y", "Menu", "Lang"])}>
         <a
           href="#continut"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white"

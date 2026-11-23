@@ -1,18 +1,20 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ArrowUpRight, Clock, MapPin, Phone } from "@phosphor-icons/react/ssr";
-import { site, t, type Location } from "@/lib/content";
+import { t, type Location } from "@/lib/content";
 
 const chip =
 	"grid size-10 shrink-0 place-items-center rounded-full bg-lime-100 text-olive";
 
 /** Clinic card (home "Cabinete" + contact page): photo, address, phone, hours, map link. */
-export function LocationCard({
+export async function LocationCard({
 	l,
 	preload = false,
 }: {
 	l: Location;
 	preload?: boolean;
 }) {
+	const tr = await getTranslations("Common");
 	return (
 		<article
 			data-reveal
@@ -49,14 +51,14 @@ export function LocationCard({
 					<span className={chip}>
 						<Clock size={20} aria-hidden />
 					</span>
-					{t(site.hours)}
+					{tr("hours")}
 				</p>
 				<a
 					href={l.mapUrl}
 					target="_blank"
 					rel="noopener noreferrer"
 					className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-2 text-sm font-semibold text-olive underline-offset-4 hover:underline">
-					Deschide în Google Maps
+					{tr("openMaps")}
 					<ArrowUpRight size={14} weight="bold" aria-hidden />
 				</a>
 			</div>

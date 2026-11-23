@@ -43,7 +43,7 @@ export default function CesPage() {
         lede="Oferim sprijin în întocmirea și completarea dosarului CES. Evaluările și investigațiile necesare sunt disponibile în limba română și maghiară."
         crumbs={[{ href: "/servicii", label: "Servicii" }]}
       >
-        <ButtonLink href={`${site.bookingHref}?serviciu=ces`}>Programează-te</ButtonLink>
+        <ButtonLink href={{ pathname: "/programare", query: { serviciu: "ces" } }}>Programează-te</ButtonLink>
       </PageHero>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 pb-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:pb-28">

@@ -1,12 +1,12 @@
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/ssr";
 import { t, type Specialist } from "@/lib/content";
 
 export function PersonCard({ p, sizes = "256px" }: { p: Specialist; sizes?: string }) {
   return (
     <Link
-      href={`/echipa/${p.slug}`}
+      href={{ pathname: "/echipa/[slug]", params: { slug: p.slug } }}
       className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive"
     >
       <div className="overflow-hidden bg-lime-100">

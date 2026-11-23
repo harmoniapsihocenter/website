@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "@phosphor-icons/react/ssr";
 import { prices, type PriceCategory } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";

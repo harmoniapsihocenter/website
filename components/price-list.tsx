@@ -1,7 +1,9 @@
+import { getTranslations } from "next-intl/server";
 import { t, type Price } from "@/lib/content";
 
 /** Ruled price rows. `cas` marks items the CNAS can cover. */
-export function PriceList({ items, showCas = false }: { items: Price[]; showCas?: boolean }) {
+export async function PriceList({ items, showCas = false }: { items: Price[]; showCas?: boolean }) {
+  const tr = await getTranslations("Common");
   return (
     <ul className="border-t border-ink/15">
       {items.map((p) => (
@@ -15,7 +17,7 @@ export function PriceList({ items, showCas = false }: { items: Price[]; showCas?
             )}
           </span>
           <span className="shrink-0 text-lg font-semibold text-olive tabular-nums">
-            {p.price} <span className="text-xs font-medium">lei</span>
+            {p.price} <span className="text-xs font-medium">{tr("currency")}</span>
           </span>
         </li>
       ))}

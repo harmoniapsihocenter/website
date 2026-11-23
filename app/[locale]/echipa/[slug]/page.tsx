@@ -1,9 +1,10 @@
+import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { CaretRight, MapPin, Translate } from "@phosphor-icons/react/ssr";
-import { languageName, locationName, locations, services, site, t, team } from "@/lib/content";
+import { locationName, locations, services, site, t, team } from "@/lib/content";
 import { PersonCard } from "@/components/person-card";
 import { ButtonLink } from "@/components/ui";
 import { PageMotion } from "@/components/motion";
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/echipa/[
 
 export default async function ProfilePage({ params }: PageProps<"/[locale]/echipa/[slug]">) {
   const { slug } = await params;
+  const tl = await getTranslations("Languages");
   const p = team.find((x) => x.slug === slug);
   if (!p) notFound();
 
@@ -86,13 +88,13 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/echip
                 <Translate size={20} weight="duotone" className="mt-0.5 shrink-0 text-olive" aria-hidden />
                 <div>
                   <dt className="text-xs font-semibold text-ink-soft">Limbi de consultație</dt>
-                  <dd className="mt-1 font-medium">{p.languages.map(languageName).join(", ")}</dd>
+                  <dd className="mt-1 font-medium">{p.languages.map((c) => tl(c)).join(", ")}</dd>
                 </div>
               </div>
             </dl>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-              <ButtonLink href={`${site.bookingHref}?specialist=${p.slug}`}>Programează-te</ButtonLink>
+              <ButtonLink href={{ pathname: "/programare", query: { specialist: p.slug } }}>Programează-te</ButtonLink>
               <a href={`tel:${phone.phone}`} className="inline-flex min-h-11 items-center text-sm font-semibold hover:text-olive">
                 sau sunați la {phone.phoneDisplay}
               </a>
@@ -130,7 +132,7 @@ export default async function ProfilePage({ params }: PageProps<"/[locale]/echip
                 <ul className="mt-4 border-t border-ink/80">
                   {offers.map((s) => (
                     <li key={s.slug} className="border-b border-ink/15">
-                      <Link href={`/servicii/${s.slug}`} className="flex min-h-12 items-center justify-between gap-4 py-3 font-medium hover:text-olive">
+                      <Link href={{ pathname: "/servicii/[slug]", params: { slug: s.slug } }} className="flex min-h-12 items-center justify-between gap-4 py-3 font-medium hover:text-olive">
                         {t(s.title)}
                         <CaretRight size={14} weight="bold" className="text-olive" aria-hidden />
                       </Link>

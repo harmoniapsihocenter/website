@@ -40,7 +40,7 @@ export default function TestsPage() {
                   de la <span className="text-2xl font-semibold text-ink tabular-nums">{price.price}</span> lei
                 </p>
                 <div className="mt-6">
-                  <ButtonLink href={site.bookingHref}>Programează-te</ButtonLink>
+                  <ButtonLink href="/programare">Programează-te</ButtonLink>
                 </div>
               </div>
               <dl data-reveal className="grid gap-px bg-ink/15 sm:grid-cols-2 lg:col-span-8">

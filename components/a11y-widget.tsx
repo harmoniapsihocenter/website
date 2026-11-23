@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRef, useState, type ComponentType, type ReactNode } from "react";
 import {
   CircleHalf,
@@ -28,9 +29,9 @@ function read(): A11ySettings {
 }
 
 const tabs = [
-  { id: "vision", label: "Vedere", icon: Eye },
-  { id: "motor", label: "Navigare", icon: HandPointing },
-  { id: "reading", label: "Lectură", icon: TextAa },
+  { id: "vision", icon: Eye },
+  { id: "motor", icon: HandPointing },
+  { id: "reading", icon: TextAa },
 ] as const;
 
 function Label({ icon: I, children }: { icon?: Icon; children: ReactNode }) {
@@ -132,6 +133,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 export function A11yWidget() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [s, setS] = useState(a11yDefaults);
+  const t = useTranslations("A11y");
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("vision");
 
   function save(next: A11ySettings) {
@@ -157,8 +159,8 @@ export function A11yWidget() {
           dialog.current?.showModal();
         }}
         aria-haspopup="dialog"
-        aria-label="Setări de accesibilitate"
-        title="Setări de accesibilitate"
+        aria-label={t("open")}
+        title={t("open")}
         className="fab fab-up"
       >
         <PersonArmsSpread size={24} weight="bold" aria-hidden />
@@ -175,22 +177,22 @@ export function A11yWidget() {
           <div className="flex items-start justify-between gap-4 bg-olive px-6 py-5 text-white">
             <div>
               <h2 id="a11y-title" className="text-2xl">
-                Accesibilitate
+                {t("title")}
               </h2>
-              <p className="mt-1 text-sm text-white/80">Adaptează site-ul la nevoile tale</p>
+              <p className="mt-1 text-sm text-white/80">{t("subtitle")}</p>
             </div>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
-              aria-label="Închide setările de accesibilitate"
+              aria-label={t("close")}
               className="grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
             >
               <X size={22} weight="bold" aria-hidden />
             </button>
           </div>
 
-          <div role="tablist" aria-label="Categorii" className="flex border-b border-lime-200 bg-lime-50">
-            {tabs.map(({ id, label, icon: I }) => (
+          <div role="tablist" aria-label={t("categories")} className="flex border-b border-lime-200 bg-lime-50">
+            {tabs.map(({ id, icon: I }) => (
               <button
                 key={id}
                 id={`a11y-tab-${id}`}
@@ -202,7 +204,7 @@ export function A11yWidget() {
                 className="flex min-h-12 flex-1 items-center justify-center gap-2 border-b-2 px-2 text-sm font-medium transition-colors aria-selected:border-olive aria-selected:bg-paper aria-selected:text-olive-900 not-aria-selected:border-transparent not-aria-selected:text-ink-soft not-aria-selected:hover:text-ink"
               >
                 <I size={18} aria-hidden />
-                {label}
+                {t(`tab.${id}`)}
               </button>
             ))}
           </div>
@@ -217,18 +219,18 @@ export function A11yWidget() {
               <>
                 <Segmented
                   icon={CircleHalf}
-                  label="Contrast"
+                  label={t("contrast")}
                   options={[
-                    ["default", "Normal"],
-                    ["high", "Ridicat"],
-                    ["higher", "Maxim"],
+                    ["default", t("normal")],
+                    ["high", t("high")],
+                    ["higher", t("max")],
                   ]}
                   value={s.contrast}
                   onChange={set("contrast")}
                 />
                 <Slider
                   icon={Palette}
-                  label={`Saturație: ${s.saturation}%`}
+                  label={t("saturation", { v: s.saturation })}
                   min={0}
                   max={200}
                   step={10}
@@ -236,9 +238,9 @@ export function A11yWidget() {
                   onChange={set("saturation")}
                 />
                 <div className="space-y-3">
-                  <Toggle label="Inversează culorile" checked={s.invertColors} onChange={set("invertColors")} />
-                  <Toggle label="Alb-negru" checked={s.grayscale} onChange={set("grayscale")} />
-                  <Toggle label="Ascunde imaginile" checked={s.hideImages} onChange={set("hideImages")} />
+                  <Toggle label={t("invert")} checked={s.invertColors} onChange={set("invertColors")} />
+                  <Toggle label={t("grayscale")} checked={s.grayscale} onChange={set("grayscale")} />
+                  <Toggle label={t("hideImages")} checked={s.hideImages} onChange={set("hideImages")} />
                 </div>
               </>
             )}
@@ -246,18 +248,18 @@ export function A11yWidget() {
             {tab === "motor" && (
               <>
                 <Segmented
-                  label="Cursor"
+                  label={t("cursor")}
                   options={[
-                    ["default", "Normal"],
-                    ["large", "Mare"],
-                    ["extra-large", "Foarte mare"],
+                    ["default", t("normal")],
+                    ["large", t("large")],
+                    ["extra-large", t("extraLarge")],
                   ]}
                   value={s.cursorSize}
                   onChange={set("cursorSize")}
                 />
                 <div className="space-y-3">
-                  <Toggle label="Evidențiază linkurile" checked={s.highlightLinks} onChange={set("highlightLinks")} />
-                  <Toggle label="Oprește animațiile" checked={s.disableAnimations} onChange={set("disableAnimations")} />
+                  <Toggle label={t("highlightLinks")} checked={s.highlightLinks} onChange={set("highlightLinks")} />
+                  <Toggle label={t("stopAnimations")} checked={s.disableAnimations} onChange={set("disableAnimations")} />
                 </div>
               </>
             )}
@@ -266,7 +268,7 @@ export function A11yWidget() {
               <>
                 <Slider
                   icon={TextAa}
-                  label={`Mărime text: ${s.fontSize}%`}
+                  label={t("fontSize", { v: s.fontSize })}
                   min={90}
                   max={150}
                   step={5}
@@ -275,39 +277,39 @@ export function A11yWidget() {
                   hints={["90%", "100%", "150%"]}
                 />
                 <Slider
-                  label={`Înălțimea rândului: ${s.lineHeight}%`}
+                  label={t("lineHeight", { v: s.lineHeight })}
                   min={100}
                   max={180}
                   step={10}
                   value={s.lineHeight}
                   onChange={set("lineHeight")}
-                  hints={["Normal", "Aerisit", "Larg"]}
+                  hints={[t("normal"), t("airy"), t("wide")]}
                 />
                 <Slider
-                  label={`Spațiere litere: ${s.letterSpacing}px`}
+                  label={t("letterSpacing", { v: s.letterSpacing })}
                   min={0}
                   max={5}
                   step={0.5}
                   value={s.letterSpacing}
                   onChange={set("letterSpacing")}
-                  hints={["Normal", "Lat", "Foarte lat"]}
+                  hints={[t("normal"), t("broad"), t("extraBroad")]}
                 />
                 <label className="block">
-                  <Label>Font</Label>
+                  <Label>{t("font")}</Label>
                   <select
                     value={s.fontFamily}
                     onChange={(e) => set("fontFamily")(e.target.value as A11ySettings["fontFamily"])}
                     className="min-h-11 w-full rounded-full border-2 border-lime-200 bg-white px-4 text-sm text-ink focus:border-olive focus:outline-none"
                   >
-                    <option value="default">Implicit</option>
-                    <option value="dyslexia">Pentru dislexie</option>
+                    <option value="default">{t("fontDefault")}</option>
+                    <option value="dyslexia">{t("fontDyslexia")}</option>
                     <option value="arial">Arial</option>
                     <option value="verdana">Verdana</option>
                   </select>
                 </label>
                 <div className="space-y-3">
-                  <Toggle label="Evidențiază titlurile" checked={s.highlightHeadings} onChange={set("highlightHeadings")} />
-                  <Toggle label="Spațiere text mărită" checked={s.textSpacing} onChange={set("textSpacing")} />
+                  <Toggle label={t("highlightHeadings")} checked={s.highlightHeadings} onChange={set("highlightHeadings")} />
+                  <Toggle label={t("textSpacing")} checked={s.textSpacing} onChange={set("textSpacing")} />
                 </div>
               </>
             )}
@@ -319,14 +321,14 @@ export function A11yWidget() {
               onClick={() => save(a11yDefaults)}
               className="min-h-11 px-2 text-sm font-medium text-ink-soft underline-offset-4 hover:text-ink hover:underline"
             >
-              Resetează tot
+              {t("reset")}
             </button>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
               className="min-h-11 rounded-full bg-olive px-6 text-sm font-semibold text-white transition-colors hover:bg-olive-700"
             >
-              Gata
+              {t("done")}
             </button>
           </div>
         </div>

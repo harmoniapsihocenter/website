@@ -106,7 +106,7 @@ export function Hero() {
 					style={{ "--d": "0.2s" } as React.CSSProperties}
 					className="mt-7 flex flex-col sm:mt-9 items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-5">
 					<ButtonLink
-						href={site.bookingHref}
+						href="/programare"
 						variant="lime"
 						size="lg"
 						icon={<CalendarBlank size={20} aria-hidden />}>
