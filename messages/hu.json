@@ -509,5 +509,23 @@
     "pickDay": "Válasszon egy napot a naptárban a szabad időpontokhoz.",
     "free": "Szabad",
     "busyLegend": "Foglalt"
+  },
+  "Legal": {
+    "toc": "Tartalom",
+    "politica-de-confidentialitate": {
+      "title": "Adatvédelmi szabályzat - Harmonia Psihocenter",
+      "description": "Adatvédelmi szabályzat - Harmonia Psihocenter - Mentálhigiénés központ",
+      "h1": "Adatvédelmi szabályzat"
+    },
+    "politica-de-cookie": {
+      "title": "Sütiszabályzat - Harmonia Psihocenter",
+      "description": "Sütiszabályzat - Harmonia Psihocenter - Mentálhigiénés központ",
+      "h1": "Sütiszabályzat"
+    },
+    "termeni-si-conditii": {
+      "title": "ÁSZF - Harmonia Psihocenter",
+      "description": "Általános szerződési feltételek - Harmonia Psihocenter - Mentálhigiénés központ",
+      "h1": "Általános szerződési feltételek"
+    }
   }
 }

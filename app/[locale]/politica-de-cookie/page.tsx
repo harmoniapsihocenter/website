@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { LegalPage } from "@/components/legal-page";
+import type { Locale } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-// Ported from the old cookie.html
-export const metadata: Metadata = {
-  title: { absolute: "Politica de cookie" },
-  description: "Politica de cookie - Harmonia Psihocenter - Centru de igienă mentală",
-  alternates: { canonical: "/politica-de-cookie" },
-};
+// RO title ported from the old cookie.html.
+export async function generateMetadata({ params }: PageProps<"/[locale]/politica-de-cookie">): Promise<Metadata> {
+  const tr = await getTranslations("Legal.politica-de-cookie");
+  return pageMetadata({ locale: (await params).locale as Locale, href: "/politica-de-cookie", title: tr("title"), absolute: true, description: tr("description") });
+}
 
 export default function Page() {
   return <LegalPage slug="politica-de-cookie" />;

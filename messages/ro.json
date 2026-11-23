@@ -509,5 +509,23 @@
     "pickDay": "Alegeți o zi din calendar pentru a vedea orele libere.",
     "free": "Liber",
     "busyLegend": "Ocupat"
+  },
+  "Legal": {
+    "toc": "Cuprins",
+    "politica-de-confidentialitate": {
+      "title": "Confidențialitate - Harmonia Psihocenter",
+      "description": "Confidențialitate - Harmonia Psihocenter - Centru de igienă mentală",
+      "h1": "Politica de confidențialitate"
+    },
+    "politica-de-cookie": {
+      "title": "Politica de cookie",
+      "description": "Politica de cookie - Harmonia Psihocenter - Centru de igienă mentală",
+      "h1": "Politica de utilizare a cookie-urilor"
+    },
+    "termeni-si-conditii": {
+      "title": "Termene și condiții - Harmonia Psihocenter",
+      "description": "Termeni și condiții - Harmonia Psihocenter - Centru de igienă mentală",
+      "h1": "Termeni și condiții"
+    }
   }
 }

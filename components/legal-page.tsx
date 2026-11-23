@@ -1,14 +1,19 @@
+import { getTranslations } from "next-intl/server";
 import { legal, t } from "@/lib/content";
 import { PageHero } from "./page-hero";
 
-/** Renders one doc from content/legal.json: sticky contents list + ruled sections. Lines starting "- " become lists. */
-export function LegalPage({ slug }: { slug: string }) {
+/**
+ * Renders one doc from content/legal.json: sticky contents list + ruled sections. Lines starting "- " become lists.
+ * H1 comes from messages (Legal.<slug>.h1); the body is content (RO until Payload).
+ */
+export async function LegalPage({ slug }: { slug: string }) {
   const doc = legal.find((d) => d.slug === slug)!;
+  const tl = await getTranslations("Legal");
   return (
     <>
-      <PageHero title={t(doc.title)} lede={t(doc.intro) || undefined} />
+      <PageHero title={tl(`${slug}.h1`)} lede={t(doc.intro) || undefined} />
       <div className="mx-auto grid max-w-7xl gap-12 px-4 pb-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:pb-28">
-        <nav aria-label="Cuprins" className="hidden lg:col-span-4 lg:block">
+        <nav aria-label={tl("toc")} className="hidden lg:col-span-4 lg:block">
           <ol className="sticky top-28 space-y-2 border-t border-ink/80 pt-5 text-sm">
             {doc.sections.map((s, i) => (
               <li key={i}>

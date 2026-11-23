@@ -509,5 +509,23 @@
     "pickDay": "Pick a day in the calendar to see the free times.",
     "free": "Free",
     "busyLegend": "Taken"
+  },
+  "Legal": {
+    "toc": "Contents",
+    "politica-de-confidentialitate": {
+      "title": "Privacy policy - Harmonia Psihocenter",
+      "description": "Privacy policy - Harmonia Psihocenter - Mental hygiene center",
+      "h1": "Privacy policy"
+    },
+    "politica-de-cookie": {
+      "title": "Cookie policy - Harmonia Psihocenter",
+      "description": "Cookie policy - Harmonia Psihocenter - Mental hygiene center",
+      "h1": "Cookie policy"
+    },
+    "termeni-si-conditii": {
+      "title": "Terms and conditions - Harmonia Psihocenter",
+      "description": "Terms and conditions - Harmonia Psihocenter - Mental hygiene center",
+      "h1": "Terms and conditions"
+    }
   }
 }
