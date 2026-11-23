@@ -6,7 +6,11 @@ import { Footer } from "@/components/footer";
 import { A11yWidget } from "@/components/a11y-widget";
 import { a11yInitScript } from "@/lib/a11y";
 import { site } from "@/lib/content";
-import "./globals.css";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import "../globals.css";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -17,25 +21,30 @@ const montserrat = Montserrat({
 // so Gelasio (closest free Scotch-style serif) supplies just those glyphs; only its latin-ext file is preloaded.
 const gelasio = Gelasio({ variable: "--font-gelasio", subsets: ["latin-ext"] });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: "Harmonia Psihocenter - Centru de igienă mentală Cluj-Napoca",
-    template: "%s | Harmonia Psihocenter",
-  },
-  icons: {
-    icon: [
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-    ],
-    apple: "/apple-touch-icon.png",
-  },
-  openGraph: { siteName: site.name, locale: "ro_RO", type: "website" },
-};
+export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Meta.Home");
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: t("title"), template: "%s | Harmonia Psihocenter" },
+    icons: {
+      icon: [
+        { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
+    openGraph: { siteName: site.name, type: "website" },
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations("Layout");
   return (
-    <html lang="ro" data-scroll-behavior="smooth" className={`${montserrat.variable} ${gelasio.variable} antialiased`} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${montserrat.variable} ${gelasio.variable} antialiased`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
         <link rel="stylesheet" href="https://use.typekit.net/pyw0nyh.css" />
@@ -52,11 +61,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-dvh flex-col">
+        {/* Locale only (no messages): lets client components use the localized Link. Strings reach them as props. */}
+        <NextIntlClientProvider locale={locale} messages={null}>
         <a
           href="#continut"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
         >
-          Sari la conținut
+          {t("skip")}
         </a>
         <Header />
         <main id="continut" className="flex-1">
@@ -67,12 +78,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a
           href="#"
           data-to-top
-          aria-label="Înapoi sus"
+          aria-label={t("toTop")}
           className="fab"
         >
           <ArrowUp size={20} weight="bold" aria-hidden />
         </a>
         <A11yWidget />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

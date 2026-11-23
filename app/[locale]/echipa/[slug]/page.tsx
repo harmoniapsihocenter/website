@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return team.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/echipa/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/echipa/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = team.find((x) => x.slug === slug);
   if (!p) return {};
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/echipa/[slug]">):
   };
 }
 
-export default async function ProfilePage({ params }: PageProps<"/echipa/[slug]">) {
+export default async function ProfilePage({ params }: PageProps<"/[locale]/echipa/[slug]">) {
   const { slug } = await params;
   const p = team.find((x) => x.slug === slug);
   if (!p) notFound();

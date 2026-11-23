@@ -9,27 +9,29 @@ import { Faq } from "@/components/home/faq";
 import { Locations } from "@/components/home/locations";
 import { PageMotion } from "@/components/motion";
 import { Loader } from "@/components/loader";
-import { faq, locations, site, t } from "@/lib/content";
+import { getTranslations } from "next-intl/server";
+import { faq, locations, site, t, type Locale } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-// Ported from the old index.html
-const description =
-  "Centru de igienă mentală din Cluj-Napoca. Psihiatri, psihologi, psihoterapeuți și logopezi profesioniști - servicii de tratarea problemelor de igienă mentală.";
+// Title/description ported from the old index.html, en/index-en.html, hu/index-hu.html.
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations("Meta.Home");
+  const meta = pageMetadata({
+    locale,
+    href: "/",
+    description: t("description"),
+    image: { url: "/images/og-home.webp", width: 1272, height: 848 },
+  });
+  return { ...meta, openGraph: { ...meta.openGraph, title: t("title") } };
+}
 
-export const metadata: Metadata = {
-  description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Harmonia Psihocenter - Centru de igienă mentală Cluj-Napoca",
-    description,
-    url: "/",
-    images: [{ url: "/images/og-home.webp", width: 1272, height: 848 }],
-  },
-};
+const inLanguage: Record<Locale, string> = { ro: "ro-RO", en: "en", hu: "hu-HU" };
 
-const jsonLd = {
+const jsonLd = (locale: Locale) => ({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, inLanguage: "ro-RO" },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, inLanguage: inLanguage[locale] },
     ...locations.map((l, i) => ({
       "@type": "MedicalClinic",
       "@id": `${site.url}/#${l.id}`,
@@ -59,14 +61,15 @@ const jsonLd = {
       })),
     },
   ],
-};
+});
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[locale]">) {
+  const locale = (await params).locale as Locale;
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale)).replace(/</g, "\\u003c") }}
       />
       <Loader />
       <Hero />

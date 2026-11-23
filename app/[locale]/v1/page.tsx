@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Hero } from "@/components/v1/home/hero";
 import { Services } from "@/components/v1/home/services";
 import { Cas } from "@/components/v1/home/cas";
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function HomeV1() {
+export default async function HomeV1({ params }: PageProps<"/[locale]/v1">) {
+  if ((await params).locale !== "ro") notFound();
   return (
     // .design-v1 opts the whole document out of the site-wide serif headings (globals.css)
     <div className="design-v1">

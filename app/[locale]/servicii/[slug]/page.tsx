@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/servicii/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/servicii/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((x) => x.slug === slug);
   if (!service) return {};
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/servicii/[slug]">
   };
 }
 
-export default async function ServicePage({ params }: PageProps<"/servicii/[slug]">) {
+export default async function ServicePage({ params }: PageProps<"/[locale]/servicii/[slug]">) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
