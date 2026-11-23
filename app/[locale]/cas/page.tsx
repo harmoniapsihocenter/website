@@ -1,45 +1,39 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FileText, IdentificationCard, Phone, Stethoscope } from "@phosphor-icons/react/ssr";
-import { faq, locations, prices, t } from "@/lib/content";
+import { getTranslations } from "next-intl/server";
+import { faq, locations, prices, t, type Locale } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PriceList } from "@/components/price-list";
 import { CtaSection } from "@/components/cta-band";
 import { PageMotion } from "@/components/motion";
 
-export const metadata: Metadata = {
-  title: "Consultații gratuite prin CAS",
-  description:
-    "Consultații psihiatrice decontate de Casa de Asigurări de Sănătate, cu bilet de trimitere de la medicul de familie, la Harmonia Psihocenter Cluj-Napoca.",
-  alternates: { canonical: "/cas" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/cas">): Promise<Metadata> {
+  const tr = await getTranslations("CasPage");
+  return pageMetadata({ locale: (await params).locale as Locale, href: "/cas", title: tr("metaTitle"), description: tr("metaDescription") });
+}
 
-const steps = [
-  { Icon: FileText, text: "Cereți bilet de trimitere de la medicul de familie." },
-  { Icon: Phone, text: "Sunați-ne pentru a afla locurile disponibile luna aceasta." },
-  { Icon: Stethoscope, text: "Veniți la consultație. Costul este decontat prin CNAS." },
-];
+const stepIcons = [FileText, Phone, Stethoscope];
+const documentIcons = [FileText, IdentificationCard, Stethoscope];
 
-const documents = [
-  { Icon: FileText, text: "Biletul de trimitere de la medicul de familie" },
-  { Icon: IdentificationCard, text: "Actul de identitate și cardul de sănătate" },
-  { Icon: Stethoscope, text: "Documente medicale anterioare, dacă există" },
-];
-
-export default function CasPage() {
+export default async function CasPage() {
+  const [tr, tn] = await Promise.all([getTranslations("CasPage"), getTranslations("Nav")]);
+  const steps = (tr.raw("steps") as string[]).map((text, i) => ({ text, Icon: stepIcons[i] }));
+  const documents = (tr.raw("documents") as string[]).map((text, i) => ({ text, Icon: documentIcons[i] }));
   return (
     <>
       <PageHero
-        title="Consultații gratuite cu bilet de trimitere"
-        lede="Pentru unele consultații, costul este acoperit de Casa de Asigurări de Sănătate, în limita fondurilor lunare. Vă rugăm să sunați în avans."
-        crumbs={[{ href: "/servicii", label: "Servicii" }]}
+        title={tr("title")}
+        lede={tr("lede")}
+        crumbs={[{ href: "/servicii", label: tn("servicii") }]}
         image="/images/clinic/receptie-zambilei.webp"
-        imageAlt="Recepția cabinetului Harmonia Psihocenter, cu logo pe peretele verde"
+        imageAlt={tr("imageAlt")}
       />
 
       <section id="cas" className="bg-olive text-white">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-          <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Cum funcționează</h2>
+          <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("howTitle")}</h2>
           <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             <span data-cas-line aria-hidden className="absolute top-7 left-7 hidden h-px w-[calc(100%-3.5rem)] origin-left bg-lime/60 md:block" />
             {steps.map(({ Icon, text }) => (
@@ -55,7 +49,7 @@ export default function CasPage() {
             {locations.map((l) => (
               <a key={l.id} href={`tel:${l.phone}`} className="group flex items-center justify-between gap-4 bg-olive py-5 sm:px-6 sm:first:pl-0">
                 <span>
-                  <span className="block text-sm text-white/75">Programări CNAS · {t(l.name)}</span>
+                  <span className="block text-sm text-white/75">{tr("phoneLabel", { place: t(l.name) })}</span>
                   <span className="mt-1 block text-2xl font-semibold tracking-tight tabular-nums">{l.phoneDisplay}</span>
                 </span>
                 <span className="grid size-12 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-lime group-hover:text-olive-900">
@@ -69,17 +63,17 @@ export default function CasPage() {
 
       <section className="mx-auto grid max-w-7xl gap-16 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
         <div data-reveal>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Ce este decontat</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("coveredTitle")}</h2>
           <p className="mt-4 text-base leading-relaxed text-ink-soft">
-            Consultațiile psihiatrice pentru adulți și copii, în limita locurilor disponibile în fiecare lună.
+            {tr("coveredText")}
           </p>
           <div className="mt-8">
             <PriceList items={prices.filter((p) => p.cas)} showCas />
           </div>
-          <p className="mt-4 text-sm text-ink-soft">Prețurile afișate se aplică doar fără bilet de trimitere.</p>
+          <p className="mt-4 text-sm text-ink-soft">{tr("pricesNote")}</p>
         </div>
         <div data-reveal>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Ce aduceți</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("bringTitle")}</h2>
           <ul className="mt-8 border-t border-ink/80">
             {documents.map(({ Icon, text }) => (
               <li key={text} className="flex items-center gap-4 border-b border-ink/15 py-4">
@@ -94,7 +88,7 @@ export default function CasPage() {
             <Image
               data-parallax
               src="/images/clinic/zambilei-exterior.webp"
-              alt="Clădirea cabinetului Harmonia Psihocenter de pe strada Zambilei"
+              alt={tr("buildingAlt")}
               width={1272}
               height={848}
               sizes="(min-width: 1024px) 600px, 100vw"
@@ -105,7 +99,7 @@ export default function CasPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
-        <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Întrebări despre CAS</h2>
+        <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("faqTitle")}</h2>
         <div className="mt-8 grid gap-px bg-ink/15 md:grid-cols-2">
           {faq.slice(0, 2).map((f) => (
             <div key={t(f.q)} data-reveal className="bg-paper py-6 md:p-8 md:first:pl-0">

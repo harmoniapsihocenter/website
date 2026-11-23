@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "@phosphor-icons/react/ssr";
-import { priceOf, services, site, specialist, t } from "@/lib/content";
+import { getTranslations } from "next-intl/server";
+import { priceOf, services, specialist, t, type Locale } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PriceList } from "@/components/price-list";
 import { PersonCard } from "@/components/person-card";
@@ -18,12 +20,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/servicii
   const { slug } = await params;
   const service = services.find((x) => x.slug === slug);
   if (!service) return {};
-  return {
-    title: `${t(service.title)} în Cluj-Napoca`,
+  const tr = await getTranslations("Service");
+  return pageMetadata({
+    locale: (await params).locale as Locale,
+    href: { pathname: "/servicii/[slug]", params: { slug } },
+    title: tr("metaTitle", { name: t(service.title) }),
     description: t(service.summary),
-    alternates: { canonical: `/servicii/${slug}` },
-    openGraph: { images: [{ url: service.image }] },
-  };
+    image: { url: service.image, width: 1272, height: 848 },
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/[locale]/servicii/[slug]">) {
@@ -34,26 +38,27 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
   const items = s.priceIds.map(priceOf);
   const people = s.team.map(specialist).filter((p) => p !== undefined);
   const others = services.filter((x) => x.slug !== s.slug);
+  const [tr, tc, tn] = await Promise.all([getTranslations("Service"), getTranslations("Common"), getTranslations("Nav")]);
 
   return (
     <>
       <PageHero
         title={t(s.title)}
         lede={t(s.intro)}
-        crumbs={[{ href: "/servicii", label: "Servicii" }]}
+        crumbs={[{ href: "/servicii", label: tn("servicii") }]}
         image={s.image}
         imageAlt={t(s.imageAlt)}
         imageTransition={`service-${s.slug}`}
       >
-        <ButtonLink href={{ pathname: "/programare", query: { serviciu: s.slug } }}>Programează-te</ButtonLink>
+        <ButtonLink href={{ pathname: "/programare", query: { serviciu: s.slug } }}>{tc("book")}</ButtonLink>
         <ButtonLink href="#preturi" variant="secondary">
-          Vezi prețurile
+          {tr("seePrices")}
         </ButtonLink>
       </PageHero>
 
       <section className="mx-auto grid max-w-7xl gap-16 px-4 pb-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pb-28">
         <div data-reveal>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Pentru cine</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("forWhom")}</h2>
           <ul className="mt-8 border-t border-ink/80">
             {s.forWhom.map((f) => (
               <li key={t(f)} className="flex gap-4 border-b border-ink/15 py-4 text-base">
@@ -64,7 +69,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           </ul>
         </div>
         <div data-reveal>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Cum decurge</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("steps")}</h2>
           <ol className="mt-8 space-y-px bg-ink/15">
             {s.steps.map((step, i) => (
               <li key={t(step)} className="flex gap-5 bg-paper py-5">
@@ -81,16 +86,15 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       <section id="preturi" className="scroll-mt-24 bg-lime-50">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-24">
           <div data-reveal className="lg:col-span-4">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Prețuri</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tn("preturi")}</h2>
             {items.some((p) => p.cas) && (
               <p className="mt-4 text-base leading-relaxed text-ink-soft">
-                Serviciile marcate <span className="bg-lime px-1.5 py-0.5 text-xs font-semibold text-olive-900">CAS</span> pot fi
-                gratuite cu bilet de trimitere de la medicul de familie.
+                {tr.rich("casNote", { tag: (c) => <span className="bg-lime px-1.5 py-0.5 text-xs font-semibold text-olive-900">{c}</span> })}
               </p>
             )}
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-              <TextLink href="/preturi">Toate prețurile</TextLink>
-              <TextLink href="/cas">Despre CAS</TextLink>
+              <TextLink href="/preturi">{tr("allPrices")}</TextLink>
+              <TextLink href="/cas">{tr("aboutCas")}</TextLink>
             </div>
           </div>
           <div className="lg:col-span-8">
@@ -102,7 +106,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       {people.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Specialiști pentru {t(s.title).toLowerCase()}
+            {tr("specialists", { name: t(s.title).toLowerCase() })}
           </h2>
           <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
             {people.map((p) => (
@@ -115,7 +119,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       )}
 
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
-        <h2 className="text-xl font-semibold tracking-tight">Alte servicii</h2>
+        <h2 className="text-xl font-semibold tracking-tight">{tr("others")}</h2>
         <ul className="mt-6 grid border-t border-ink/80 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
           {others.map((o) => (
             <li key={o.slug} className="border-b border-ink/15">

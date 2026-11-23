@@ -1,34 +1,30 @@
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "@phosphor-icons/react/ssr";
-import { prices, type PriceCategory } from "@/lib/content";
+import { getTranslations } from "next-intl/server";
+import { prices, type Locale, type PriceCategory } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PriceList } from "@/components/price-list";
 import { CtaSection } from "@/components/cta-band";
 import { PageMotion } from "@/components/motion";
 
-// Ported from the old preturi-consultari-sedinte.html
-export const metadata: Metadata = {
-  title: { absolute: "Prețurile ședințelor de psihoterapiei și consultațiilor" },
-  description:
-    "Prețuri pentru consultații psihiatrice, psihoterapie, examen psihologic, logopedie și documente medicale la Harmonia Psihocenter, Cluj-Napoca.",
-  alternates: { canonical: "/preturi" },
-};
+// Title ported from the old preturi-consultari-sedinte.html (+ en/hu versions).
+export async function generateMetadata({ params }: PageProps<"/[locale]/preturi">): Promise<Metadata> {
+  const tr = await getTranslations("Prices.meta");
+  return pageMetadata({ locale: (await params).locale as Locale, href: "/preturi", title: tr("title"), absolute: true, description: tr("description") });
+}
 
-const categories: { id: PriceCategory; title: string; note?: string }[] = [
-  { id: "psihiatrie", title: "Psihiatrie", note: "Consultația inițială durează 45 de minute, controlul 30 de minute." },
-  { id: "psihoterapie", title: "Psihoterapie", note: "O ședință durează 60 de minute, la cabinet sau online." },
-  { id: "psihologie", title: "Evaluări psihologice" },
-  { id: "logopedie", title: "Logopedie" },
-  { id: "acte", title: "Documente și certificate" },
-];
+// Display order; titles and notes in messages Prices.categories.<id>.
+const categories: PriceCategory[] = ["psihiatrie", "psihoterapie", "psihologie", "logopedie", "acte"];
 
-export default function PricesPage() {
+export default async function PricesPage() {
+  const tr = await getTranslations("Prices");
   return (
     <>
       <PageHero
-        title="Prețuri"
-        lede="Unul dintre obiectivele noastre principale este să oferim servicii de specialitate la prețuri accesibile. Plata se face numerar, cu cardul sau prin transfer bancar."
+        title={tr("title")}
+        lede={tr("lede")}
       />
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -39,30 +35,30 @@ export default function PricesPage() {
         >
           <p className="max-w-2xl text-base leading-relaxed">
             <span className="mr-2 rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold tracking-wide text-olive-900 uppercase">CAS</span>
-            Cu bilet de trimitere de la medicul de familie, consultațiile marcate pot fi gratuite, în limita fondurilor lunare.
+            {tr("casNote")}
           </p>
           <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold">
-            Cum funcționează
+            {tr("casLink")}
             <ArrowRight size={16} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
       </section>
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-20 sm:px-6 lg:space-y-20 lg:px-8 lg:py-28">
-        {categories.map((c) => (
-          <section key={c.id} className="grid gap-6 lg:grid-cols-12 lg:gap-16">
+        {categories.map((id) => (
+          <section key={id} className="grid gap-6 lg:grid-cols-12 lg:gap-16">
             <div data-reveal className="lg:col-span-4">
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{c.title}</h2>
-              {c.note && <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.note}</p>}
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tr(`categories.${id}.title`)}</h2>
+              {tr.has(`categories.${id}.note`) && <p className="mt-3 text-sm leading-relaxed text-ink-soft">{tr(`categories.${id}.note`)}</p>}
             </div>
             <div className="rounded-3xl bg-white px-6 py-2 shadow-soft sm:px-8 lg:col-span-8 [&_li:last-child]:border-b-0 [&_ul]:border-t-0">
-              <PriceList items={prices.filter((p) => p.category === c.id)} showCas />
+              <PriceList items={prices.filter((p) => p.category === id)} showCas />
             </div>
           </section>
         ))}
       </div>
 
-      <CtaSection title="Schimbarea este posibilă. Faceți primul pas către o viață mai bună." />
+      <CtaSection title={tr("cta")} />
       <PageMotion />
     </>
   );

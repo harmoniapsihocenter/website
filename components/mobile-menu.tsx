@@ -5,10 +5,10 @@ import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { List, MapPin, Phone, X } from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
-import type { Pathname } from "@/i18n/routing";
+import type { StaticPathname } from "@/i18n/routing";
 import { LanguageSwitcher } from "./language-switcher";
 
-type Item = { href: Pathname; label: string };
+type Item = { href: StaticPathname; label: string };
 
 // Native popover handles open/close, Esc and focus; JS only closes it after a link click.
 export function MobileMenu({

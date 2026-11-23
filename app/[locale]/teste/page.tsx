@@ -1,35 +1,37 @@
 import type { Metadata } from "next";
-import { priceOf, site, t, tests } from "@/lib/content";
+import { getTranslations } from "next-intl/server";
+import { priceOf, t, tests, type Locale } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { CtaSection } from "@/components/cta-band";
 import { ButtonLink, TextLink } from "@/components/ui";
 import { PageMotion } from "@/components/motion";
 
-export const metadata: Metadata = {
-  title: "Teste și evaluări psihologice",
-  description: "Teste psihologice disponibile la Harmonia Psihocenter din Cluj-Napoca: DIVA-5 pentru ADHD la adulți, Raven Color și altele.",
-  alternates: { canonical: "/teste" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/teste">): Promise<Metadata> {
+  const tr = await getTranslations("Tests");
+  return pageMetadata({ locale: (await params).locale as Locale, href: "/teste", title: tr("title"), description: tr("metaDescription") });
+}
 
-export default function TestsPage() {
+export default async function TestsPage() {
+  const [tr, tc, tn] = await Promise.all([getTranslations("Tests"), getTranslations("Common"), getTranslations("Nav")]);
   return (
     <>
       <PageHero
-        title="Teste și evaluări psihologice"
-        lede="Instrumente standardizate, aplicate de psihologi clinicieni, pentru diagnostic, școală sau comisii. Evaluările sunt disponibile în română și maghiară."
-        crumbs={[{ href: "/servicii", label: "Servicii" }]}
+        title={tr("title")}
+        lede={tr("lede")}
+        crumbs={[{ href: "/servicii", label: tn("servicii") }]}
         image="/images/clinic/biblioteca.webp"
-        imageAlt="Rafturi cu cărți de specialitate în cabinetul de psihologie"
+        imageAlt={tr("imageAlt")}
       />
 
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
         {tests.map((x) => {
           const price = priceOf(x.priceId);
           const rows = [
-            { label: "La ce folosește", value: t(x.purpose) },
-            { label: "Pentru cine", value: t(x.forWhom) },
-            { label: "Cum decurge", value: t(x.how) },
-            { label: "Cine îl realizează", value: t(x.by) },
+            { label: tr("purpose"), value: t(x.purpose) },
+            { label: tr("forWhom"), value: t(x.forWhom) },
+            { label: tr("how"), value: t(x.how) },
+            { label: tr("by"), value: t(x.by) },
           ];
           return (
             <article key={x.slug} id={x.slug} className="grid scroll-mt-24 gap-8 border-t border-ink/80 py-12 lg:grid-cols-12 lg:gap-16 lg:py-16">
@@ -37,10 +39,10 @@ export default function TestsPage() {
                 <h2 className="text-4xl font-semibold tracking-tight text-olive sm:text-5xl">{x.name}</h2>
                 <p className="mt-3 text-lg font-medium text-balance">{t(x.full)}</p>
                 <p className="mt-6 text-sm text-ink-soft">
-                  de la <span className="text-2xl font-semibold text-ink tabular-nums">{price.price}</span> lei
+                  {tr.rich("from", { price: price.price, b: (c) => <span className="text-2xl font-semibold text-ink tabular-nums">{c}</span> })}
                 </p>
                 <div className="mt-6">
-                  <ButtonLink href="/programare">Programează-te</ButtonLink>
+                  <ButtonLink href="/programare">{tc("book")}</ButtonLink>
                 </div>
               </div>
               <dl data-reveal className="grid gap-px bg-ink/15 sm:grid-cols-2 lg:col-span-8">
@@ -56,9 +58,9 @@ export default function TestsPage() {
         })}
 
         <div data-reveal className="flex flex-wrap gap-x-8 gap-y-3 border-t border-ink/80 pt-8">
-          <TextLink href="/ces">Evaluări pentru dosarul CES</TextLink>
-          <TextLink href="/servicii/psihologie-clinica">Psihologie clinică</TextLink>
-          <TextLink href="/preturi">Toate prețurile</TextLink>
+          <TextLink href="/ces">{tr("linkCes")}</TextLink>
+          <TextLink href={{ pathname: "/servicii/[slug]", params: { slug: "psihologie-clinica" } }}>{tr("linkClinical")}</TextLink>
+          <TextLink href="/preturi">{tr("linkPrices")}</TextLink>
         </div>
       </div>
 

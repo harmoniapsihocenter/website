@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import type { Pathname } from "@/i18n/routing";
+import type { StaticPathname } from "@/i18n/routing";
 import { EnvelopeSimple, FacebookLogo, InstagramLogo, Phone, TiktokLogo } from "@phosphor-icons/react/ssr";
 import { locations, site, t } from "@/lib/content";
 
@@ -62,7 +62,7 @@ export async function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {site.nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href as Pathname} className="transition hover:text-lime">
+                <Link href={n.href as StaticPathname} className="transition hover:text-lime">
                   {tn(n.href.slice(1))}
                 </Link>
               </li>
@@ -93,7 +93,7 @@ export async function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {site.legal.map((l) => (
               <li key={l.href}>
-                <Link href={l.href as Pathname} className="transition hover:text-lime">
+                <Link href={l.href as StaticPathname} className="transition hover:text-lime">
                   {tn(l.href.slice(1))}
                 </Link>
               </li>

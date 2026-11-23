@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ShieldCheck, Translate, UsersThree } from "@phosphor-icons/react/ssr";
-import { site } from "@/lib/content";
 import { ButtonLink } from "../../ui";
 
 const trust = [
@@ -30,7 +29,7 @@ export function Hero() {
             maghiară.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={site.bookingHref}>Programează-te</ButtonLink>
+            <ButtonLink href="/programare">Programează-te</ButtonLink>
             <ButtonLink href="#servicii" variant="secondary">
               Vezi serviciile
             </ButtonLink>

@@ -172,5 +172,253 @@
       "eyebrow": "Clinics and contact",
       "title": "Visit us at two locations in Cluj-Napoca"
     }
+  },
+  "About": {
+    "meta": {
+      "title": "About us - Harmonia Psihocenter - Team of Professionals",
+      "description": "Harmonia Psihocenter - Team of Professionals - psychiatrists, psychologists, speech therapists. Mental hygiene center Cluj."
+    },
+    "title": "About us",
+    "lede": "We believe that everybody deserves good mental health and that there should be no taboo about asking for help.",
+    "imageAlt": "Harmonia Psihocenter reception, with the logo on the green wall",
+    "storyTitle": "Our story",
+    "story": [
+      "The history of Harmonia Psihocenter dates back to 2021, when we opened the doors of a psychiatric office for our patients. The founders are Dr. Ildikó Vajda, a psychiatrist, and her husband István Gellért Vajda, a Reformed pastor. We both believe that it is essential to maintain and protect our mental health, to live our daily lives in inner harmony and to maintain healthy relationships with the people around us.",
+      "Our mental health center has since expanded to include psychology, pediatric psychiatry, speech and language therapy, and other specialty areas.",
+      "In recent years, we have created a friendly mental hygiene center where adult and child patients are equally welcome. Our experts are trusted, experienced doctors with the right knowledge and techniques to help our patients recover effectively."
+    ],
+    "factYear": "year founded",
+    "factTeam": "specialists",
+    "factLocations": "clinics",
+    "valuesTitle": "The values you will find at Harmonia Psihocenter",
+    "values": [
+      {
+        "title": "Transparency",
+        "text": "We clearly explain the diagnosis, the treatment options and the costs before any decision."
+      },
+      {
+        "title": "Honesty",
+        "text": "We tell you openly what we can do for you and when another specialist is needed."
+      },
+      {
+        "title": "Trust",
+        "text": "Everything we discuss stays between us, in strict confidentiality."
+      },
+      {
+        "title": "Expertise",
+        "text": "Qualified, licensed specialists experienced in psychiatry, psychology and speech therapy."
+      }
+    ],
+    "approachTitle": "How we work",
+    "approachLede": "Every person is unique. You will receive a personalised treatment plan, tailored to your needs.",
+    "approach": [
+      {
+        "title": "Trusted expertise",
+        "text": "All of our specialists are qualified, authorised and experienced professionals, prepared to provide effective support in managing various mental health problems."
+      },
+      {
+        "title": "A pleasant, friendly environment",
+        "text": "Forget cold hospital corridors and impersonal offices. We offer our services in a comfortable environment and under strict confidentiality."
+      },
+      {
+        "title": "Child psychology",
+        "text": "Psychiatry, psychology and speech therapy for children. We assess and treat emotional, behavioural and developmental problems, as well as speech and language disorders, with a personalised approach."
+      },
+      {
+        "title": "Online and home consultations",
+        "text": "In addition to online psychotherapy, sessions are available at home in Cluj-Napoca and Cluj County, with the therapist coming to you."
+      },
+      {
+        "title": "Free consultations",
+        "text": "With a referral from your family doctor, you can get a free consultation. Please ask in advance about available slots."
+      }
+    ],
+    "galleryTitle": "Discover the world behind our doors",
+    "galleryText": "A calm, safe environment supports patients' emotional well-being, whatever their age. The children's room has toys and creative activities, so the visit is a pleasant experience.",
+    "gallery": [
+      "The clinic building on Zambilei Street",
+      "Shelves of specialist books",
+      "Consulting room with a sofa and desk",
+      "Children's room with a colourful rug and a house-shaped bookcase",
+      "Bright consulting room with a white desk",
+      "Hallway of the 21 Decembrie Boulevard clinic, with a painted ceiling",
+      "Children's play area with a wooden ladder",
+      "Consulting room with a sofa and table"
+    ]
+  },
+  "Services": {
+    "meta": {
+      "title": "Psychiatric, speech therapy and psychotherapy services - Cluj",
+      "description": "At Harmonia Psihocenter we offer psychiatric services, speech therapy and psychotherapy. We are waiting for you with a team of professionals."
+    },
+    "title": "Psychiatric, speech therapy and psychotherapy services",
+    "lede": "Mental health is just as important as physical health. Psychiatrists, psychologists, psychotherapists and speech therapists work together, for adults and for children.",
+    "prices": "Prices",
+    "listLabel": "Services",
+    "more": "Learn more",
+    "moreSr": "about {name}",
+    "extrasTitle": "Assessments, documents and covered consultations",
+    "extras": [
+      {
+        "title": "Psychological tests",
+        "text": "DIVA-5, Raven Coloured and other assessment tools."
+      },
+      {
+        "title": "The CES file",
+        "text": "Psychological and medical assessments for CES/CJRAE committees."
+      },
+      {
+        "title": "Consultations covered by CAS",
+        "text": "Covered consultations, with a referral."
+      }
+    ],
+    "conditionsTitle": "How we can help",
+    "conditionsLede": "If you are facing emotional or psychological difficulties, do not hesitate to ask for help."
+  },
+  "Service": {
+    "metaTitle": "{name} in Cluj-Napoca",
+    "seePrices": "See prices",
+    "forWhom": "Who it is for",
+    "steps": "How it works",
+    "casNote": "Services marked <tag>CAS</tag> can be free with a referral from your family doctor.",
+    "allPrices": "All prices",
+    "aboutCas": "About CAS",
+    "specialists": "Specialists for {name}",
+    "others": "Other services"
+  },
+  "Team": {
+    "meta": {
+      "title": "Team - Harmonia Psihocenter - Team of Professionals",
+      "description": "Psychiatrists, psychologists, psychotherapists and speech therapists for children and adults in Cluj-Napoca."
+    },
+    "title": "Our specialists",
+    "lede": "{count} experienced doctors, psychologists, psychotherapists and speech therapists, for children and adults, in Romanian and Hungarian.",
+    "count": "{count, plural, one {# specialist} other {# specialists}}",
+    "groups": {
+      "adult": "Adult psychiatry",
+      "child": "Child psychiatry",
+      "psy": "Psychology and psychotherapy",
+      "speech": "Speech therapy"
+    }
+  },
+  "Profile": {
+    "metaDescription": "{name}, {role} at Harmonia Psihocenter, Cluj-Napoca. {specialties}.",
+    "location": "Clinic",
+    "languages": "Consultation languages",
+    "orCall": "or call {phone}",
+    "expertise": "Areas of expertise",
+    "aboutMe": "About me",
+    "others": "Other specialists"
+  },
+  "Prices": {
+    "meta": {
+      "title": "Psychiatric consultation and session prices",
+      "description": "Prices for psychiatric consultations, psychotherapy, psychological assessment, speech therapy and medical documents at Harmonia Psihocenter, Cluj-Napoca."
+    },
+    "title": "Prices",
+    "lede": "One of our main goals is to offer specialist services at affordable prices. You can pay in cash, by card or by bank transfer.",
+    "casNote": "With a referral from your family doctor, the marked consultations can be free, within the monthly funds.",
+    "casLink": "How it works",
+    "categories": {
+      "psihiatrie": {
+        "title": "Psychiatry",
+        "note": "The first consultation lasts 45 minutes, a follow-up 30 minutes."
+      },
+      "psihoterapie": {
+        "title": "Psychotherapy",
+        "note": "A session lasts 60 minutes, at the clinic or online."
+      },
+      "psihologie": {
+        "title": "Psychological assessments"
+      },
+      "logopedie": {
+        "title": "Speech therapy"
+      },
+      "acte": {
+        "title": "Documents and certificates"
+      }
+    },
+    "cta": "Change is possible. Take the first step towards a better life."
+  },
+  "Tests": {
+    "title": "Psychological tests and assessments",
+    "metaDescription": "Psychological tests available at Harmonia Psihocenter in Cluj-Napoca: DIVA-5 for adult ADHD, Raven Coloured and more.",
+    "lede": "Standardised tools, administered by clinical psychologists, for diagnosis, school or committees. Assessments are available in Romanian and Hungarian.",
+    "imageAlt": "Shelves of specialist books in the psychology office",
+    "purpose": "What it is for",
+    "forWhom": "Who it is for",
+    "how": "How it works",
+    "by": "Who carries it out",
+    "from": "from <b>{price}</b> lei",
+    "linkCes": "Assessments for the CES file",
+    "linkClinical": "Clinical psychology",
+    "linkPrices": "All prices"
+  },
+  "CasPage": {
+    "metaTitle": "Free consultations through CAS",
+    "metaDescription": "Psychiatric consultations covered by the Health Insurance House, with a referral from your family doctor, at Harmonia Psihocenter Cluj-Napoca.",
+    "title": "Free consultations with a referral",
+    "lede": "For some consultations, the cost is covered by the Health Insurance House, within its monthly funds. Please call in advance.",
+    "imageAlt": "Harmonia Psihocenter reception, with the logo on the green wall",
+    "howTitle": "How it works",
+    "steps": [
+      "Ask your family doctor for a referral.",
+      "Call us to find out this month's available slots.",
+      "Come to the consultation. The cost is covered by CNAS."
+    ],
+    "phoneLabel": "CNAS appointments · {place}",
+    "coveredTitle": "What is covered",
+    "coveredText": "Psychiatric consultations for adults and children, within the slots available each month.",
+    "pricesNote": "The prices shown apply only without a referral.",
+    "bringTitle": "What to bring",
+    "documents": [
+      "The referral from your family doctor",
+      "Your ID document and health card",
+      "Previous medical documents, if any"
+    ],
+    "buildingAlt": "The Harmonia Psihocenter building on Zambilei Street",
+    "faqTitle": "Questions about CAS"
+  },
+  "Ces": {
+    "title": "Assessments for the CES file",
+    "metaDescription": "Psychological and psychiatric assessments for CES/CJRAE committees, in Romanian and Hungarian. We help you prepare and complete the CES file.",
+    "lede": "We help you prepare and complete the CES file. The required assessments and investigations are available in Romanian and Hungarian.",
+    "imageAlt": "Materials for the psychological assessment of children",
+    "evaluationsTitle": "Which assessments we do",
+    "evaluationsLede": "The school and vocational guidance certificate (CES) is issued by the CJRAE committee, based on specialist assessments. You can do all of them with us, with a team that works together.",
+    "evaluations": [
+      {
+        "title": "Psychological assessment",
+        "text": "Psychological examination with standardised tests and a written report for the committee."
+      },
+      {
+        "title": "Child psychiatric assessment",
+        "text": "Consultation and medical document from the child psychiatrist."
+      },
+      {
+        "title": "Speech therapy assessment",
+        "text": "For children with speech, language, reading or writing difficulties."
+      },
+      {
+        "title": "Certificates and reports",
+        "text": "A5 certificate, medical report and statements, if needed."
+      }
+    ],
+    "documentsTitle": "Which documents to bring",
+    "documents": [
+      "The child's birth certificate and the parents' ID documents",
+      "Previous medical documents: medical letters, assessment results",
+      "The psycho-pedagogical profile from the school or kindergarten",
+      "A recommendation from the family doctor or specialist, if any"
+    ],
+    "documentsNote": "The exact list varies from case to case; we confirm it by phone.",
+    "stepsTitle": "The steps",
+    "steps": [
+      "You call us and we work out which assessments the child needs.",
+      "The assessments take place at the clinic, in one or more sessions.",
+      "You receive the reports and documents, ready to submit to the CJRAE."
+    ],
+    "linkTests": "Psychological tests",
+    "linkPrices": "All prices"
   }
 }

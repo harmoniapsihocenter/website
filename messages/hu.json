@@ -172,5 +172,253 @@
       "eyebrow": "Rendelők és elérhetőség",
       "title": "Két kolozsvári helyszínen várjuk"
     }
+  },
+  "About": {
+    "meta": {
+      "title": "Rólunk - Harmonia Psihocenter - A szakember csapat",
+      "description": "Harmonia Psihocenter - A szakember csapat - pszichológusok, logopédusok, pszichiáterek Kolozsváron."
+    },
+    "title": "Rólunk",
+    "lede": "Hisszük, hogy a mentális egészség mindenkinek jár, és a segítségkérést nem szabad tabuk övezzék.",
+    "imageAlt": "A Harmonia Psihocenter recepciója, logóval a zöld falon",
+    "storyTitle": "Történetünk",
+    "story": [
+      "A Harmonia Psihocenter alapítói Dr. Vajda Ildikó pszichiáter szakorvos és Vajda István Gellért református lelkipásztor. Mindkettőnk számára fontos a lelki egészség megőrzése és a mentális jólét védelme ahhoz, hogy belső harmóniával éljük a mindennapjainkat, és egészséges emberi kapcsolatokat tartsunk fenn környezetünkkel.",
+      "Kezdetben egy pszichiátriai rendelővel nyitottuk meg kapuinkat pácienseink előtt, a későbbiekben mentálhigiénés központunk tovább bővült pszichológia, gyermekpszichiátria, logopédia és egyéb szakágakkal.",
+      "Az elmúlt években sikerült létrehoznunk egy barátságos, otthonos mentálhigiénés központot, ahová felnőtt és gyermek pácienseink egyaránt szívesen térnek be. Szakembereink megbízható, tapasztalt orvosok, akik birtokában vannak annak a tudásnak és azoknak a módszereknek, amelyekkel segítik pácienseink gyors és tartós gyógyulását."
+    ],
+    "factYear": "alapítás éve",
+    "factTeam": "szakember",
+    "factLocations": "rendelő",
+    "valuesTitle": "Értékeink, amelyekkel a Harmonia Psihocenterben várjuk",
+    "values": [
+      {
+        "title": "Nyitottság",
+        "text": "Minden döntés előtt világosan elmagyarázzuk a diagnózist, a kezelési lehetőségeket és a költségeket."
+      },
+      {
+        "title": "Őszinteség",
+        "text": "Nyíltan megmondjuk, miben segíthetünk, és mikor van szükség más szakemberre."
+      },
+      {
+        "title": "Bizalom",
+        "text": "Minden, amit megbeszélünk, köztünk marad, szigorú titoktartás mellett."
+      },
+      {
+        "title": "Szakértelem",
+        "text": "Szakképzett, engedéllyel rendelkező szakemberek, tapasztalattal a pszichiátria, a pszichológia és a logopédia terén."
+      }
+    ],
+    "approachTitle": "Hogyan dolgozunk",
+    "approachLede": "Minden ember egyedi. Az Ön igényeihez igazított, személyre szabott kezelési tervet kap.",
+    "approach": [
+      {
+        "title": "Megbízható szakértelem",
+        "text": "Minden szakemberünk képzett, engedéllyel rendelkező, tapasztalt szakember, akik felkészültek arra, hogy széles körű mentálhigiénés problémák terén hatékony segítséget nyújtsanak."
+      },
+      {
+        "title": "Kellemes, barátságos környezet",
+        "text": "Felejtse el a rideg kórházi folyosókat és a személytelen rendelőket! Szolgáltatásainkat kényelmes és bizalmas környezetben kínáljuk."
+      },
+      {
+        "title": "Gyermekpszichológia",
+        "text": "Pszichiátria, pszichológia és logopédia gyermekeknek. Személyre szabott megközelítéssel mérjük fel és kezeljük az érzelmi, viselkedési és fejlődési problémákat, valamint a beszéd- és nyelvi zavarokat."
+      },
+      {
+        "title": "Online és otthoni konzultáció",
+        "text": "Az online pszichoterápia mellett a terápiás ülések Kolozsváron és Kolozs megyében kiszállással, otthonában is megvalósíthatók."
+      },
+      {
+        "title": "Ingyenes konzultáció",
+        "text": "A háziorvostól kapott beutalóval ingyenes konzultációban részesülhet. Kérjük, előre tájékozódjon a szabad időpontokról."
+      }
+    ],
+    "galleryTitle": "Fedezze fel, mi vár ajtóink mögött",
+    "galleryText": "A nyugodt, biztonságos környezet életkortól függetlenül hozzájárul a páciensek lelki jóllétéhez. A gyermekrendelő játékokkal és kreatív foglalkozásokkal várja a kicsiket, hogy a látogatás kellemes élmény legyen.",
+    "gallery": [
+      "A Zambilei utcai rendelő épülete",
+      "Szakkönyvekkel teli polcok",
+      "Rendelő kanapéval és íróasztallal",
+      "Gyermekszoba színes szőnyeggel és házikó alakú könyvespolccal",
+      "Világos rendelő fehér íróasztallal",
+      "A 21 Decembrie sugárúti rendelő folyosója festett mennyezettel",
+      "Gyermekjátszó sarok falétrával",
+      "Rendelő kanapéval és asztallal"
+    ]
+  },
+  "Services": {
+    "meta": {
+      "title": "Pszichiátriai, logopédiai és pszichoterápiás szolgáltatások - Kolozsvár",
+      "description": "A Harmonia Psihocenterben pszichiátriai, logopédiai és pszichoterápiás szolgáltatásokat nyújtunk. Professzionális szakemberekből álló csapatunkkal várjuk Önt."
+    },
+    "title": "Pszichiátriai, logopédiai és pszichoterápiás szolgáltatások",
+    "lede": "A lelki egészség ugyanolyan fontos, mint a testi. Pszichiáterek, pszichológusok, pszichoterapeuták és logopédusok dolgoznak együtt felnőttekért és gyermekekért.",
+    "prices": "Árak",
+    "listLabel": "Szolgáltatások",
+    "more": "Tudjon meg többet",
+    "moreSr": "erről: {name}",
+    "extrasTitle": "Felmérések, iratok és támogatott konzultációk",
+    "extras": [
+      {
+        "title": "Pszichológiai tesztek",
+        "text": "DIVA-5, Raven színes és más felmérő eszközök."
+      },
+      {
+        "title": "A CES-dosszié",
+        "text": "Pszichológiai és orvosi felmérések a CES/CJRAE bizottságok számára."
+      },
+      {
+        "title": "CAS által támogatott konzultáció",
+        "text": "Támogatott konzultáció beutalóval."
+      }
+    ],
+    "conditionsTitle": "Miben segíthetünk",
+    "conditionsLede": "Ha érzelmi vagy lelki nehézségekkel küzd, ne habozzon segítséget kérni."
+  },
+  "Service": {
+    "metaTitle": "{name} Kolozsváron",
+    "seePrices": "Árak megtekintése",
+    "forWhom": "Kinek szól",
+    "steps": "Hogyan zajlik",
+    "casNote": "A <tag>CAS</tag> jelölésű szolgáltatások háziorvosi beutalóval ingyenesek lehetnek.",
+    "allPrices": "Minden ár",
+    "aboutCas": "A CAS-ról",
+    "specialists": "Szakembereink: {name}",
+    "others": "További szolgáltatások"
+  },
+  "Team": {
+    "meta": {
+      "title": "Csapat - Harmonia Psihocenter - A szakember csapat",
+      "description": "Pszichiáterek, pszichológusok, pszichoterapeuták és logopédusok gyermekeknek és felnőtteknek Kolozsváron."
+    },
+    "title": "Szakembereink",
+    "lede": "{count} tapasztalt orvos, pszichológus, pszichoterapeuta és logopédus gyermekeknek és felnőtteknek, román és magyar nyelven.",
+    "count": "{count} szakember",
+    "groups": {
+      "adult": "Felnőttpszichiátria",
+      "child": "Gyermekpszichiátria",
+      "psy": "Pszichológia és pszichoterápia",
+      "speech": "Logopédia"
+    }
+  },
+  "Profile": {
+    "metaDescription": "{name}, {role} a kolozsvári Harmonia Psihocenterben. {specialties}.",
+    "location": "Rendelő",
+    "languages": "Konzultáció nyelve",
+    "orCall": "vagy hívja: {phone}",
+    "expertise": "Szakterületek",
+    "aboutMe": "Magamról",
+    "others": "További szakembereink"
+  },
+  "Prices": {
+    "meta": {
+      "title": "Pszichoterápiás ülések és konzultációk árai",
+      "description": "Pszichiátriai konzultáció, pszichoterápia, pszichológiai vizsgálat, logopédia és orvosi iratok árai a kolozsvári Harmonia Psihocenterben."
+    },
+    "title": "Árak",
+    "lede": "Egyik fő célunk, hogy megfizethető áron nyújtsunk szakellátást. Fizetni készpénzzel, bankkártyával vagy átutalással lehet.",
+    "casNote": "Háziorvosi beutalóval a megjelölt konzultációk ingyenesek lehetnek, a havi keret erejéig.",
+    "casLink": "Hogyan működik",
+    "categories": {
+      "psihiatrie": {
+        "title": "Pszichiátria",
+        "note": "Az első konzultáció 45 percig, a kontroll 30 percig tart."
+      },
+      "psihoterapie": {
+        "title": "Pszichoterápia",
+        "note": "Egy ülés 60 perces, a rendelőben vagy online."
+      },
+      "psihologie": {
+        "title": "Pszichológiai felmérések"
+      },
+      "logopedie": {
+        "title": "Logopédia"
+      },
+      "acte": {
+        "title": "Iratok és igazolások"
+      }
+    },
+    "cta": "A változás lehetséges. Tegye meg az első lépést egy jobb élet felé."
+  },
+  "Tests": {
+    "title": "Pszichológiai tesztek és felmérések",
+    "metaDescription": "A kolozsvári Harmonia Psihocenterben elérhető pszichológiai tesztek: DIVA-5 a felnőttkori ADHD-hoz, Raven színes és mások.",
+    "lede": "Klinikai szakpszichológusok által alkalmazott standardizált eszközök diagnózishoz, iskolához vagy bizottságokhoz. A felmérések román és magyar nyelven is elérhetők.",
+    "imageAlt": "Szakkönyvekkel teli polcok a pszichológiai rendelőben",
+    "purpose": "Mire szolgál",
+    "forWhom": "Kinek szól",
+    "how": "Hogyan zajlik",
+    "by": "Ki végzi",
+    "from": "<b>{price}</b> lejtől",
+    "linkCes": "Felmérések a CES-dossziéhoz",
+    "linkClinical": "Klinikai pszichológia",
+    "linkPrices": "Minden ár"
+  },
+  "CasPage": {
+    "metaTitle": "Ingyenes konzultáció CAS-támogatással",
+    "metaDescription": "Az Egészségbiztosítási Pénztár által támogatott pszichiátriai konzultáció háziorvosi beutalóval a kolozsvári Harmonia Psihocenterben.",
+    "title": "Ingyenes konzultáció beutalóval",
+    "lede": "Egyes konzultációk költségét az Egészségbiztosítási Pénztár fedezi, a havi keret erejéig. Kérjük, előre telefonáljon.",
+    "imageAlt": "A Harmonia Psihocenter recepciója, logóval a zöld falon",
+    "howTitle": "Hogyan működik",
+    "steps": [
+      "Kérjen beutalót a háziorvosától.",
+      "Hívjon minket az e havi szabad időpontokért.",
+      "Jöjjön el a konzultációra. A költséget a CNAS fedezi."
+    ],
+    "phoneLabel": "CNAS-időpontok · {place}",
+    "coveredTitle": "Mit fedez a támogatás",
+    "coveredText": "Felnőtt- és gyermekpszichiátriai konzultációk, a havonta elérhető helyek erejéig.",
+    "pricesNote": "A feltüntetett árak csak beutaló nélkül érvényesek.",
+    "bringTitle": "Mit hozzon magával",
+    "documents": [
+      "A háziorvosi beutaló",
+      "Személyi igazolvány és egészségügyi kártya",
+      "Korábbi orvosi iratok, ha vannak"
+    ],
+    "buildingAlt": "A Harmonia Psihocenter Zambilei utcai épülete",
+    "faqTitle": "Kérdések a CAS-ról"
+  },
+  "Ces": {
+    "title": "Felmérések a CES-dossziéhoz",
+    "metaDescription": "Pszichológiai és pszichiátriai felmérések a CES/CJRAE bizottságok számára, román és magyar nyelven. Segítünk összeállítani és kiegészíteni a CES-dossziét.",
+    "lede": "Segítünk a CES-dosszié összeállításában és kiegészítésében. A szükséges felmérések és vizsgálatok román és magyar nyelven is elérhetők.",
+    "imageAlt": "Gyermekek pszichológiai felméréséhez használt eszközök",
+    "evaluationsTitle": "Milyen felméréseket végzünk",
+    "evaluationsLede": "Az iskolai és szakmai orientációs bizonyítványt (CES) a CJRAE bizottság állítja ki szakvizsgálatok alapján. Mindegyiket elvégezheti nálunk, egy együtt dolgozó csapatnál.",
+    "evaluations": [
+      {
+        "title": "Pszichológiai felmérés",
+        "text": "Pszichológiai vizsgálat standardizált tesztekkel és írásos jelentéssel a bizottság számára."
+      },
+      {
+        "title": "Gyermekpszichiátriai felmérés",
+        "text": "Konzultáció és orvosi irat a gyermekpszichiátertől."
+      },
+      {
+        "title": "Logopédiai felmérés",
+        "text": "Beszéd-, nyelvi, olvasási vagy írási nehézséggel küzdő gyermekeknek."
+      },
+      {
+        "title": "Igazolások és szakvélemények",
+        "text": "A5-ös igazolás, orvosi szakvélemény és igazolások, szükség szerint."
+      }
+    ],
+    "documentsTitle": "Milyen iratokat hozzon",
+    "documents": [
+      "A gyermek születési anyakönyvi kivonata és a szülők személyi igazolványa",
+      "Korábbi orvosi iratok: zárójelentések, felmérési eredmények",
+      "Pszichopedagógiai jellemzés az iskolától vagy óvodától",
+      "A háziorvos vagy a szakorvos ajánlása, ha van"
+    ],
+    "documentsNote": "A pontos lista esetenként eltér; telefonon megerősítjük.",
+    "stepsTitle": "A lépések",
+    "steps": [
+      "Felhív minket, és megbeszéljük, milyen felmérésekre van szüksége a gyermeknek.",
+      "A felmérések a rendelőben zajlanak, egy vagy több alkalommal.",
+      "Megkapja a jelentéseket és az iratokat, a CJRAE-hez való benyújtásra készen."
+    ],
+    "linkTests": "Pszichológiai tesztek",
+    "linkPrices": "Minden ár"
   }
 }

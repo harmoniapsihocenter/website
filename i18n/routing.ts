@@ -31,3 +31,6 @@ export const routing = defineRouting({
 });
 
 export type Pathname = keyof typeof routing.pathnames;
+
+// Routes without params (nav/legal links from site.json).
+export type StaticPathname = Exclude<Pathname, `${string}[${string}`>;

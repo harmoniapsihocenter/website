@@ -172,5 +172,253 @@
       "eyebrow": "Cabinete și contact",
       "title": "Vă așteptăm în două locații din Cluj-Napoca"
     }
+  },
+  "About": {
+    "meta": {
+      "title": "Despre noi - Harmonia Psihocenter - Echipa de profesioniști",
+      "description": "Harmonia Psihocenter - Echipa de profesioniști - psihiatri, psihologi, logopezi. Centru de igienă mentală Cluj."
+    },
+    "title": "Despre noi",
+    "lede": "Credem că oricine merită o sănătate mintală bună și că nu trebuie să existe niciun tabu în a cere ajutor.",
+    "imageAlt": "Recepția Harmonia Psihocenter, cu logo pe peretele verde",
+    "storyTitle": "Povestea noastră",
+    "story": [
+      "Istoria centrului Harmonia Psihocenter datează din 2021, când am deschis porțile unui cabinet psihiatric pentru pacienții noștri. Fondatorii sunt Dr. Ildikó Vajda, psihiatru, și soțul ei István Gellért Vajda, preot reformat. Amândoi cred că este important să păstrăm și să protejăm sănătatea spirituală ca să trăim viața de zi cu zi în armonie interioară și pentru a menține relații sănătoase cu oamenii din jurul nostru.",
+      "Ulterior, centrul nostru de igienă mentală s-a extins pentru a include psihologie, psihiatrie pediatrică, logopedie și alte domenii de specializare.",
+      "În ultimii ani, am reușit să creăm un centru de igienă mentală prietenos, în care pacienții adulți și copii sunt bineveniți. Experții noștri sunt medici de încredere, cu experiență, care au cunoștințele și tehnicile necesare pentru a ajuta pacienții noștri să se recupereze eficient."
+    ],
+    "factYear": "anul înființării",
+    "factTeam": "specialiști",
+    "factLocations": "cabinete",
+    "valuesTitle": "Valorile cu care vă așteptăm la Harmonia Psihocenter",
+    "values": [
+      {
+        "title": "Transparență",
+        "text": "Vă explicăm clar diagnosticul, opțiunile de tratament și costurile, înainte de orice decizie."
+      },
+      {
+        "title": "Onestitate",
+        "text": "Vă spunem deschis ce putem face pentru dumneavoastră și când este nevoie de un alt specialist."
+      },
+      {
+        "title": "Încredere",
+        "text": "Tot ce discutăm rămâne între noi, în condiții de strictă confidențialitate."
+      },
+      {
+        "title": "Expertiză",
+        "text": "Specialiști calificați și autorizați, cu experiență în psihiatrie, psihologie și logopedie."
+      }
+    ],
+    "approachTitle": "Cum lucrăm",
+    "approachLede": "Fiecare persoană este unică. Veți beneficia de un plan de tratament personalizat, adaptat nevoilor dumneavoastră.",
+    "approach": [
+      {
+        "title": "Expertiză de încredere",
+        "text": "Toți specialiștii noștri sunt profesioniști calificați, autorizați și cu experiență, pregătiți să ofere un suport eficient în gestionarea diverselor probleme din sfera sănătății mintale."
+      },
+      {
+        "title": "Un mediu plăcut și prietenos",
+        "text": "Uitați de coridoarele reci ale spitalelor și de cabinetele impersonale. Vă oferim serviciile noastre într-un mediu confortabil și în condiții de strictă confidențialitate."
+      },
+      {
+        "title": "Psihologia copilului",
+        "text": "Psihiatrie, psihologie și logopedie pentru copii. Evaluăm și tratăm probleme emoționale, comportamentale și de dezvoltare, precum și tulburări de vorbire și limbaj, cu o abordare personalizată."
+      },
+      {
+        "title": "Consultații online și la domiciliu",
+        "text": "Pe lângă psihoterapia online, ședințele sunt disponibile în Cluj-Napoca și în județul Cluj prin deplasarea terapeutului la domiciliu."
+      },
+      {
+        "title": "Consultații gratuite",
+        "text": "Cu un bilet de trimitere de la medicul de familie, puteți obține o consultație gratuită. Informați-vă în prealabil despre locurile disponibile."
+      }
+    ],
+    "galleryTitle": "Descoperiți lumea din spatele ușilor noastre",
+    "galleryText": "Un mediu liniștit și sigur contribuie la bunăstarea emoțională a pacienților, indiferent de vârstă. Cabinetul pentru copii este dotat cu jucării și activități creative, ca vizita să fie o experiență plăcută.",
+    "gallery": [
+      "Clădirea cabinetului de pe strada Zambilei",
+      "Rafturi cu cărți de specialitate",
+      "Cabinet cu canapea și birou de lucru",
+      "Camera pentru copii cu covor colorat și bibliotecă în formă de căsuță",
+      "Cabinet de consultații luminos, cu birou alb",
+      "Holul cabinetului de pe Bulevardul 21 Decembrie, cu tavan pictat",
+      "Spațiu de joacă pentru copii, cu scară de lemn",
+      "Cabinet cu canapea și masă de lucru"
+    ]
+  },
+  "Services": {
+    "meta": {
+      "title": "Servicii psihiatrice, de logopedie și psihoterapie - Cluj",
+      "description": "La Harmonia Psihocenter oferim servicii psihiatrice, de logopedie și psihoterapie. Vă așteptăm cu o echipă de profesioniști."
+    },
+    "title": "Servicii psihiatrice, de logopedie și psihoterapie",
+    "lede": "Sănătatea mintală este la fel de importantă ca și cea fizică. Psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru adulți și pentru copii.",
+    "prices": "Prețuri",
+    "listLabel": "Servicii",
+    "more": "Află mai multe",
+    "moreSr": "despre {name}",
+    "extrasTitle": "Evaluări, documente și consultații decontate",
+    "extras": [
+      {
+        "title": "Teste psihologice",
+        "text": "DIVA-5, Raven Color și alte instrumente de evaluare."
+      },
+      {
+        "title": "Dosarul CES",
+        "text": "Evaluări psihologice și medicale pentru comisii CES/CJRAE."
+      },
+      {
+        "title": "Consultații prin CAS",
+        "text": "Consultații decontate, cu bilet de trimitere."
+      }
+    ],
+    "conditionsTitle": "Cu ce vă putem ajuta",
+    "conditionsLede": "Dacă vă confruntați cu dificultăți emoționale sau psihologice, nu ezitați să solicitați ajutor."
+  },
+  "Service": {
+    "metaTitle": "{name} în Cluj-Napoca",
+    "seePrices": "Vezi prețurile",
+    "forWhom": "Pentru cine",
+    "steps": "Cum decurge",
+    "casNote": "Serviciile marcate <tag>CAS</tag> pot fi gratuite cu bilet de trimitere de la medicul de familie.",
+    "allPrices": "Toate prețurile",
+    "aboutCas": "Despre CAS",
+    "specialists": "Specialiști pentru {name}",
+    "others": "Alte servicii"
+  },
+  "Team": {
+    "meta": {
+      "title": "Echipa - Harmonia Psihocenter - Echipa de profesioniști",
+      "description": "Psihiatri, psihologi, psihoterapeuți și logopezi pentru copii și adulți, în Cluj-Napoca."
+    },
+    "title": "Specialiștii noștri",
+    "lede": "{count} medici, psihologi, psihoterapeuți și logopezi cu experiență, pentru copii și adulți, în română și maghiară.",
+    "count": "{count} specialiști",
+    "groups": {
+      "adult": "Psihiatrie pentru adulți",
+      "child": "Psihiatrie pediatrică",
+      "psy": "Psihologie și psihoterapie",
+      "speech": "Logopedie"
+    }
+  },
+  "Profile": {
+    "metaDescription": "{name}, {role} la Harmonia Psihocenter, Cluj-Napoca. {specialties}.",
+    "location": "Cabinet",
+    "languages": "Limbi de consultație",
+    "orCall": "sau sunați la {phone}",
+    "expertise": "Arii de expertiză",
+    "aboutMe": "Despre mine",
+    "others": "Alți specialiști"
+  },
+  "Prices": {
+    "meta": {
+      "title": "Prețurile ședințelor de psihoterapiei și consultațiilor",
+      "description": "Prețuri pentru consultații psihiatrice, psihoterapie, examen psihologic, logopedie și documente medicale la Harmonia Psihocenter, Cluj-Napoca."
+    },
+    "title": "Prețuri",
+    "lede": "Unul dintre obiectivele noastre principale este să oferim servicii de specialitate la prețuri accesibile. Plata se face numerar, cu cardul sau prin transfer bancar.",
+    "casNote": "Cu bilet de trimitere de la medicul de familie, consultațiile marcate pot fi gratuite, în limita fondurilor lunare.",
+    "casLink": "Cum funcționează",
+    "categories": {
+      "psihiatrie": {
+        "title": "Psihiatrie",
+        "note": "Consultația inițială durează 45 de minute, controlul 30 de minute."
+      },
+      "psihoterapie": {
+        "title": "Psihoterapie",
+        "note": "O ședință durează 60 de minute, la cabinet sau online."
+      },
+      "psihologie": {
+        "title": "Evaluări psihologice"
+      },
+      "logopedie": {
+        "title": "Logopedie"
+      },
+      "acte": {
+        "title": "Documente și certificate"
+      }
+    },
+    "cta": "Schimbarea este posibilă. Faceți primul pas către o viață mai bună."
+  },
+  "Tests": {
+    "title": "Teste și evaluări psihologice",
+    "metaDescription": "Teste psihologice disponibile la Harmonia Psihocenter din Cluj-Napoca: DIVA-5 pentru ADHD la adulți, Raven Color și altele.",
+    "lede": "Instrumente standardizate, aplicate de psihologi clinicieni, pentru diagnostic, școală sau comisii. Evaluările sunt disponibile în română și maghiară.",
+    "imageAlt": "Rafturi cu cărți de specialitate în cabinetul de psihologie",
+    "purpose": "La ce folosește",
+    "forWhom": "Pentru cine",
+    "how": "Cum decurge",
+    "by": "Cine îl realizează",
+    "from": "de la <b>{price}</b> lei",
+    "linkCes": "Evaluări pentru dosarul CES",
+    "linkClinical": "Psihologie clinică",
+    "linkPrices": "Toate prețurile"
+  },
+  "CasPage": {
+    "metaTitle": "Consultații gratuite prin CAS",
+    "metaDescription": "Consultații psihiatrice decontate de Casa de Asigurări de Sănătate, cu bilet de trimitere de la medicul de familie, la Harmonia Psihocenter Cluj-Napoca.",
+    "title": "Consultații gratuite cu bilet de trimitere",
+    "lede": "Pentru unele consultații, costul este acoperit de Casa de Asigurări de Sănătate, în limita fondurilor lunare. Vă rugăm să sunați în avans.",
+    "imageAlt": "Recepția cabinetului Harmonia Psihocenter, cu logo pe peretele verde",
+    "howTitle": "Cum funcționează",
+    "steps": [
+      "Cereți bilet de trimitere de la medicul de familie.",
+      "Sunați-ne pentru a afla locurile disponibile luna aceasta.",
+      "Veniți la consultație. Costul este decontat prin CNAS."
+    ],
+    "phoneLabel": "Programări CNAS · {place}",
+    "coveredTitle": "Ce este decontat",
+    "coveredText": "Consultațiile psihiatrice pentru adulți și copii, în limita locurilor disponibile în fiecare lună.",
+    "pricesNote": "Prețurile afișate se aplică doar fără bilet de trimitere.",
+    "bringTitle": "Ce aduceți",
+    "documents": [
+      "Biletul de trimitere de la medicul de familie",
+      "Actul de identitate și cardul de sănătate",
+      "Documente medicale anterioare, dacă există"
+    ],
+    "buildingAlt": "Clădirea cabinetului Harmonia Psihocenter de pe strada Zambilei",
+    "faqTitle": "Întrebări despre CAS"
+  },
+  "Ces": {
+    "title": "Evaluări pentru dosarul CES",
+    "metaDescription": "Evaluări psihologice și psihiatrice pentru comisiile CES/CJRAE, în română și maghiară. Vă ajutăm să întocmiți și să completați dosarul CES.",
+    "lede": "Oferim sprijin în întocmirea și completarea dosarului CES. Evaluările și investigațiile necesare sunt disponibile în limba română și maghiară.",
+    "imageAlt": "Materiale pentru evaluarea psihologică a copiilor",
+    "evaluationsTitle": "Ce evaluări facem",
+    "evaluationsLede": "Certificatul de orientare școlară și profesională (CES) se obține de la comisia CJRAE, pe baza unor evaluări de specialitate. Le puteți face pe toate la noi, cu o echipă care lucrează împreună.",
+    "evaluations": [
+      {
+        "title": "Evaluare psihologică",
+        "text": "Examen psihologic cu teste standardizate și raport scris pentru comisie."
+      },
+      {
+        "title": "Evaluare psihiatrică pediatrică",
+        "text": "Consultație și document medical de la medicul psihiatru pediatru."
+      },
+      {
+        "title": "Evaluare logopedică",
+        "text": "Pentru copiii cu dificultăți de vorbire, limbaj, citire sau scriere."
+      },
+      {
+        "title": "Certificate și referate",
+        "text": "Certificat A5, referat medical și adeverințe, la nevoie."
+      }
+    ],
+    "documentsTitle": "Ce documente aduceți",
+    "documents": [
+      "Certificatul de naștere al copilului și actele de identitate ale părinților",
+      "Documente medicale anterioare: scrisori medicale, rezultate ale evaluărilor",
+      "Caracterizarea psihopedagogică de la școală sau grădiniță",
+      "Recomandarea medicului de familie sau a specialistului, dacă există"
+    ],
+    "documentsNote": "Lista exactă diferă de la caz la caz; vă confirmăm la telefon.",
+    "stepsTitle": "Pașii",
+    "steps": [
+      "Ne sunați și stabilim de ce evaluări are nevoie copilul.",
+      "Evaluările au loc la cabinet, în una sau mai multe întâlniri.",
+      "Primiți rapoartele și documentele, gata pentru depunere la CJRAE."
+    ],
+    "linkTests": "Teste psihologice",
+    "linkPrices": "Toate prețurile"
   }
 }

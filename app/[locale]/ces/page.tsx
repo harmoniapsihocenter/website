@@ -1,49 +1,33 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Check } from "@phosphor-icons/react/ssr";
-import { priceOf, site } from "@/lib/content";
+import { getTranslations } from "next-intl/server";
+import { priceOf, type Locale } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PriceList } from "@/components/price-list";
 import { CtaSection } from "@/components/cta-band";
 import { ButtonLink, TextLink } from "@/components/ui";
 import { PageMotion } from "@/components/motion";
 
-export const metadata: Metadata = {
-  title: "Evaluări pentru dosarul CES",
-  description:
-    "Evaluări psihologice și psihiatrice pentru comisiile CES/CJRAE, în română și maghiară. Vă ajutăm să întocmiți și să completați dosarul CES.",
-  alternates: { canonical: "/ces" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/ces">): Promise<Metadata> {
+  const tr = await getTranslations("Ces");
+  return pageMetadata({ locale: (await params).locale as Locale, href: "/ces", title: tr("title"), description: tr("metaDescription") });
+}
 
-const evaluations = [
-  { title: "Evaluare psihologică", text: "Examen psihologic cu teste standardizate și raport scris pentru comisie." },
-  { title: "Evaluare psihiatrică pediatrică", text: "Consultație și document medical de la medicul psihiatru pediatru." },
-  { title: "Evaluare logopedică", text: "Pentru copiii cu dificultăți de vorbire, limbaj, citire sau scriere." },
-  { title: "Certificate și referate", text: "Certificat A5, referat medical și adeverințe, la nevoie." },
-];
-
-const documents = [
-  "Certificatul de naștere al copilului și actele de identitate ale părinților",
-  "Documente medicale anterioare: scrisori medicale, rezultate ale evaluărilor",
-  "Caracterizarea psihopedagogică de la școală sau grădiniță",
-  "Recomandarea medicului de familie sau a specialistului, dacă există",
-];
-
-const steps = [
-  "Ne sunați și stabilim de ce evaluări are nevoie copilul.",
-  "Evaluările au loc la cabinet, în una sau mai multe întâlniri.",
-  "Primiți rapoartele și documentele, gata pentru depunere la CJRAE.",
-];
-
-export default function CesPage() {
+export default async function CesPage() {
+  const [tr, tc, tn] = await Promise.all([getTranslations("Ces"), getTranslations("Common"), getTranslations("Nav")]);
+  const evaluations = tr.raw("evaluations") as { title: string; text: string }[];
+  const documents = tr.raw("documents") as string[];
+  const steps = tr.raw("steps") as string[];
   return (
     <>
       <PageHero
-        title="Evaluări pentru dosarul CES"
-        lede="Oferim sprijin în întocmirea și completarea dosarului CES. Evaluările și investigațiile necesare sunt disponibile în limba română și maghiară."
-        crumbs={[{ href: "/servicii", label: "Servicii" }]}
+        title={tr("title")}
+        lede={tr("lede")}
+        crumbs={[{ href: "/servicii", label: tn("servicii") }]}
       >
-        <ButtonLink href={{ pathname: "/programare", query: { serviciu: "ces" } }}>Programează-te</ButtonLink>
+        <ButtonLink href={{ pathname: "/programare", query: { serviciu: "ces" } }}>{tc("book")}</ButtonLink>
       </PageHero>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 pb-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:pb-28">
@@ -51,7 +35,7 @@ export default function CesPage() {
           <Image
             data-parallax
             src="/images/clinic/evaluari.webp"
-            alt="Materiale pentru evaluarea psihologică a copiilor"
+            alt={tr("imageAlt")}
             width={848}
             height={1272}
             preload
@@ -61,11 +45,10 @@ export default function CesPage() {
         </div>
         <div className="lg:col-span-7">
           <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Ce evaluări facem
+            {tr("evaluationsTitle")}
           </h2>
           <p data-reveal className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-            Certificatul de orientare școlară și profesională (CES) se obține de la comisia CJRAE, pe baza unor evaluări de
-            specialitate. Le puteți face pe toate la noi, cu o echipă care lucrează împreună.
+            {tr("evaluationsLede")}
           </p>
           <ul className="mt-10 grid gap-px bg-ink/15 sm:grid-cols-2">
             {evaluations.map((e) => (
@@ -81,7 +64,7 @@ export default function CesPage() {
       <section className="bg-olive text-white">
         <div className="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
           <div data-reveal>
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Ce documente aduceți</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("documentsTitle")}</h2>
             <ul className="mt-8 border-t border-white/40">
               {documents.map((d) => (
                 <li key={d} className="flex gap-4 border-b border-white/20 py-4">
@@ -90,10 +73,10 @@ export default function CesPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-white/75">Lista exactă diferă de la caz la caz; vă confirmăm la telefon.</p>
+            <p className="mt-4 text-sm text-white/75">{tr("documentsNote")}</p>
           </div>
           <div data-reveal>
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Pașii</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("stepsTitle")}</h2>
             <ol className="mt-8 space-y-px bg-white/20">
               {steps.map((s, i) => (
                 <li key={s} className="flex gap-5 bg-olive py-5">
@@ -108,10 +91,10 @@ export default function CesPage() {
 
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
         <div data-reveal className="lg:col-span-4">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Prețuri</h2>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{tn("preturi")}</h2>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-            <TextLink href="/teste">Teste psihologice</TextLink>
-            <TextLink href="/preturi">Toate prețurile</TextLink>
+            <TextLink href="/teste">{tr("linkTests")}</TextLink>
+            <TextLink href="/preturi">{tr("linkPrices")}</TextLink>
           </div>
         </div>
         <div className="lg:col-span-8">

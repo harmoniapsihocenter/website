@@ -3,42 +3,40 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ViewTransition } from "react";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "@phosphor-icons/react/ssr";
-import { conditions, services, site, t } from "@/lib/content";
+import { getTranslations } from "next-intl/server";
+import { conditions, services, t, type Locale } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { CtaSection } from "@/components/cta-band";
 import { ButtonLink } from "@/components/ui";
 import { PageMotion } from "@/components/motion";
 
-// Ported from the old servicii-psihiatrice-logopedie-psihoterapie-cluj.html
-export const metadata: Metadata = {
-  title: { absolute: "Servicii psihiatrice, de logopedie și psihoterapie - Cluj" },
-  description:
-    "La Harmonia Psihocenter oferim servicii psihiatrice, de logopedie și psihoterapie. Vă așteptăm cu o echipă de profesioniști.",
-  alternates: { canonical: "/servicii" },
-};
+// Title/description ported from the old servicii-psihiatrice-logopedie-psihoterapie-cluj.html (+ en/hu versions).
+export async function generateMetadata({ params }: PageProps<"/[locale]/servicii">): Promise<Metadata> {
+  const tr = await getTranslations("Services.meta");
+  return pageMetadata({ locale: (await params).locale as Locale, href: "/servicii", title: tr("title"), absolute: true, description: tr("description") });
+}
 
-const extras = [
-  { href: "/teste", title: "Teste psihologice", text: "DIVA-5, Raven Color și alte instrumente de evaluare." },
-  { href: "/ces", title: "Dosarul CES", text: "Evaluări psihologice și medicale pentru comisii CES/CJRAE." },
-  { href: "/cas", title: "Consultații prin CAS", text: "Consultații decontate, cu bilet de trimitere." },
-];
+const extraHrefs = ["/teste", "/ces", "/cas"] as const;
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const [tr, tc] = await Promise.all([getTranslations("Services"), getTranslations("Common")]);
+  const extras = (tr.raw("extras") as { title: string; text: string }[]).map((e, i) => ({ ...e, href: extraHrefs[i] }));
   return (
     <>
       <PageHero
-        title="Servicii psihiatrice, de logopedie și psihoterapie"
-        lede="Sănătatea mintală este la fel de importantă ca și cea fizică. Psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru adulți și pentru copii."
+        title={tr("title")}
+        lede={tr("lede")}
         crumbs={[]}
       >
-        <ButtonLink href="/programare">Programează-te</ButtonLink>
+        <ButtonLink href="/programare">{tc("book")}</ButtonLink>
         <ButtonLink href="/preturi" variant="secondary">
-          Prețuri
+          {tr("prices")}
         </ButtonLink>
       </PageHero>
 
       {/* Alternating photo / text rows, one per service. */}
-      <section aria-label="Servicii" className="mx-auto max-w-7xl space-y-20 px-4 pb-20 sm:px-6 lg:space-y-28 lg:px-8 lg:pb-28">
+      <section aria-label={tr("listLabel")} className="mx-auto max-w-7xl space-y-20 px-4 pb-20 sm:px-6 lg:space-y-28 lg:px-8 lg:pb-28">
         {services.map((s, i) => (
           <article key={s.slug} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
             <Link
@@ -75,12 +73,12 @@ export default function ServicesPage() {
                 ))}
               </ul>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <ButtonLink href={{ pathname: "/programare", query: { serviciu: s.slug } }}>Programează-te</ButtonLink>
+                <ButtonLink href={{ pathname: "/programare", query: { serviciu: s.slug } }}>{tc("book")}</ButtonLink>
                 <Link
                   href={{ pathname: "/servicii/[slug]", params: { slug: s.slug } }}
                   className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
                 >
-                  Află mai multe<span className="sr-only"> despre {t(s.title).toLowerCase()}</span>
+                  {tr("more")}<span className="sr-only"> {tr("moreSr", { name: t(s.title).toLowerCase() })}</span>
                   <ArrowRight size={14} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
@@ -93,7 +91,7 @@ export default function ServicesPage() {
       <section className="bg-olive text-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <h2 data-reveal className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Evaluări, documente și consultații decontate
+            {tr("extrasTitle")}
           </h2>
           <ul className="mt-12 grid gap-px bg-white/20 md:grid-cols-3">
             {extras.map((e, i) => (
@@ -117,9 +115,9 @@ export default function ServicesPage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
         <div data-reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Cu ce vă putem ajuta</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("conditionsTitle")}</h2>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Dacă vă confruntați cu dificultăți emoționale sau psihologice, nu ezitați să solicitați ajutor.
+              {tr("conditionsLede")}
             </p>
           </div>
         </div>
