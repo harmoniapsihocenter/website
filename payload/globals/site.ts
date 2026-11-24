@@ -3,6 +3,7 @@ import { revalidate } from "../hooks/revalidate.ts";
 
 export const Site: GlobalConfig = {
   slug: "site",
+  label: "Setări site",
   admin: { group: "Clinică" },
   hooks: { afterChange: revalidate("site").afterChange },
   fields: [

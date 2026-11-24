@@ -1,0 +1,496 @@
+/*
+ * Prisma admin skin.
+ *
+ * Deliberately NOT inside a @layer: Payload ships its defaults in
+ * `@layer payload-default`, and unlayered CSS beats layered CSS regardless of
+ * specificity or source order. That is why there is not a single `!important`
+ * here, and why a Payload upgrade cannot silently out-specify the theme.
+ */
+
+:root {
+  --prisma-accent: #64702f;
+  --prisma-accent-strong: #4f5925;
+  --prisma-nav-bg: #2c3215;
+  --prisma-nav-text: #e4eabf;
+  --prisma-nav-muted: #a9b484;
+  --prisma-ink: #221f1f;
+  --prisma-muted: #57544f;
+  --prisma-page-bg: #fcfdf8;
+  --prisma-card-border: #e4eabf;
+  --prisma-accent-tint: color-mix(in srgb, var(--prisma-accent) 12%, transparent);
+  --prisma-card-shadow: 0 1px 2px rgba(34, 31, 31, 0.04), 0 8px 24px rgba(34, 31, 31, 0.05);
+
+  /* ponytail: repointing Payload's `success` ramp is the single cheapest way to
+     recolour links, focus rings, checkboxes and toggles at once. The whole ramp is
+     derived from --prisma-accent, so rebranding is one value. Success toasts and
+     pills are pinned back to green at the bottom of this file, so a red or orange
+     accent never makes "Saved" look like an error. */
+  --color-success-50: color-mix(in srgb, var(--prisma-accent) 8%, #fff);
+  --color-success-100: color-mix(in srgb, var(--prisma-accent) 16%, #fff);
+  --color-success-150: color-mix(in srgb, var(--prisma-accent) 24%, #fff);
+  --color-success-200: color-mix(in srgb, var(--prisma-accent) 34%, #fff);
+  --color-success-250: color-mix(in srgb, var(--prisma-accent) 44%, #fff);
+  --color-success-300: color-mix(in srgb, var(--prisma-accent) 54%, #fff);
+  --color-success-350: color-mix(in srgb, var(--prisma-accent) 64%, #fff);
+  --color-success-400: color-mix(in srgb, var(--prisma-accent) 76%, #fff);
+  --color-success-450: color-mix(in srgb, var(--prisma-accent) 88%, #fff);
+  --color-success-500: var(--prisma-accent);
+  --color-success-550: color-mix(in srgb, var(--prisma-accent) 90%, #000);
+  --color-success-600: color-mix(in srgb, var(--prisma-accent) 80%, #000);
+  --color-success-650: color-mix(in srgb, var(--prisma-accent) 71%, #000);
+  --color-success-700: color-mix(in srgb, var(--prisma-accent) 62%, #000);
+  --color-success-750: color-mix(in srgb, var(--prisma-accent) 53%, #000);
+  --color-success-800: color-mix(in srgb, var(--prisma-accent) 44%, #000);
+  --color-success-850: color-mix(in srgb, var(--prisma-accent) 34%, #000);
+  --color-success-900: color-mix(in srgb, var(--prisma-accent) 24%, #000);
+  --color-success-950: color-mix(in srgb, var(--prisma-accent) 14%, #000);
+
+  --style-radius-s: 8px;
+  --style-radius-m: 10px;
+  --style-radius-l: 14px;
+
+  /* ponytail: system stack, no webfont download. Swap in next/font inside
+     ThemeProvider if the brand face becomes a requirement. */
+  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --nav-width: 285px;
+  --theme-text: var(--prisma-ink);
+  --theme-border-color: var(--prisma-card-border);
+}
+
+html,
+body {
+  background: var(--prisma-page-bg);
+}
+
+/* ----------------------------------------------------------------- nav */
+
+.nav {
+  background: var(--prisma-nav-bg);
+  color: var(--prisma-nav-text);
+
+  /* The nav's children read these, so one scoped block repaints the whole
+     sidebar without touching a single Payload component. */
+  --theme-bg: var(--prisma-nav-bg);
+  --theme-text: #ffffff;
+  --theme-border-color: rgba(255, 255, 255, 0.08);
+  --theme-elevation-0: var(--prisma-nav-bg);
+  --theme-elevation-50: #363d1c;
+  --theme-elevation-100: #414a23;
+  --theme-elevation-150: rgba(255, 255, 255, 0.1);
+  --theme-elevation-200: rgba(255, 255, 255, 0.14);
+  --theme-elevation-400: var(--prisma-nav-muted);
+  --theme-elevation-500: var(--prisma-nav-muted);
+  --theme-elevation-600: #c5cf9b;
+  --theme-elevation-800: var(--prisma-nav-text);
+  --theme-elevation-1000: #ffffff;
+}
+
+.nav__scroll {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.nav__wrap {
+  flex: 1;
+  gap: 2px;
+  padding: 0 14px;
+}
+
+.prisma-nav-brand {
+  display: block;
+  padding: 26px 10px 30px;
+  color: #ffffff;
+}
+
+/* Raster-logo lockup (badge + name) for clients without an SVG wordmark.
+   Logo.tsx renders <span class="prisma-lockup"><img/><span>Name<small>Sub</small></span></span>. */
+.prisma-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.15;
+  color: currentColor;
+}
+
+.prisma-lockup img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.prisma-lockup small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.login__brand .prisma-lockup {
+  font-size: 22px;
+}
+
+.login__brand .prisma-lockup img {
+  width: 72px;
+  height: 72px;
+}
+
+.prisma-logo--on-light { display: none; }
+.login__brand .prisma-logo--on-light { display: block; }
+.login__brand .prisma-logo--on-dark { display: none; }
+
+.prisma-nav-brand .prisma-logo {
+  width: 180px;
+  height: auto;
+}
+
+/* Section headings: CONTENT / USERS / … */
+.nav-group__toggle {
+  color: var(--prisma-nav-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 18px 10px 8px;
+}
+
+.nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--style-radius-m);
+  color: var(--prisma-nav-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.nav__link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav__link:has(.nav__link-indicator) {
+  background: var(--prisma-accent-tint);
+  color: #ffffff;
+}
+
+.nav__link-indicator {
+  position: absolute;
+  left: -14px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--prisma-accent);
+}
+
+.nav__link-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Icon slot. Empty by default so unconfigured entries still line up; NavIcons
+   fills in `mask-image` per collection slug. */
+.nav__link-label::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  opacity: 0.85;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.nav__controls {
+  padding: 8px 0 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prisma-nav-footer {
+  display: flex;
+  gap: 10px;
+  padding: 14px 24px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prisma-nav-footer a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--style-radius-m);
+  color: var(--prisma-nav-muted);
+  background: rgba(255, 255, 255, 0.04);
+  transition: color 120ms ease, background 120ms ease;
+}
+
+.prisma-nav-footer a:hover {
+  color: var(--prisma-accent);
+  background: var(--prisma-accent-tint);
+}
+
+.prisma-nav-footer svg {
+  width: 17px;
+  height: 17px;
+  /* CSS beats the SVG's own `stroke` presentation attribute, so the same icon
+     source works both as a mask and inline. */
+  stroke: currentColor;
+}
+
+/* -------------------------------------------------- collapse button */
+
+/*
+ * Payload parks the nav toggler at the far left of the page, on top of the brand.
+ * Move it onto the nav's edge, as a teal disc. The nav-open class sits on a
+ * *later* sibling, so `:has()` on the body is what reaches it.
+ */
+.template-default__nav-toggler-wrapper {
+  position: fixed;
+  top: 20px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  justify-content: flex-start;
+  transition: left var(--nav-trans-time, 150ms) ease;
+}
+
+body:has(.template-default--nav-open) .template-default__nav-toggler-wrapper {
+  left: calc(var(--nav-width) - 20px);
+}
+
+.template-default__nav-toggler-container {
+  height: auto;
+}
+
+.template-default__nav-toggler-wrapper .hamburger {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--prisma-accent);
+  color: #ffffff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--prisma-accent) 35%, transparent);
+}
+
+.template-default__nav-toggler-wrapper .hamburger:hover {
+  background-color: var(--prisma-accent-strong);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--prisma-accent) 45%, transparent);
+}
+
+.template-default__nav-toggler-wrapper .nav-toggler--is-open {
+  opacity: 1;
+}
+
+/* Full-width nav on small screens — the disc would land off-screen. */
+@media (max-width: 768px) {
+  body:has(.template-default--nav-open) .template-default__nav-toggler-wrapper {
+    left: auto;
+    right: 12px;
+    bottom: auto;
+    top: 20px;
+  }
+}
+
+/* The disc already toggles the nav; hide Payload's duplicate header burger. */
+@media (max-width: 768px) {
+  .app-header__mobile-nav-toggler {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------- app header */
+
+.app-header,
+.app-header__bg {
+  background: transparent;
+  border: none;
+}
+
+.app-header .prisma-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ------------------------------------------------------------ content */
+
+.template-default__wrap {
+  background: var(--prisma-page-bg);
+}
+
+.list-header__title,
+.doc-header__title,
+.dashboard h1 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Cards: list table, document fields, sidebar, dashboard tiles. */
+.table-wrap,
+.collection-list__sub-header,
+.document-fields__main,
+.document-fields__sidebar-fields,
+.dashboard .card {
+  background: #ffffff;
+  border: 1px solid var(--prisma-card-border);
+  border-radius: var(--style-radius-l);
+  box-shadow: var(--prisma-card-shadow);
+}
+
+.table-wrap {
+  overflow: hidden;
+}
+
+/* The cards need to float off the page edges; Payload's own `.gutter` keeps
+   the inner padding. */
+.document-fields__main {
+  margin: 20px 12px 32px 24px;
+  padding: 12px 0;
+}
+
+.document-fields__sidebar-fields {
+  padding: 18px 20px;
+}
+
+.document-fields__sidebar-wrap {
+  border: none;
+  padding: 20px 24px 32px 12px;
+}
+
+.dashboard .card {
+  padding: 18px 20px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.dashboard .card:hover {
+  border-color: var(--prisma-accent);
+}
+
+/* ------------------------------------------------------------- tables */
+
+.table table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead th {
+  background: #fafcfe;
+  color: var(--prisma-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--prisma-card-border);
+}
+
+.table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--prisma-card-border);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: #f8fbfd;
+}
+
+/* ------------------------------------------------ buttons and inputs */
+
+/* Buttons are driven by these custom properties, not by background rules. */
+.btn--style-primary,
+.list-create-new-doc__create-new-button {
+  --bg-color: var(--prisma-accent);
+  --color: #ffffff;
+  --hover-bg: var(--prisma-accent-strong);
+  --hover-color: #ffffff;
+  border-radius: 999px;
+}
+
+.btn__label {
+  font-weight: 600;
+}
+
+.btn--style-secondary {
+  border-radius: 999px;
+}
+
+.field-label {
+  color: var(--prisma-ink);
+  font-weight: 500;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+textarea,
+.rs__control,
+.input-wrapper {
+  border-radius: var(--style-radius-m);
+}
+
+/* -------------------------------------------------------------- login */
+
+.login__brand .prisma-logo {
+  width: 190px;
+  height: auto;
+  color: var(--prisma-ink);
+}
+
+.login .form-submit .btn {
+  width: 100%;
+}
+
+/* ------------------------------------------- success stays green */
+
+/* The success ramp above is the brand accent; real success messages must not be. */
+.toast-success,
+.pill--style-success {
+  --theme-success-100: #e7f6ec;
+  --theme-success-150: #d3efdc;
+  --theme-success-250: #a9dcb9;
+  --theme-success-600: #1e7b34;
+  --theme-success-800: #155724;
+}
+
+/* Small screens: keep the Last Modified / Created row from widening the page. */
+@media (max-width: 768px) {
+  .doc-controls__meta {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .document-fields__main {
+    margin: 16px;
+    min-width: 0;
+    width: auto;
+  }
+
+  .template-default__nav-toggler-wrapper {
+    top: auto;
+    bottom: 20px;
+    left: auto;
+    right: 16px;
+    z-index: 5;
+  }
+}

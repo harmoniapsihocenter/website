@@ -4,6 +4,7 @@ import { revalidate } from "../hooks/revalidate.ts";
 
 export const Tests: CollectionConfig = {
   slug: "tests",
+  labels: { singular: "Test", plural: "Teste" },
   admin: { useAsTitle: "name", group: "Conținut" },
   hooks: revalidate("tests"),
   fields: [

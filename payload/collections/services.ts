@@ -4,8 +4,9 @@ import { revalidate } from "../hooks/revalidate.ts";
 
 export const Services: CollectionConfig = {
   slug: "services",
+  labels: { singular: "Serviciu", plural: "Servicii" },
   orderable: true,
-  admin: { useAsTitle: "title", group: "Conținut" },
+  admin: { useAsTitle: "title", group: "Conținut", defaultColumns: ["title", "slug", "online"] },
   hooks: revalidate("services"),
   fields: [
     slug(),

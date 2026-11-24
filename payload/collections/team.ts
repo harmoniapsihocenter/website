@@ -4,8 +4,9 @@ import { revalidate } from "../hooks/revalidate.ts";
 
 export const Team: CollectionConfig = {
   slug: "team",
+  labels: { singular: "Specialist", plural: "Echipă" },
   orderable: true,
-  admin: { useAsTitle: "name", group: "Echipă" },
+  admin: { useAsTitle: "name", group: "Echipă", defaultColumns: ["name", "role", "category", "slug"] },
   hooks: revalidate("team"),
   fields: [
     slug(),

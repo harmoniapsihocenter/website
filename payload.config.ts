@@ -14,15 +14,40 @@ import { Locations } from "./payload/collections/locations.ts";
 import { Legal } from "./payload/collections/legal.ts";
 import { Media } from "./payload/collections/media.ts";
 import { Site } from "./payload/globals/site.ts";
+import { ro } from "@payloadcms/translations/languages/ro";
+import { en } from "@payloadcms/translations/languages/en";
+import { hu } from "@payloadcms/translations/languages/hu";
+import { adminTheme } from "./admin-theme/index.ts";
+import { navIcons } from "./admin-theme/icons.ts";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default buildConfig({
-  admin: { user: Users.slug },
-  collections: [Users, Media, Prices, Team, Services, Tests, Conditions, Faq, Locations, Legal],
+  admin: {
+    user: Users.slug,
+    meta: { titleSuffix: " | Harmonia Admin", icons: [{ url: "/brand/mark.svg" }] },
+  },
+  i18n: { supportedLanguages: { ro, en, hu }, fallbackLanguage: "ro" },
+  collections: [Services, Tests, Conditions, Faq, Team, Prices, Locations, Legal, Media, Users],
   globals: [Site],
   plugins: [
+    adminTheme({
+      icons: {
+        users: navIcons.users,
+        media: navIcons.image,
+        prices: navIcons.tag,
+        team: navIcons.users,
+        services: navIcons.briefcase,
+        tests: navIcons.page,
+        conditions: navIcons.alert,
+        faq: navIcons.inbox,
+        locations: navIcons.map,
+        legal: navIcons.page,
+        "global:site": navIcons.settings,
+      },
+      footerLinks: [{ href: "/", icon: navIcons.globe, label: "Vezi site-ul" }],
+    }),
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       collections: { media: true },

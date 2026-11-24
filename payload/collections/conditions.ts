@@ -3,6 +3,7 @@ import { revalidate } from "../hooks/revalidate.ts";
 
 export const Conditions: CollectionConfig = {
   slug: "conditions",
+  labels: { singular: "Afecțiune", plural: "Afecțiuni" },
   orderable: true,
   admin: { useAsTitle: "title", group: "Conținut" },
   hooks: revalidate("conditions"),
