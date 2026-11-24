@@ -144,6 +144,17 @@ The seed source. Fill `en` and `hu` for every `Localized` value in place (the fi
 
 ### Task 8: Production (needs the user)
 
+Readiness notes from the final review (Tasks 1–7):
+- Fresh prod DB: run `payload migrate --disable-transpile` and the seed **before** the first `next build` — an empty DB fails the build (`getSlugs` → empty `generateStaticParams`; empty `site` global).
+- `DATABASE_URL`, `PAYLOAD_SECRET`, `BLOB_READ_WRITE_TOKEN` must be set for **Build** and Runtime (static params + metadata read the DB at build).
+- Seed production **with** the Blob token set, else media rows point at local `/api/media/file/*` (Vercel FS is read-only).
+- Editors uploading photos > 4.5 MB → set `clientUploads: true` on `vercelBlobStorage`.
+- Preview deployments: decide how previews get a migrated schema (Neon branch per preview needs `payload migrate`, or point previews at the `dev-seed` branch).
+- Pin Node ≥ 22.18 (24 preferred) on Vercel for `--disable-transpile`.
+- Delete the spike admin `admin@harmonia.test` on Neon `dev`; delete old `dev` branch; create the real admin on production.
+- Check unknown slugs on prod with `curl -I` (soft 404 = documented Cache Components behaviour).
+- Still to build later: 301 map (team `oldUrls`, both `/x-en.html` and `/en/x-en.html` forms), `app/sitemap.ts`, `app/robots.ts`.
+
 - [ ] **Step 1 (user):** Install Vercel CLI (`npm i -g vercel`), `vercel link`, create a Blob store in the Vercel project (region `fra1`).
 - [ ] **Step 2:** Set Vercel env vars: `DATABASE_URL` (Neon `production`, pooled), `PAYLOAD_SECRET` (new value, not the dev one), `BLOB_READ_WRITE_TOKEN`; preview env → Neon `dev` branch.
 - [ ] **Step 3:** Build command for production: `payload migrate && next build`; previews: `next build` only.
