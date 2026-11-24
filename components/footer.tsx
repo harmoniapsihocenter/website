@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
 import { EnvelopeSimple, FacebookLogo, InstagramLogo, Phone, TiktokLogo } from "@phosphor-icons/react/ssr";
-import { locations, site, t } from "@/lib/content";
+import { legalHrefs, locations, navHrefs, site, t } from "@/lib/content";
 
 const socials = [
   { href: site.socials.facebook, label: "Facebook", Icon: FacebookLogo },
@@ -60,10 +60,10 @@ export async function Footer() {
         <nav aria-label={tf("label")}>
           <h2 className="text-sm font-semibold text-white">{tf("pages")}</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {site.nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href as StaticPathname} className="transition hover:text-lime">
-                  {tn(n.href.slice(1))}
+            {navHrefs.map((n) => (
+              <li key={n}>
+                <Link href={n as StaticPathname} className="transition hover:text-lime">
+                  {tn(n.slice(1))}
                 </Link>
               </li>
             ))}
@@ -91,10 +91,10 @@ export async function Footer() {
             <EnvelopeSimple size={16} aria-hidden /> {site.email}
           </a>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {site.legal.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href as StaticPathname} className="transition hover:text-lime">
-                  {tn(l.href.slice(1))}
+            {legalHrefs.map((l) => (
+              <li key={l}>
+                <Link href={l as StaticPathname} className="transition hover:text-lime">
+                  {tn(l.slice(1))}
                 </Link>
               </li>
             ))}

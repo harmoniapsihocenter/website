@@ -82,6 +82,9 @@ export type LegalDoc = {
 };
 
 export const site = siteJson;
+/** Link targets only; labels come from messages `Nav.*` (keyed by the href without its slash). */
+export const navHrefs = ["/servicii", "/despre-noi", "/echipa", "/preturi", "/contact"] as const;
+export const legalHrefs = ["/politica-de-confidentialitate", "/politica-de-cookie", "/termeni-si-conditii"] as const;
 export const locations: Location[] = locationsJson;
 export const team = teamJson as Specialist[];
 export const services = servicesJson as Service[];

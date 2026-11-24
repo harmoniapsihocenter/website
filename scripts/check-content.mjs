@@ -8,7 +8,8 @@ const filled = (v) => typeof v === "string" && v.trim() !== "";
 const walk = (v, path, file) => {
   if (Array.isArray(v)) return v.forEach((x, i) => walk(x, `${path}[${i}]`, file));
   if (!v || typeof v !== "object") return;
-  if ("ro" in v) for (const l of ["ro", "en", "hu"]) if (!filled(v[l])) errors.push(`${file}:${path}.${l}`);
+  // ro === "" = intentionally empty field (e.g. cookie policy intro): en/hu stay empty too.
+  if ("ro" in v && v.ro !== "") for (const l of ["ro", "en", "hu"]) if (!filled(v[l])) errors.push(`${file}:${path}.${l}`);
   for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`, file);
 };
 
