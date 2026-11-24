@@ -50,3 +50,6 @@ next-env.d.ts
 # brainstorm companion
 /.superpowers/
 .neon
+
+# payload local media
+/media/

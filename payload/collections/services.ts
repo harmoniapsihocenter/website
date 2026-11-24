@@ -1,0 +1,22 @@
+import type { CollectionConfig } from "payload";
+import { slug, textArray } from "../fields.ts";
+import { revalidate } from "../hooks/revalidate.ts";
+
+export const Services: CollectionConfig = {
+  slug: "services",
+  orderable: true,
+  admin: { useAsTitle: "title", group: "Conținut" },
+  hooks: revalidate("services"),
+  fields: [
+    slug(),
+    { name: "title", type: "text", localized: true, required: true },
+    { name: "summary", type: "textarea", localized: true },
+    { name: "image", type: "upload", relationTo: "media" },
+    { name: "intro", type: "textarea", localized: true },
+    textArray("forWhom"),
+    textArray("steps"),
+    { name: "prices", type: "relationship", relationTo: "prices", hasMany: true },
+    { name: "team", type: "relationship", relationTo: "team", hasMany: true },
+    { name: "online", type: "checkbox" },
+  ],
+};

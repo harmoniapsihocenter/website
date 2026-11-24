@@ -1,3 +1,4 @@
+import "server-only";
 import siteJson from "@/content/site.json";
 import locationsJson from "@/content/locations.json";
 import teamJson from "@/content/team.json";

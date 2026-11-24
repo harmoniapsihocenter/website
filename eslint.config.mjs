@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // Reference material, not app code
     "sources/**",
     ".agents/**",
+    ".claude/**",
     ".tools/**",
   ]),
 ]);

@@ -1,35 +1,14 @@
-import { revalidateTag } from "next/cache.js";
 import type { CollectionConfig } from "payload";
-
-// ponytail: inline hooks for the spike; Task 2 moves them to a shared file.
-const bust = () => {
-  try {
-    revalidateTag("prices", { expire: 0 });
-  } catch {
-    // outside a Next request (CLI/seed scripts) there is no cache to bust
-  }
-};
+import { slug } from "../fields.ts";
+import { revalidate } from "../hooks/revalidate.ts";
 
 export const Prices: CollectionConfig = {
   slug: "prices",
   orderable: true,
-  admin: { useAsTitle: "name" },
-  hooks: {
-    afterChange: [
-      ({ doc }) => {
-        bust();
-        return doc;
-      },
-    ],
-    afterDelete: [
-      ({ doc }) => {
-        bust();
-        return doc;
-      },
-    ],
-  },
+  admin: { useAsTitle: "name", group: "Clinică" },
+  hooks: revalidate("prices"),
   fields: [
-    { name: "key", type: "text", unique: true, required: true },
+    slug("key"),
     {
       name: "category",
       type: "select",
