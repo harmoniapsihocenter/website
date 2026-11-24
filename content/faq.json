@@ -1,30 +1,30 @@
 [
   {
-    "q": { "ro": "Aveți contract cu Casa de Asigurări de Sănătate?" },
-    "a": { "ro": "Da. Puteți beneficia de anumite consultații gratuite pe baza unui bilet de trimitere de la medicul de familie. Vă rugăm să sunați în avans pentru a afla locurile disponibile și a face o programare decontată prin CNAS." }
+    "q": { "ro": "Aveți contract cu Casa de Asigurări de Sănătate?", "en": "Do you have a contract with the Health Insurance House?", "hu": "Van szerződésük az Egészségbiztosítási Pénztárral?" },
+    "a": { "ro": "Da. Puteți beneficia de anumite consultații gratuite pe baza unui bilet de trimitere de la medicul de familie. Vă rugăm să sunați în avans pentru a afla locurile disponibile și a face o programare decontată prin CNAS.", "en": "Yes. You can receive certain free consultations with a referral from your family doctor. Please call ahead to find out about available slots and to book an appointment covered by the national health insurance (CNAS).", "hu": "Igen. Háziorvosi beutalóval bizonyos konzultációk ingyenesen igénybe vehetők. Kérjük, előzetesen telefonon érdeklődjön a szabad időpontokról, és foglaljon a CNAS által finanszírozott időpontot." }
   },
   {
-    "q": { "ro": "De ce sunt amânate programările prin Casa de Asigurări de Sănătate?" },
-    "a": { "ro": "Casa de Asigurări de Sănătate are fonduri limitate pentru cabinetele medicale. Oferim programări subvenționate în funcție de fondurile disponibile în fiecare lună." }
+    "q": { "ro": "De ce sunt amânate programările prin Casa de Asigurări de Sănătate?", "en": "Why are appointments through the Health Insurance House postponed?", "hu": "Miért halasztják el az Egészségbiztosítási Pénztáron keresztüli időpontokat?" },
+    "a": { "ro": "Casa de Asigurări de Sănătate are fonduri limitate pentru cabinetele medicale. Oferim programări subvenționate în funcție de fondurile disponibile în fiecare lună.", "en": "The Health Insurance House has limited funds for medical practices. We offer subsidised appointments depending on the funds available each month.", "hu": "Az Egészségbiztosítási Pénztár forrásai korlátozottak az orvosi rendelők számára. Támogatott időpontokat a havonta rendelkezésre álló források függvényében kínálunk." }
   },
   {
-    "q": { "ro": "Cât durează o consultație?" },
-    "a": { "ro": "Consultația inițială durează 45 de minute, controlul 30 de minute, iar o ședință de terapie 60 de minute." }
+    "q": { "ro": "Cât durează o consultație?", "en": "How long does a consultation last?", "hu": "Mennyi ideig tart egy konzultáció?" },
+    "a": { "ro": "Consultația inițială durează 45 de minute, controlul 30 de minute, iar o ședință de terapie 60 de minute.", "en": "The initial consultation lasts 45 minutes, a check-up 30 minutes, and a therapy session 60 minutes.", "hu": "Az első konzultáció 45 percig, a kontroll 30 percig, egy terápiás ülés pedig 60 percig tart." }
   },
   {
-    "q": { "ro": "Există posibilitatea consultației la domiciliu?" },
-    "a": { "ro": "Da, dacă este necesar, putem veni la domiciliu atât în Cluj-Napoca, cât și în împrejurimile orașului." }
+    "q": { "ro": "Există posibilitatea consultației la domiciliu?", "en": "Is a home consultation possible?", "hu": "Lehetséges az otthoni konzultáció?" },
+    "a": { "ro": "Da, dacă este necesar, putem veni la domiciliu atât în Cluj-Napoca, cât și în împrejurimile orașului.", "en": "Yes, if necessary, we can come to your home, both in Cluj-Napoca and in the surrounding area.", "hu": "Igen, szükség esetén házhoz is megyünk, Kolozsváron és a környékén egyaránt." }
   },
   {
-    "q": { "ro": "Există posibilitatea consultației online?" },
-    "a": { "ro": "Da. Ședința online are loc prin telefon sau internet." }
+    "q": { "ro": "Există posibilitatea consultației online?", "en": "Is an online consultation possible?", "hu": "Lehetséges az online konzultáció?" },
+    "a": { "ro": "Da. Ședința online are loc prin telefon sau internet.", "en": "Yes. The online session takes place by phone or over the internet.", "hu": "Igen. Az online ülés telefonon vagy interneten keresztül zajlik." }
   },
   {
-    "q": { "ro": "Este intrarea accesibilă pentru persoanele cu mobilitate redusă?" },
-    "a": { "ro": "Da, intrarea are o rampă de acces pentru persoanele cu mobilitate redusă." }
+    "q": { "ro": "Este intrarea accesibilă pentru persoanele cu mobilitate redusă?", "en": "Is the entrance accessible for people with reduced mobility?", "hu": "Akadálymentes a bejárat a mozgáskorlátozott személyek számára?" },
+    "a": { "ro": "Da, intrarea are o rampă de acces pentru persoanele cu mobilitate redusă.", "en": "Yes, the entrance has an access ramp for people with reduced mobility.", "hu": "Igen, a bejáratnál rámpa áll a mozgáskorlátozott személyek rendelkezésére." }
   },
   {
-    "q": { "ro": "Ce modalități de plată sunt disponibile?" },
-    "a": { "ro": "Consultațiile private se pot plăti în numerar, cu cardul sau prin transfer bancar." }
+    "q": { "ro": "Ce modalități de plată sunt disponibile?", "en": "What payment methods are available?", "hu": "Milyen fizetési módok állnak rendelkezésre?" },
+    "a": { "ro": "Consultațiile private se pot plăti în numerar, cu cardul sau prin transfer bancar.", "en": "Private consultations can be paid for in cash, by card or by bank transfer.", "hu": "A magánkonzultációk díja készpénzzel, bankkártyával vagy banki átutalással egyenlíthető ki." }
   }
 ]

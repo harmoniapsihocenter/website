@@ -1,106 +1,158 @@
 [
   {
     "title": {
-      "ro": "Stresul"
+      "ro": "Stresul",
+      "en": "Stress",
+      "hu": "Stressz"
     },
     "text": {
-      "ro": "Stresul este o parte inevitabilă a vieții, dar modul în care îl gestionăm poate face o diferență semnificativă. Dacă nu este tratat corespunzător, stresul poate escalada și duce la consecințe grave asupra sănătății fizice și mentale. De la tulburări de anxietate și depresie, până la probleme cardiace și digestive, stresul poate afecta aproape orice sistem al organismului. Prin urmare, este crucial să investim timp și energie în dezvoltarea unor strategii eficiente de gestionare a stresului. Fie că vorbim despre tehnici de relaxare, exerciții fizice regulate, sau pur și simplu petrecere de timp în natură, fiecare dintre noi poate găsi modalități de a reduce nivelul de stres și de a îmbunătăți calitatea vieții. Prin abordarea atât a simptomelor fizice, cât și a celor psihologice, specialiștii în sănătate mintală vă pot ajuta să gestionați mai bine efectele stresului asupra Dvs."
+      "ro": "Stresul este o parte inevitabilă a vieții, dar modul în care îl gestionăm poate face o diferență semnificativă. Dacă nu este tratat corespunzător, stresul poate escalada și duce la consecințe grave asupra sănătății fizice și mentale. De la tulburări de anxietate și depresie, până la probleme cardiace și digestive, stresul poate afecta aproape orice sistem al organismului. Prin urmare, este crucial să investim timp și energie în dezvoltarea unor strategii eficiente de gestionare a stresului. Fie că vorbim despre tehnici de relaxare, exerciții fizice regulate, sau pur și simplu petrecere de timp în natură, fiecare dintre noi poate găsi modalități de a reduce nivelul de stres și de a îmbunătăți calitatea vieții. Prin abordarea atât a simptomelor fizice, cât și a celor psihologice, specialiștii în sănătate mintală vă pot ajuta să gestionați mai bine efectele stresului asupra Dvs.",
+      "en": "Stress is an inevitable part of life, but how we manage it can make a significant difference. If not treated properly, stress can escalate and lead to serious physical and mental health consequences. From anxiety disorders and depression to heart and digestive problems, stress can affect almost every part of the body. Therefore, it is crucial to invest time and energy in developing effective stress management strategies. Whether it's relaxation techniques, regular exercise, or simply spending time in nature, each of us can find ways to reduce stress levels and improve the quality of our lives. By addressing both physical and psychological symptoms, mental health professionals can help you manage the effects of stress more efficiently.",
+      "hu": "A stressz elkerülhetetlen része az életnek, de az, hogy hogyan kezeljük, jelentős különbséget eredményezhet. Ha nem kezelik megfelelően, a stressz fokozódhat, és súlyos testi, valamint lelki egészségügyi következményekhez vezethet. A szorongásos zavaroktól és a depressziótól a szív- és emésztési problémákig a stressz a szervezet szinte minden rendszerét érintheti. Ezért kulcsfontosságú, hogy időt és energiát fektessünk a hatékony stresszkezelési stratégiák kidolgozásába. Legyen szó relaxációs technikákról, rendszeres testmozgásról vagy egyszerűen csak a természetben eltöltött időről, mindannyian megtalálhatjuk a módját a stressz csökkentésének és életminőségünk javításának. A mentálhigiéniával foglalkozó szakemberek a fizikai és pszichológiai tünetekkel egyaránt foglalkozva segítenek megfelelően kezelni a stressz különböző hatásait."
     }
   },
   {
     "title": {
-      "ro": "Depresie"
+      "ro": "Depresie",
+      "en": "Depression",
+      "hu": "Depresszió"
     },
     "text": {
-      "ro": "Depresia este o afecțiune reală și serioasă care afectează milioane de oameni în întreaga lume. Simptomele pot varia de la o persoană la alta, dar de obicei includ o tristețe profundă, pierderea interesului pentru activități plăcute și dificultăți în a funcționa la nivel social sau profesional. Este important de știut faptul că depresia este tratabilă, iar cu ajutorul unui specialist, puteți învăța să gestionați simptomele și să vă recâștigați calitatea vieții."
+      "ro": "Depresia este o afecțiune reală și serioasă care afectează milioane de oameni în întreaga lume. Simptomele pot varia de la o persoană la alta, dar de obicei includ o tristețe profundă, pierderea interesului pentru activități plăcute și dificultăți în a funcționa la nivel social sau profesional. Este important de știut faptul că depresia este tratabilă, iar cu ajutorul unui specialist, puteți învăța să gestionați simptomele și să vă recâștigați calitatea vieții.",
+      "en": "Depression is a real and serious condition that affects millions of people around the world. Symptoms can vary from person to person but usually include deep sadness, loss of interest in enjoyable activities, and difficulties in social life or functioning professionally. It's important to know that depression is treatable, and with the help of a specialist, you can learn to manage your symptoms and regain the quality of your life.",
+      "hu": "A depresszió egy létező és súlyos állapot, amely emberek millióit érinti szerte a világon. A tünetek személyenként változhatnak, de általában mély szomorúság, a kellemes tevékenységek iránti érdeklődés elvesztése, valamint a szociális élettel vagy szakmai funkciók betöltésével kapcsolatos nehézségek jellemzik. Fontos tudni, hogy a depresszió kezelhető, és szakember segítségével megtanulhatja kezelni a tüneteket, és visszanyerheti életminőségét."
     }
   },
   {
     "title": {
-      "ro": "Tulburarea afectivă bipolară"
+      "ro": "Tulburarea afectivă bipolară",
+      "en": "Bipolar affective disorder",
+      "hu": "Bipoláris affektív zavar"
     },
     "text": {
-      "ro": "Tulburarea afectivă bipolară este o afecțiune mintală caracterizată prin schimbări extreme ale dispoziției, de la stări de euforie la stări de depresie profundă. Aceste schimbări pot afecta semnificativ viața de zi cu zi, relațiile interpersonale și performanța la locul de muncă sau la școală. Cu toate acestea, cu ajutorul unui tratament adecvat, care poate include medicamente și psihoterapie, persoanele cu tulburare bipolară pot învăța să își înțeleagă și să își controleze simptomele și să își îmbunătățească semnificativ calitatea vieții. Este important de reținut că tulburarea bipolară este o afecțiune tratabilă și că există speranță pentru un viitor mai bun."
+      "ro": "Tulburarea afectivă bipolară este o afecțiune mintală caracterizată prin schimbări extreme ale dispoziției, de la stări de euforie la stări de depresie profundă. Aceste schimbări pot afecta semnificativ viața de zi cu zi, relațiile interpersonale și performanța la locul de muncă sau la școală. Cu toate acestea, cu ajutorul unui tratament adecvat, care poate include medicamente și psihoterapie, persoanele cu tulburare bipolară pot învăța să își înțeleagă și să își controleze simptomele și să își îmbunătățească semnificativ calitatea vieții. Este important de reținut că tulburarea bipolară este o afecțiune tratabilă și că există speranță pentru un viitor mai bun.",
+      "en": "Bipolar affective disorder is a mental condition characterized by extreme mood swings, from states of euphoria to states of deep depression. These changes can significantly affect daily life, interpersonal relationships, and performance at work or school. However, with proper treatment, which may include medication and psychotherapy, people with bipolar disorder can learn to understand and control their symptoms and significantly improve their quality of life. It is important to remember that bipolar disorder is a treatable condition and that there is hope for a better future.",
+      "hu": "A bipoláris affektív zavar olyan mentális állapot, amelyet szélsőséges hangulati ingadozások jellemeznek, az eufória állapotától a mély depresszióig terjedve. Ezek a változások jelentősen befolyásolhatják a mindennapi életet, az interperszonális kapcsolatokat, valamint a munkahelyi vagy iskolai teljesítményt. Azonban a megfelelő kezeléssel, amely magában foglalhatja a gyógyszeres kezelést és a pszichoterápiát, a bipoláris zavarban szenvedők megtanulhatják megérteni és kontrollálni tüneteiket, jelentősen javíthatva életminőségükön. Fontos megjegyezni, hogy a bipoláris zavar kezelhető állapot, és van remény a jobb jövőre."
     }
   },
   {
     "title": {
-      "ro": "Schizofrenia"
+      "ro": "Schizofrenia",
+      "en": "Schizophrenia",
+      "hu": "Szkizofrénia"
     },
     "text": {
-      "ro": "Schizofrenia este o tulburare mintală complexă care afectează modul în care o persoană gândește, percepe realitatea și se comportă. Simptomele pot varia de la o persoană la alta, dar în general includ halucinații (auzul/văzul unor lucruri care nu există), delir (convingeri false), gândire dezorganizată, comportament bizar și retragere socială. Aceste simptome pot fi foarte perturbatoare și pot îngreuna desfășurarea activităților de zi cu zi. Schizofrenia este o afecțiune cronică, dar cu un tratament adecvat, care include medicație și psihoterapie, simptomele pot fi controlate și persoanele afectate pot duce o viață mai bună."
+      "ro": "Schizofrenia este o tulburare mintală complexă care afectează modul în care o persoană gândește, percepe realitatea și se comportă. Simptomele pot varia de la o persoană la alta, dar în general includ halucinații (auzul/văzul unor lucruri care nu există), delir (convingeri false), gândire dezorganizată, comportament bizar și retragere socială. Aceste simptome pot fi foarte perturbatoare și pot îngreuna desfășurarea activităților de zi cu zi. Schizofrenia este o afecțiune cronică, dar cu un tratament adecvat, care include medicație și psihoterapie, simptomele pot fi controlate și persoanele afectate pot duce o viață mai bună.",
+      "en": "Schizophrenia is a complex mental disorder that affects the way a person thinks, perceives reality, and behaves. Symptoms can vary from person to person but generally include hallucinations (hearing/seeing things that aren't there), delusions (false beliefs), disorganized thinking, bizarre behavior, and social withdrawal. These symptoms can be very disruptive and make it difficult to carry out everyday activities. Schizophrenia is a chronic condition, but with proper treatment, including medication and psychotherapy, symptoms can be controlled, and affected people can live better lives.",
+      "hu": "A szkizofrénia egy olyan összetett mentális rendellenesség, amely befolyásolja az egyén gondolkodását, a valóság észlelését, valamint a viselkedést. A tünetek személyenként változhatnak, de általában magukban foglalnak olyan tüneteket, mint a hallucinációk (nem létező dolgok hallása/látása), a téveszmék (téves hiedelmek), a dezorganizált gondolkodás, a bizarr viselkedés és a társadalmi visszahúzódás. Ezek a tünetek nagyon zavaróak lehetnek, és megnehezíthetik a mindennapi tevékenységek elvégzését. A szkizofrénia krónikus állapot, de megfelelő kezeléssel, beleértve a gyógyszeres kezelést és a pszichoterápiát, a tünetek kontrollálhatók, és az érintettek képesek jobb életet élni."
     }
   },
   {
     "title": {
-      "ro": "Anxietatea"
+      "ro": "Anxietatea",
+      "en": "Anxiety",
+      "hu": "Szorongás"
     },
     "text": {
-      "ro": "Anxietatea este o emoție complexă care, atunci când devine cronică, poate afecta semnificativ viața de zi cu zi. Simptomele pot varia, dar pot include îngrijorare excesivă, dificultăți de concentrare, irascibilitate și tulburări de somn. Persoanele cu anxietate pot evita situații sociale sau locuri care le provoacă disconfort, ceea ce poate duce la izolare. Cu toate acestea, există tratamente eficiente pentru anxietate. Psihoterapia și tratamentul medicamentos pot ajuta la reducerea simptomelor și la îmbunătățirea semnificativă a bunăstării personale."
+      "ro": "Anxietatea este o emoție complexă care, atunci când devine cronică, poate afecta semnificativ viața de zi cu zi. Simptomele pot varia, dar pot include îngrijorare excesivă, dificultăți de concentrare, irascibilitate și tulburări de somn. Persoanele cu anxietate pot evita situații sociale sau locuri care le provoacă disconfort, ceea ce poate duce la izolare. Cu toate acestea, există tratamente eficiente pentru anxietate. Psihoterapia și tratamentul medicamentos pot ajuta la reducerea simptomelor și la îmbunătățirea semnificativă a bunăstării personale.",
+      "en": "Anxiety is a complex emotion that, when it becomes chronic, can significantly affect daily life. Symptoms can vary but may include excessive worrying, difficulty concentrating, irritability, and sleep disturbances. People with anxiety may try to avoid social situations or places that make them feel uncomfortable, which can lead to isolation. However, there are effective treatments for anxiety. Psychotherapy and medications can help reduce symptoms and significantly improve personal well-being.",
+      "hu": "A szorongás egy összetett érzelem, amely ha krónikussá válik, jelentősen befolyásolhatja a mindennapi életet. A tünetek eltérőek lehetnek, de magukban foglalhatják a túlzott aggodalmat, a koncentrációs nehézségeket, az ingerlékenységet és az alvászavarokat. A szorongásos páciensek jellemzően elkerülik azokat a szociális helyzeteket vagy helyeket, amelyek kényelmetlenséget okoznak, ami elszigetelődéshez vezethet. Vannak azonban hatékony kezelések a szorongás kezelésére. A pszichoterápia és a gyógyszeres kezelés segíthet csökkenteni a tüneteket és jelentősen javítani a személyes jólétet."
     }
   },
   {
     "title": {
-      "ro": "Tulburări de panică"
+      "ro": "Tulburări de panică",
+      "en": "Panic disorder",
+      "hu": "Pánikbetegség"
     },
     "text": {
-      "ro": "Tulburarea de panică este o afecțiune caracterizată prin episoade intense și recurente de frică sau disconfort intens, care apar brusc și fără un motiv aparent. Aceste atacuri de panică pot fi însoțite de o gamă variată de simptome fizice și emoționale, precum palpitații, dificultăți de respirație, senzația de sufocare, amețeală, tremurături, transpirație excesivă și teama de a pierde controlul sau de a muri. Cu ajutorul unui specialist, puteți învăța să strategii eficiente pentru gestionarea acestor atacuri și puteți beneficia de tratamentul adecvat pentru a recâștiga controlul asupra vieții Dvs."
+      "ro": "Tulburarea de panică este o afecțiune caracterizată prin episoade intense și recurente de frică sau disconfort intens, care apar brusc și fără un motiv aparent. Aceste atacuri de panică pot fi însoțite de o gamă variată de simptome fizice și emoționale, precum palpitații, dificultăți de respirație, senzația de sufocare, amețeală, tremurături, transpirație excesivă și teama de a pierde controlul sau de a muri. Cu ajutorul unui specialist, puteți învăța să strategii eficiente pentru gestionarea acestor atacuri și puteți beneficia de tratamentul adecvat pentru a recâștiga controlul asupra vieții Dvs.",
+      "en": "Panic disorder is a condition characterised by intense and recurrent episodes of intense fear or discomfort that occur suddenly and for no apparent reason. These panic attacks can be accompanied by a variety of physical and emotional symptoms, such as palpitations, shortness of breath, feeling of suffocation, dizziness, shaking, excessive sweating, and fear of losing control or dying. With the help of a specialist, you can learn effective strategies for managing these panic attacks and get the right treatment to regain control of your life.",
+      "hu": "A pánikbetegség olyan állapot, amelyet az intenzív félelem vagy a diszkomfort érzésének intenzív és visszatérő epizódjai jellemeznek, amelyek hirtelen és nyilvánvaló ok nélkül jelentkeznek. Ezeket a pánikrohamokat számos fizikai és érzelmi tünet kísérheti, mint például szívdobogásérzés, légszomj, fulladásérzés, szédülés, remegés, túlzott izzadás és félelem az irányítás elvesztésétől vagy a haláltól. Szakember segítségével hatékony stratégiákat sajátíthat el a pánikrohamok kezelésére, és megfelelő kezelést kaphat, hogy visszaszerezze az irányítást élete felett."
     }
   },
   {
     "title": {
-      "ro": "Dependențele"
+      "ro": "Dependențele",
+      "en": "Addictions",
+      "hu": "Szenvedélybetegségek"
     },
     "text": {
-      "ro": "Dependențele, fie că vorbim despre cele de substanțe sau despre cele comportamentale, pot avea un impact devastator asupra vieții unei persoane. Din fericire, există ajutor disponibil. Psihiatrii, psihologii și psihoterapeuții pot oferi o gamă largă de tratamente și intervenții personalizate pentru a aborda cauzele și simptomele dependenței. Printr-o combinație de medicamente, psihoterapie și suport social, persoanele dependente pot învăța să își recâștige controlul asupra vieții lor și să construiască o viață mai sănătoasă și mai împlinită."
+      "ro": "Dependențele, fie că vorbim despre cele de substanțe sau despre cele comportamentale, pot avea un impact devastator asupra vieții unei persoane. Din fericire, există ajutor disponibil. Psihiatrii, psihologii și psihoterapeuții pot oferi o gamă largă de tratamente și intervenții personalizate pentru a aborda cauzele și simptomele dependenței. Printr-o combinație de medicamente, psihoterapie și suport social, persoanele dependente pot învăța să își recâștige controlul asupra vieții lor și să construiască o viață mai sănătoasă și mai împlinită.",
+      "en": "Addictions, whether substance or behavioral, can have a devastating impact on a person's life. Fortunately, there is help available. Psychiatrists, psychologists, and psychotherapists can provide a wide range of treatments and personalized interventions to address the causes and symptoms of addiction. Through a combination of medication, psychotherapy, and social support, addicts can learn to regain control of their lives and build healthier, more fulfilling lives.",
+      "hu": "A függőségek, akár szerhasználati, akár viselkedési eredetűek, pusztító hatással lehetnek az ember életére. Szerencsére van segítség. A pszichiáterek, pszichológusok és pszichoterapeuták kezelések és személyre szabott beavatkozások széles skáláját kínálják a függőség okainak és tüneteinek kezelésére. A gyógyszeres kezelés, a pszichoterápia és a szociális támogatás kombinációja révén a szenvedélybetegek megtanulhatják visszaszerezni az irányítást életük felett, és így egészségesebb, teljesebb életet élhetnek."
     }
   },
   {
     "title": {
-      "ro": "Tulburările de personalitate"
+      "ro": "Tulburările de personalitate",
+      "en": "Personality disorders",
+      "hu": "Személyiségzavarok"
     },
     "text": {
-      "ro": "Există diferite tipuri de tulburări de personalitate, fiecare cu caracteristici unice. Unele persoane pot fi excesiv de suspicioase sau îngrijorate, în timp ce altele pot fi impulsive, manipulative sau evitate. Deși fiecare tulburare de personalitate este diferită, toate au în comun un impact negativ asupra vieții de zi cu zi a persoanei afectate. Tulburările de personalitate pot fi tratate cu succes, deși procesul poate fi mai lung și mai complex decât în cazul altor tulburări mintale. Psihoterapia este adesea considerată tratamentul de primă linie, ajutând persoanele să își identifice și să își modifice tiparele de gândire și comportamentele disfuncționale. În unele cazuri, medicamentele pot fi utilizate ca adjuvant pentru a trata simptomele asociate, precum anxietatea sau depresia."
+      "ro": "Există diferite tipuri de tulburări de personalitate, fiecare cu caracteristici unice. Unele persoane pot fi excesiv de suspicioase sau îngrijorate, în timp ce altele pot fi impulsive, manipulative sau evitate. Deși fiecare tulburare de personalitate este diferită, toate au în comun un impact negativ asupra vieții de zi cu zi a persoanei afectate. Tulburările de personalitate pot fi tratate cu succes, deși procesul poate fi mai lung și mai complex decât în cazul altor tulburări mintale. Psihoterapia este adesea considerată tratamentul de primă linie, ajutând persoanele să își identifice și să își modifice tiparele de gândire și comportamentele disfuncționale. În unele cazuri, medicamentele pot fi utilizate ca adjuvant pentru a trata simptomele asociate, precum anxietatea sau depresia.",
+      "en": "There are different types of personality disorders, each with unique characteristics. Some people may be overly suspicious or anxious, while others may be impulsive, manipulative, or avoidant. Although each personality disorder is different, they all have in common a negative impact on the daily life of the affected person. Personality disorders can be successfully treated, although the process may be longer and more complex than treating other mental disorders. Psychotherapy is often considered first-line treatment, helping people identify and change their dysfunctional thought patterns and behaviors. In some cases, medications can be used as an adjunct to treat associated symptoms, such as anxiety or depression.",
+      "hu": "Különböző típusú személyiségzavarok léteznek, mindegyik egyedi jellemzőkkel rendelkezik. Néhány ember túlságosan gyanakvó vagy szorongó lehet, míg mások impulzívak, manipulatívak vagy bizonyos helyzeteket elkerülők. Bár minden személyiségzavar más és más, mindegyikben közös, hogy negatív hatással vannak az érintett személy mindennapi életére. A személyiségzavarok sikeresen kezelhetők, bár a folyamat hosszabb és összetettebb lehet, mint más mentális zavarok esetében. A pszichoterápiát gyakran első vonalbeli kezelésnek tekintik, amely segít az embereknek azonosítani és megváltoztatni diszfunkcionális gondolkodási mintáikat és viselkedésüket. Egyes esetekben a gyógyszerek kiegészítőként használhatók a kapcsolódó tünetek, például a szorongás vagy a depresszió kezelésére."
     }
   },
   {
     "title": {
-      "ro": "Tulburările de somn"
+      "ro": "Tulburările de somn",
+      "en": "Sleep disorder",
+      "hu": "Alvászavarok"
     },
     "text": {
-      "ro": "Tulburările de somn reprezintă o gamă largă de afecțiuni care interferează cu capacitatea de adormire sau de menținere a somnului sau cu cea de a avea un somn odihnitor. Acestea pot fi cauzate de factori psihologici (ex. anxietate, depresie), medicali (ex. apnee în somn, durere cronică) sau de stilul de viață (ex. consum excesiv de cofeină, expunere la ecrane înainte de culcare). Consecințele tulburărilor de somn pot fi semnificative, afectând concentrarea, memoria, dispoziția și performanța generală."
+      "ro": "Tulburările de somn reprezintă o gamă largă de afecțiuni care interferează cu capacitatea de adormire sau de menținere a somnului sau cu cea de a avea un somn odihnitor. Acestea pot fi cauzate de factori psihologici (ex. anxietate, depresie), medicali (ex. apnee în somn, durere cronică) sau de stilul de viață (ex. consum excesiv de cofeină, expunere la ecrane înainte de culcare). Consecințele tulburărilor de somn pot fi semnificative, afectând concentrarea, memoria, dispoziția și performanța generală.",
+      "en": "Sleep disorders are a wide range of conditions that interfere with the ability to fall asleep, maintain sleep, or have restful sleep. These can be caused by psychological (eg. anxiety, depression), medical (eg. sleep apnea, chronic pain) or lifestyle (eg. excessive caffeine consumption, exposure to screens before bed) factors. The consequences of sleep disorders can be significant, affecting concentration, memory, mood, and overall performance.",
+      "hu": "Az alvászavarok olyan állapotok széles skáláját jelentik, amelyek megzavarják az elalvást, az alvás folyamatosságát vagy a pihentető alvást. Ezeket pszichés (pl. szorongás, depresszió), orvosi (pl. alvási apnoe, krónikus fájdalom) vagy életmódbeli (pl. túlzott koffeinfogyasztás, lefekvés előtti képernyőidő) tényezők okozhatják. Az alvászavarok következményei jelentősek lehetnek, befolyásolhatják a koncentrációt, a memóriát, a hangulatot és az általános teljesítményt."
     }
   },
   {
     "title": {
-      "ro": "Tulburările cognitive"
+      "ro": "Tulburările cognitive",
+      "en": "Cognitive disorders",
+      "hu": "Kognitív zavarok"
     },
     "text": {
-      "ro": "Tulburările cognitive reprezintă un spectru larg de afecțiuni caracterizate prin deteriorarea progresivă a funcțiilor mintale, cum ar fi memoria, gândirea, judecată și limbajul. Aceste tulburări includ diverse afecțiuni precum boala Alzheimer, demența vasculară sau alte tulburări neurodegenerative. Simptomele pot varia în funcție de cauza specifică și pot include dificultăți în a-și aminti evenimente recente, dezorientare, probleme de limbaj, schimbări de comportament și dificultăți în a îndeplini sarcini complexe. Diagnosticul precoce și tratamentul adecvat pot încetini progresia bolii și îmbunătăți calitatea vieții persoanelor afectate și a familiilor lor. De asemenea, un mediu sigur și stimulativ, precum și sprijinul familiei și al prietenilor, joacă un rol crucial în gestionarea acestor tulburări."
+      "ro": "Tulburările cognitive reprezintă un spectru larg de afecțiuni caracterizate prin deteriorarea progresivă a funcțiilor mintale, cum ar fi memoria, gândirea, judecată și limbajul. Aceste tulburări includ diverse afecțiuni precum boala Alzheimer, demența vasculară sau alte tulburări neurodegenerative. Simptomele pot varia în funcție de cauza specifică și pot include dificultăți în a-și aminti evenimente recente, dezorientare, probleme de limbaj, schimbări de comportament și dificultăți în a îndeplini sarcini complexe. Diagnosticul precoce și tratamentul adecvat pot încetini progresia bolii și îmbunătăți calitatea vieții persoanelor afectate și a familiilor lor. De asemenea, un mediu sigur și stimulativ, precum și sprijinul familiei și al prietenilor, joacă un rol crucial în gestionarea acestor tulburări.",
+      "en": "Cognitive disorders represent a broad spectrum of conditions characterised by the progressive deterioration of mental functions such as memory, thinking, judgment and language. These disorders include various conditions such as Alzheimer's disease, vascular dementia, or other neurodegenerative disorders. Symptoms may vary depending on the specific cause and may include difficulty remembering recent events, disorientation, language problems, behavioural changes, and difficulty performing complex tasks. Early diagnosis and appropriate treatment can slow the progression of the disease and improve the quality of life of affected individuals and their families. Also, a safe and stimulating environment, as well as the support of family and friends, play a crucial role in managing these disorders.",
+      "hu": "A kognitív zavarok olyan állapotok széles skáláját jelentik, amelyet a mentális funkciók, például a memória, a gondolkodás, az ítélőképesség és a nyelv fokozatos romlása jellemez. Ezek a rendellenességek különféle állapotokat foglalnak magukban, mint például az Alzheimer-kór, az érrendszeri demencia vagy más neurodegeneratív rendellenességek. A tünetek a konkrét októl függően változhatnak, és magukban foglalhatják a közelmúlt eseményeinek emlékezési nehézségeit, a tájékozódási zavart, a nyelvi problémákat, a viselkedésbeli változásokat és az összetett feladatok végrehajtásának nehézségeit. A korai diagnózis és a megfelelő kezelés lassíthatja a betegség előrehaladását, és javíthatja az érintett egyének és családjaik életminőségét. Ezenkívül a biztonságos és ösztönző környezet, valamint a család és a barátok támogatása döntő szerepet játszik e rendellenességek kezelésében."
     }
   },
   {
     "title": {
-      "ro": "Tulburări de vorbire și a limbajului"
+      "ro": "Tulburări de vorbire și a limbajului",
+      "en": "Speech and language disorders",
+      "hu": "Beszéd- és nyelvi zavarok"
     },
     "text": {
-      "ro": "Tulburările de vorbire și de limbaj reprezintă un spectru larg de dificultăți care pot afecta producția, înțelegerea sau utilizarea limbajului. Aceste tulburări pot fi cauzate de factori biologici, neurologici sau de mediu și pot varia în funcție de severitate. De la dificultăți de pronunție la probleme de înțelegere a limbajului complex, aceste tulburări pot avea un impact semnificativ asupra comunicării și interacțiunilor sociale. Intervenția timpurie este crucială în cazul tulburărilor de vorbire și de limbaj. Cu cât aceste dificultăți sunt identificate și tratate mai devreme, cu atât mai mari sunt șansele de îmbunătățire. Terapia logopedică poate ajuta copiii și adulții să își dezvolte abilitățile de comunicare, să își îmbunătățească înțelegerea limbajului și să își depășească dificultățile de pronunție."
+      "ro": "Tulburările de vorbire și de limbaj reprezintă un spectru larg de dificultăți care pot afecta producția, înțelegerea sau utilizarea limbajului. Aceste tulburări pot fi cauzate de factori biologici, neurologici sau de mediu și pot varia în funcție de severitate. De la dificultăți de pronunție la probleme de înțelegere a limbajului complex, aceste tulburări pot avea un impact semnificativ asupra comunicării și interacțiunilor sociale. Intervenția timpurie este crucială în cazul tulburărilor de vorbire și de limbaj. Cu cât aceste dificultăți sunt identificate și tratate mai devreme, cu atât mai mari sunt șansele de îmbunătățire. Terapia logopedică poate ajuta copiii și adulții să își dezvolte abilitățile de comunicare, să își îmbunătățească înțelegerea limbajului și să își depășească dificultățile de pronunție.",
+      "en": "Speech and language disorders represent a broad spectrum of difficulties that can affect the production, understanding, or use of language. These disorders can be caused by biological, neurological, or environmental factors and their severity can vary. From difficulties with pronunciation to problems understanding complex language, these disorders can have a significant impact on communication and social interactions. Early intervention is crucial for speech and language disorders. The earlier these difficulties are identified and treated, the greater the chances of improvement. Speech therapy can help children and adults develop communication skills, improve language comprehension, and overcome pronunciation difficulties.",
+      "hu": "A beszéd- és nyelvi zavarok olyan nehézségek széles spektrumát jelentik, amelyek befolyásolhatják a nyelv elsajátítását, megértését vagy használatát. Ezeket a rendellenességeket biológiai, neurológiai vagy környezeti tényezők okozhatják, és eltérő súlyosságúak lehetnek. A kiejtési nehézségektől a bonyolult nyelvhasználat megértésének problémájáig ezek a zavarok jelentős hatással lehetnek a kommunikációra és a társadalmi interakciókra. A korai beavatkozás kulcsfontosságú a beszéd- és nyelvi zavarok esetén. Minél korábban azonosítják és kezelik ezeket a nehézségeket, annál nagyobb az esély a javulásra. A beszédterápia segíthet a gyerekeknek és a felnőtteknek a kommunikációs készségek fejlesztésében, a nyelvi megértés javításában és a kiejtési nehézségek leküzdésében."
     }
   },
   {
     "title": {
-      "ro": "Tulburarea de spectru autist"
+      "ro": "Tulburarea de spectru autist",
+      "en": "Autism spectrum disorder",
+      "hu": "Autizmus spektrumzavar"
     },
     "text": {
-      "ro": "Diagnosticul timpuriu al autismului este esențial pentru a putea interveni cât mai devreme și a ajuta copilul să își dezvolte la maximum potențialul. Semnele autismului pot apărea încă din primii ani de viață și includ întârzieri în dezvoltarea limbajului, dificultăți în stabilirea contactului vizual, modele particulare de socializare și comportamente repetitive. O intervenție terapeutică adecvată, începută cât mai curând posibil, poate face o mare diferență în viața unei persoane cu autism."
+      "ro": "Diagnosticul timpuriu al autismului este esențial pentru a putea interveni cât mai devreme și a ajuta copilul să își dezvolte la maximum potențialul. Semnele autismului pot apărea încă din primii ani de viață și includ întârzieri în dezvoltarea limbajului, dificultăți în stabilirea contactului vizual, modele particulare de socializare și comportamente repetitive. O intervenție terapeutică adecvată, începută cât mai curând posibil, poate face o mare diferență în viața unei persoane cu autism.",
+      "en": "Early diagnosis of autism is essential to be able to intervene as early as possible and help the child reach their full potential. Signs of autism can appear in the early years of life and include delays in language development, difficulty making eye contact, particular socializing patterns, and repetitive behaviors. Appropriate therapeutic intervention, starting as soon as possible, can make a big difference in the life of a person with autism.",
+      "hu": "Az autizmus korai diagnosztizálása elengedhetetlen ahhoz, hogy a lehető legkorábban be lehessen avatkozni, és a gyermek teljes mértékben kibontakozhasson. Az autizmus jelei már az élet korai éveiben megjelenhetnek, beleértve a nyelvi fejlődés késését, a szemkontaktus kialakításának nehézségeit, bizonyos szocializációs mintákat és ismétlődő viselkedéseket. A lehető leghamarabb megkezdett megfelelő terápiás beavatkozás nagy változást hozhat az autista ember életében."
     }
   },
   {
     "title": {
-      "ro": "ADHD"
+      "ro": "ADHD",
+      "en": "ADHD",
+      "hu": "ADHD"
     },
     "text": {
-      "ro": "ADHD, sau Tulburarea de Deficit de Atenție și Hiperactivitate, este o tulburare neurodezvoltare care se manifestă prin dificultăți în menținerea atenției, impulsivitate și uneori hiperactivitate. Persoanele cu ADHD, fie copii fie adulți, pot avea dificultăți în a-și finaliza sarcinile, a-și organiza activitățile și în a-și controla impulsurile, ceea ce poate afecta semnificativ viața de zi cu zi, atât la școală, cât și la locul de muncă. Cu un tratament adecvat și strategii de coping eficiente, persoanele cu ADHD pot învăța să-și gestioneze simptomele și să își amelioreze semnificativ calitatea vieții."
+      "ro": "ADHD, sau Tulburarea de Deficit de Atenție și Hiperactivitate, este o tulburare neurodezvoltare care se manifestă prin dificultăți în menținerea atenției, impulsivitate și uneori hiperactivitate. Persoanele cu ADHD, fie copii fie adulți, pot avea dificultăți în a-și finaliza sarcinile, a-și organiza activitățile și în a-și controla impulsurile, ceea ce poate afecta semnificativ viața de zi cu zi, atât la școală, cât și la locul de muncă. Cu un tratament adecvat și strategii de coping eficiente, persoanele cu ADHD pot învăța să-și gestioneze simptomele și să își amelioreze semnificativ calitatea vieții.",
+      "en": "ADHD, or Attention Deficit Hyperactivity Disorder, is a neurodevelopmental disorder characterized by difficulty maintaining attention, impulsivity, and sometimes hyperactivity. People with ADHD, whether children or adults, can have difficulty completing tasks, organizing their activities, and controlling their impulses, which can significantly affect everyday life, both at school, home, and the workplace. With appropriate treatment and effective coping strategies, people with ADHD can learn to manage their symptoms and significantly improve their quality of life.",
+      "hu": "Az ADHD vagy a figyelemhiányos hiperaktivitási zavar egy idegrendszeri fejlődési rendellenesség, amelyet a figyelem fenntartásának nehézsége, impulzivitás és néha hiperaktivitás jellemez. Az ADHD-val küzdő emberek, legyen szó gyerekről vagy felnőttről, nehézségekbe ütközhetnek a feladatok elvégzése, a tevékenységek megszervezése és az impulzusok kontrollálása közben, ami jelentősen befolyásolhatja a mindennapi életet az iskolában és a munkahelyen egyaránt. Megfelelő kezeléssel és hatékony megküzdési stratégiákkal az ADHD-s emberek megtanulhatják kezelni tüneteiket, és jelentősen javíthatják életminőségüket."
     }
   }
 ]

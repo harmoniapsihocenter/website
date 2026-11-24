@@ -1,15 +1,15 @@
 [
-  { "id": "consult-psihiatric", "category": "psihiatrie", "name": { "ro": "Consult psihiatric pentru adulți și copii" }, "price": 300, "cas": true },
-  { "id": "control-psihiatric", "category": "psihiatrie", "name": { "ro": "Control psihiatric la 30 de zile" }, "price": 250, "cas": true },
-  { "id": "domiciliu-cluj", "category": "psihiatrie", "name": { "ro": "Consult la domiciliu în Cluj-Napoca" }, "price": 500 },
-  { "id": "domiciliu-judet", "category": "psihiatrie", "name": { "ro": "Consult la domiciliu în județul Cluj" }, "price": 500 },
-  { "id": "psihoterapie", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie" }, "price": 250 },
-  { "id": "psihoterapie-online", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie online" }, "price": 250 },
-  { "id": "psihoterapie-engleza", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie în limba engleză" }, "price": 250 },
-  { "id": "psihoterapie-copii", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie copii" }, "price": 250 },
-  { "id": "examen-psihologic", "category": "psihologie", "name": { "ro": "Examen psihologic" }, "price": 300 },
-  { "id": "logopedie", "category": "logopedie", "name": { "ro": "Logopedie" }, "price": 200 },
-  { "id": "adeverinta-medicala", "category": "acte", "name": { "ro": "Adeverință medicală" }, "price": 100 },
-  { "id": "referat-medical", "category": "acte", "name": { "ro": "Referat medical" }, "price": 200 },
-  { "id": "certificat-a5", "category": "acte", "name": { "ro": "Certificat A5" }, "price": 200 }
+  { "id": "consult-psihiatric", "category": "psihiatrie", "name": { "ro": "Consult psihiatric pentru adulți și copii", "en": "Psychiatric consultation for adults and children", "hu": "Pszichiátriai konzultáció felnőtteknek és gyermekeknek" }, "price": 300, "cas": true },
+  { "id": "control-psihiatric", "category": "psihiatrie", "name": { "ro": "Control psihiatric la 30 de zile", "en": "Psychiatric check-up in 30 days", "hu": "Pszichiátriai kontroll 30 napon belül" }, "price": 250, "cas": true },
+  { "id": "domiciliu-cluj", "category": "psihiatrie", "name": { "ro": "Consult la domiciliu în Cluj-Napoca", "en": "Consultation at home in Cluj-Napoca", "hu": "Otthoni konzultáció Kolozsváron" }, "price": 500 },
+  { "id": "domiciliu-judet", "category": "psihiatrie", "name": { "ro": "Consult la domiciliu în județul Cluj", "en": "Consultation at home in Cluj County", "hu": "Otthoni konzultáció Kolozs megyében" }, "price": 500 },
+  { "id": "psihoterapie", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie", "en": "Psychotherapy session", "hu": "Pszichoterápia" }, "price": 250 },
+  { "id": "psihoterapie-online", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie online", "en": "Online psychotherapy session", "hu": "Online pszichoterápia" }, "price": 250 },
+  { "id": "psihoterapie-engleza", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie în limba engleză", "en": "Psychotherapy session in English", "hu": "Angol nyelvű pszichoterápia" }, "price": 250 },
+  { "id": "psihoterapie-copii", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie copii", "en": "Children's psychotherapy session", "hu": "Pszichoterápia gyerekeknek" }, "price": 250 },
+  { "id": "examen-psihologic", "category": "psihologie", "name": { "ro": "Examen psihologic", "en": "Psychological examination", "hu": "Pszichológiai vizsgálat" }, "price": 300 },
+  { "id": "logopedie", "category": "logopedie", "name": { "ro": "Logopedie", "en": "Speech therapy", "hu": "Logopédia" }, "price": 200 },
+  { "id": "adeverinta-medicala", "category": "acte", "name": { "ro": "Adeverință medicală", "en": "Medical certificate", "hu": "Szakorvosi igazolás" }, "price": 100 },
+  { "id": "referat-medical", "category": "acte", "name": { "ro": "Referat medical", "en": "Medical report", "hu": "Szakorvosi jelentés" }, "price": 200 },
+  { "id": "certificat-a5", "category": "acte", "name": { "ro": "Certificat A5", "en": "Certificate A5", "hu": "A5 igazolás" }, "price": 200 }
 ]
