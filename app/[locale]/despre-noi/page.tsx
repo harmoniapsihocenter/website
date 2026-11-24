@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Certificate, ChatsCircle, Eye, Handshake } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
-import { locations, team, type Locale } from "@/lib/content";
+import { currentLocale, getLocations, getTeam, type Locale } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { Locations } from "@/components/home/locations";
@@ -31,7 +31,8 @@ const gallery = [
 ];
 
 export default async function AboutPage() {
-  const [t, tc] = await Promise.all([getTranslations("About"), getTranslations("Common")]);
+  const locale = await currentLocale();
+  const [t, tc, team, locations] = await Promise.all([getTranslations("About"), getTranslations("Common"), getTeam(locale), getLocations(locale)]);
   const story = t.raw("story") as string[];
   const values = (t.raw("values") as Item[]).map((v, i) => ({ ...v, Icon: valueIcons[i] }));
   const approach = t.raw("approach") as Item[];

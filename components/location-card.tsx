@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ArrowUpRight, Clock, MapPin, Phone } from "@phosphor-icons/react/ssr";
-import { t, type Location } from "@/lib/content";
+import type { Location } from "@/lib/content";
 
 const chip =
 	"grid size-10 shrink-0 place-items-center rounded-full bg-lime-100 text-olive";
@@ -19,23 +19,27 @@ export async function LocationCard({
 		<article
 			data-reveal
 			className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-soft">
-			<Image
-				src={l.photo}
-				alt={t(l.photoAlt)}
-				width={1272}
-				height={848}
-				preload={preload}
-				sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-				className="aspect-[16/10] w-full object-cover"
-			/>
+			{l.photo?.url ? (
+				<Image
+					src={l.photo.url}
+					alt={l.photo.alt}
+					width={l.photo.width ?? 1272}
+					height={l.photo.height ?? 848}
+					preload={preload}
+					sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+					className="aspect-[16/10] w-full object-cover"
+				/>
+			) : (
+				<div className="aspect-[16/10] w-full bg-lime-100" />
+			)}
 			<div className="flex flex-1 flex-col gap-4 p-6 sm:p-8">
-				<h3 className="text-xl font-semibold tracking-tight">{t(l.name)}</h3>
+				<h3 className="text-xl font-semibold tracking-tight">{l.name}</h3>
 				<address className="flex items-center gap-3 text-ink-soft not-italic">
 					<span className={chip}>
 						<MapPin size={20} aria-hidden />
 					</span>
 					<p>
-						{t(l.street)}, {l.city}
+						{l.street}, {l.city}
 						{l.postalCode && `, ${l.postalCode}`}
 					</p>
 				</address>
@@ -54,7 +58,7 @@ export async function LocationCard({
 					{tr("hours")}
 				</p>
 				<a
-					href={l.mapUrl}
+					href={l.mapUrl ?? undefined}
 					target="_blank"
 					rel="noopener noreferrer"
 					className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-2 text-sm font-semibold text-olive underline-offset-4 hover:underline">

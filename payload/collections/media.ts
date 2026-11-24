@@ -5,6 +5,7 @@ export const Media: CollectionConfig = {
   slug: "media",
   admin: { group: "Sistem", useAsTitle: "filename" },
   upload: true, // no imageSizes: next/image resizes
+  access: { read: () => true }, // public site loads /api/media/file/* (and next/image fetches it) without a login
   hooks: revalidate("media"),
   fields: [{ name: "alt", type: "text", localized: true, required: true }],
 };

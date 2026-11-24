@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { team, t, type Locale, type Specialist } from "@/lib/content";
+import { currentLocale, getTeam, type Locale } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PersonCard } from "@/components/person-card";
@@ -13,19 +13,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/echipa">
   return pageMetadata({ locale: (await params).locale as Locale, href: "/echipa", title: tr("title"), absolute: true, description: tr("description") });
 }
 
-// Groups derived from the (RO) role text, in display order; titles in messages Team.groups.
-const groups: { key: string; match: (role: string) => boolean }[] = [
-  { key: "adult", match: (r) => r.includes("psihiatrie") && !r.includes("pediatric") },
-  { key: "child", match: (r) => r.includes("pediatric") },
-  { key: "psy", match: (r) => r.startsWith("psiholog") || r.startsWith("psihoterapeut") },
-  { key: "speech", match: (r) => r.startsWith("logoped") },
-];
+// Groups by the `category` field, in display order; titles in messages Team.groups.
+const groups = ["adult", "child", "psy", "speech"] as const;
 
 export default async function TeamPage() {
-  const tr = await getTranslations("Team");
+  const [tr, team] = await Promise.all([getTranslations("Team"), currentLocale().then(getTeam)]);
   const byGroup = groups.map((g) => ({
-    title: tr(`groups.${g.key}`),
-    people: team.filter((p: Specialist) => g.match(t(p.role, "ro").toLowerCase())),
+    title: tr(`groups.${g}`),
+    people: team.filter((p) => p.category === g),
   }));
 
   return (

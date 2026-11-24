@@ -1,109 +1,169 @@
 import "server-only";
-import siteJson from "@/content/site.json";
-import locationsJson from "@/content/locations.json";
-import teamJson from "@/content/team.json";
-import servicesJson from "@/content/services.json";
-import pricesJson from "@/content/prices.json";
-import faqJson from "@/content/faq.json";
-import testsJson from "@/content/tests.json";
-import conditionsJson from "@/content/conditions.json";
-import legalJson from "@/content/legal.json";
 import { cacheTag } from "next/cache";
+import { getLocale } from "next-intl/server";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import type { Price as PayloadPrice } from "@/payload-types";
+import type {
+  Condition,
+  Faq,
+  Legal,
+  Location as PayloadLocation,
+  Media,
+  Price,
+  Service as PayloadService,
+  Site,
+  Team,
+  Test as PayloadTest,
+} from "@/payload-types";
 
 export type Locale = "ro" | "en" | "hu";
-// ponytail: en/hu optional until those locales are built; t() falls back to ro.
-export type Localized = { ro: string; en?: string; hu?: string };
+export type PriceCategory = Price["category"];
+export type { Condition, Faq, Legal, Media, Price, Site };
 
-export const t = (v: Localized, locale: Locale = "ro") => v[locale] ?? v.ro;
-
-export type Location = {
-  id: string;
-  name: Localized;
-  street: Localized;
-  city: string;
-  postalCode: string;
-  phone: string;
-  phoneDisplay: string;
-  mapUrl: string;
-  photo: string;
-  photoAlt: Localized;
+/** Relations come back populated (`depth`) with deleted/unresolved ones removed; media is `null` when missing. */
+type LocationText = "street" | "city" | "postalCode" | "phone" | "phoneDisplay" | "mapUrl";
+export type Location = Omit<PayloadLocation, "photo" | LocationText> & { photo: Media | null } & Record<LocationText, string>;
+export type Specialist = Omit<Team, "photo" | "locations"> & { photo: Media | null; locations: Location[] };
+export type Service = Omit<PayloadService, "image" | "prices" | "team"> & {
+  image: Media | null;
+  prices: Price[];
+  team: Specialist[];
 };
+export type Test = Omit<PayloadTest, "price"> & { price: Price | null };
 
-export type Specialist = {
-  slug: string;
-  name: string;
-  role: Localized;
-  locations: string[];
-  photo: string;
-  category: "adult" | "child" | "psy" | "speech";
-  oldUrls: { ro: string; en: string; hu: string };
-  bio: Localized;
-  specialties: Localized[];
-  languages: string[];
-};
-
-export type Service = {
-  slug: string;
-  title: Localized;
-  summary: Localized;
-  image: string;
-  imageAlt: Localized;
-  intro: Localized;
-  forWhom: Localized[];
-  steps: Localized[];
-  priceIds: string[];
-  team: string[];
-  /** Bookable online (booking page location step). */
-  online?: boolean;
-};
-
-export type PriceCategory = "psihiatrie" | "psihoterapie" | "psihologie" | "logopedie" | "acte";
-export type Price = { id: string; category: PriceCategory; name: Localized; price: number; cas?: boolean };
-export type Faq = { q: Localized; a: Localized };
-export type Test = {
-  slug: string;
-  name: string;
-  full: Localized;
-  purpose: Localized;
-  forWhom: Localized;
-  how: Localized;
-  by: Localized;
-  priceId: string;
-};
-export type Condition = { title: Localized; text: Localized };
-export type LegalDoc = {
-  slug: string;
-  title: Localized;
-  intro: Localized;
-  sections: { heading: Localized; body: Localized }[];
-};
-
-export const site = siteJson;
-/** Link targets only; labels come from messages `Nav.*` (keyed by the href without its slash). */
+/** Static UI link targets (not CMS data); labels come from messages `Nav.*` (keyed by the href without its slash). */
 export const navHrefs = ["/servicii", "/despre-noi", "/echipa", "/preturi", "/contact"] as const;
 export const legalHrefs = ["/politica-de-confidentialitate", "/politica-de-cookie", "/termeni-si-conditii"] as const;
-export const locations: Location[] = locationsJson;
-export const team = teamJson as Specialist[];
-export const services = servicesJson as Service[];
-export const prices = pricesJson as Price[];
-export const faq: Faq[] = faqJson;
-export const tests: Test[] = testsJson;
-export const conditions: Condition[] = conditionsJson;
-export const legal: LegalDoc[] = legalJson;
 
-export const priceOf = (id: string) => prices.find((p) => p.id === id)!;
-export const specialist = (slug: string) => team.find((p) => p.slug === slug);
-export const locationName = (id: string) => t(locations.find((l) => l.id === id)!.name);
+export const currentLocale = async () => (await getLocale()) as Locale;
 
+/** `media.url` is relative locally (`/api/media/file/...`) and absolute on Vercel Blob; JSON-LD/OG need absolute. */
+export const absUrl = (url: string, siteUrl: string) => (/^https?:\/\//.test(url) ? url : `${siteUrl}${url}`);
 
-/** Prices from Payload, `name` resolved to `locale` (ro fallback). Busted by the prices hooks. */
-export async function getPrices(locale: Locale): Promise<PayloadPrice[]> {
+const isObj = <T extends object>(v: unknown): v is T => typeof v === "object" && v !== null;
+const many = <T extends object>(a: readonly unknown[] | null | undefined): T[] => (a ?? []).filter((v): v is T => isObj(v));
+const media = (v: unknown): Media | null => (isObj<Media>(v) && v.url ? v : null);
+
+const toLocation = (l: PayloadLocation): Location => ({
+  ...l,
+  photo: media(l.photo),
+  street: l.street ?? "",
+  city: l.city ?? "",
+  postalCode: l.postalCode ?? "",
+  phone: l.phone ?? "",
+  phoneDisplay: l.phoneDisplay ?? "",
+  mapUrl: l.mapUrl ?? "",
+});
+const toSpecialist = (p: Team): Specialist => ({
+  ...p,
+  photo: media(p.photo),
+  locations: many<PayloadLocation>(p.locations).map(toLocation),
+});
+const toService = (s: PayloadService): Service => ({
+  ...s,
+  image: media(s.image),
+  prices: many<Price>(s.prices),
+  team: many<Team>(s.team).map(toSpecialist),
+});
+const toTest = (x: PayloadTest): Test => ({ ...x, price: isObj<Price>(x.price) ? x.price : null });
+
+// All reads: `locale` falls back to ro per field (Payload `fallback: true`). Tags match the collection slugs busted by
+// payload/hooks/revalidate.ts; relations add the tags of what they embed.
+
+export async function getSite(): Promise<Site> {
+  "use cache";
+  cacheTag("site");
+  const payload = await getPayload({ config });
+  return payload.findGlobal({ slug: "site" });
+}
+
+export async function getLocations(locale: Locale): Promise<Location[]> {
+  "use cache";
+  cacheTag("locations", "media");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "locations", locale, depth: 1, sort: "id", limit: 0, pagination: false });
+  return docs.map(toLocation);
+}
+
+export async function getTeam(locale: Locale): Promise<Specialist[]> {
+  "use cache";
+  cacheTag("team", "locations", "media");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "team", locale, depth: 1, sort: "_order", limit: 0, pagination: false });
+  return docs.map(toSpecialist);
+}
+
+export async function getSpecialist(slug: string, locale: Locale): Promise<Specialist | null> {
+  "use cache";
+  cacheTag("team", "locations", "media");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "team", locale, depth: 1, where: { slug: { equals: slug } }, limit: 1, pagination: false });
+  return docs[0] ? toSpecialist(docs[0]) : null;
+}
+
+export async function getServices(locale: Locale): Promise<Service[]> {
+  "use cache";
+  cacheTag("services", "prices", "team", "locations", "media");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "services", locale, depth: 2, sort: "_order", limit: 0, pagination: false });
+  return docs.map(toService);
+}
+
+export async function getService(slug: string, locale: Locale): Promise<Service | null> {
+  "use cache";
+  cacheTag("services", "prices", "team", "locations", "media");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "services", locale, depth: 2, where: { slug: { equals: slug } }, limit: 1, pagination: false });
+  return docs[0] ? toService(docs[0]) : null;
+}
+
+export async function getPrices(locale: Locale): Promise<Price[]> {
   "use cache";
   cacheTag("prices");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "prices", locale, sort: "_order", limit: 0, pagination: false });
   return docs;
+}
+
+/** Picks prices by `key`, in the given order; keys that no longer exist are skipped. */
+export const pricesByKey = (prices: Price[], keys: string[]) => keys.flatMap((k) => prices.filter((p) => p.key === k));
+
+export async function getFaq(locale: Locale): Promise<Faq[]> {
+  "use cache";
+  cacheTag("faq");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "faq", locale, sort: "_order", limit: 0, pagination: false });
+  return docs;
+}
+
+export async function getTests(locale: Locale): Promise<Test[]> {
+  "use cache";
+  cacheTag("tests", "prices");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "tests", locale, depth: 1, sort: "id", limit: 0, pagination: false });
+  return docs.map(toTest);
+}
+
+export async function getConditions(locale: Locale): Promise<Condition[]> {
+  "use cache";
+  cacheTag("conditions");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "conditions", locale, sort: "_order", limit: 0, pagination: false });
+  return docs;
+}
+
+export async function getLegal(slug: string, locale: Locale): Promise<Legal | null> {
+  "use cache";
+  cacheTag("legal");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "legal", locale, where: { slug: { equals: slug } }, limit: 1, pagination: false });
+  return docs[0] ?? null;
+}
+
+export async function getSlugs(collection: "team" | "services"): Promise<string[]> {
+  "use cache";
+  cacheTag(collection);
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection, depth: 0, select: { slug: true }, sort: "_order", limit: 0, pagination: false });
+  return docs.map((d) => d.slug);
 }

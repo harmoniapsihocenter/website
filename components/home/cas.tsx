@@ -6,12 +6,13 @@ import {
 	Phone,
 	Stethoscope,
 } from "@phosphor-icons/react/ssr";
-import { locations, prices, t } from "@/lib/content";
+import { currentLocale, getLocations, getPrices } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../ui";
 import { MarkBackdrop } from "./mark-backdrop";
 
 export async function Cas() {
-	const tr = await getTranslations("Home.Cas");
+	const locale = await currentLocale();
+	const [tr, locations, prices] = await Promise.all([getTranslations("Home.Cas"), getLocations(locale), getPrices(locale)]);
 	const documents = [
 		{ Icon: FileText, text: tr("docReferral") },
 		{ Icon: IdentificationCard, text: tr("docId") },
@@ -32,13 +33,13 @@ export async function Cas() {
 			<div className="mt-4 flex flex-wrap gap-2">
 				{locations.map((l) => (
 					<a
-						key={l.id}
+						key={l.key}
 						href={`tel:${l.phone}`}
 						className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-white px-4 text-sm font-semibold whitespace-nowrap text-olive-900 shadow-soft transition-colors hover:bg-lime-100">
 						<Phone size={16} aria-hidden />
 						<span className="tabular-nums">{l.phoneDisplay}</span>
 						<span className="font-normal text-ink-soft max-sm:sr-only">
-							{t(l.name)}
+							{l.name}
 						</span>
 					</a>
 				))}
@@ -105,7 +106,7 @@ export async function Cas() {
 									<div
 										key={p.id}
 										className="flex items-center justify-between gap-4 py-3.5">
-										<dt className="text-sm leading-snug">{t(p.name)}</dt>
+										<dt className="text-sm leading-snug">{p.name}</dt>
 										<dd className="shrink-0 text-right">
 											<span className="block text-sm font-semibold text-olive">
 												{tr("free")}

@@ -1,12 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { team } from "@/lib/content";
+import { currentLocale, getTeam } from "@/lib/content";
 import { PersonCard } from "../person-card";
 import { ButtonLink, Eyebrow } from "../ui";
 import { Rail } from "./rail";
 
 export async function Team() {
-  const t = await getTranslations("Home.Team");
+  const [t, team] = await Promise.all([getTranslations("Home.Team"), currentLocale().then(getTeam)]);
   return (
     <section className="relative isolate overflow-hidden pt-20 pb-15 lg:pt-28 lg:pb-21">
       <Image

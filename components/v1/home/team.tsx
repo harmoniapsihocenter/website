@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { team } from "@/lib/content";
+import { getTeam } from "@/lib/content";
 import { PersonCard } from "../../person-card";
 import { ButtonLink, Eyebrow } from "../../ui";
 import { Rail } from "./rail";
 
-export function Team() {
+export async function Team() {
+  const team = await getTeam("ro");
   return (
     <section className="relative isolate overflow-hidden py-20 lg:py-28">
       <Image

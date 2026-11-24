@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { EnvelopeSimple, FacebookLogo, InstagramLogo, TiktokLogo } from "@phosphor-icons/react/ssr";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
-import { locations, site, type Locale } from "@/lib/content";
+import { getLocations, getSite, type Locale } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
@@ -17,14 +17,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contact"
   return pageMetadata({ locale: (await params).locale as Locale, href: "/contact", title: tr("title"), absolute: true, description: tr("description") });
 }
 
-const socials = [
-  { href: site.socials.facebook, label: "Facebook", Icon: FacebookLogo },
-  { href: site.socials.instagram, label: "Instagram", Icon: InstagramLogo },
-  { href: site.socials.tiktok, label: "TikTok", Icon: TiktokLogo },
-];
-
-export default async function ContactPage() {
-  const tr = await getTranslations("Contact");
+export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {
+  const [tr, site, locations] = await Promise.all([
+    getTranslations("Contact"),
+    getSite(),
+    getLocations((await params).locale as Locale),
+  ]);
+  const socials = [
+    { href: site.socials?.facebook, label: "Facebook", Icon: FacebookLogo },
+    { href: site.socials?.instagram, label: "Instagram", Icon: InstagramLogo },
+    { href: site.socials?.tiktok, label: "TikTok", Icon: TiktokLogo },
+  ].filter((s): s is typeof s & { href: string } => !!s.href);
   return (
     <>
       <PageHero
@@ -41,7 +44,7 @@ export default async function ContactPage() {
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {locations.map((l, i) => (
-            <LocationCard key={l.id} l={l} preload={i === 0} />
+            <LocationCard key={l.key} l={l} preload={i === 0} />
           ))}
         </div>
       </section>

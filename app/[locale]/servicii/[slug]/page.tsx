@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
-import { priceOf, services, specialist, t, type Locale } from "@/lib/content";
+import { absUrl, getService, getServices, getSite, getSlugs, type Locale } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PriceList } from "@/components/price-list";
@@ -12,42 +12,47 @@ import { CtaSection } from "@/components/cta-band";
 import { ButtonLink, TextLink } from "@/components/ui";
 import { PageMotion } from "@/components/motion";
 
-export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+export async function generateStaticParams() {
+  return (await getSlugs("services")).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/servicii/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const service = services.find((x) => x.slug === slug);
+  const { slug, locale } = await params;
+  const service = await getService(slug, locale as Locale);
   if (!service) return {};
-  const tr = await getTranslations("Service");
+  const [tr, site] = await Promise.all([getTranslations("Service"), getSite()]);
   return pageMetadata({
-    locale: (await params).locale as Locale,
+    locale: locale as Locale,
     href: { pathname: "/servicii/[slug]", params: { slug } },
-    title: tr("metaTitle", { name: t(service.title) }),
-    description: t(service.summary),
-    image: { url: service.image, width: 1272, height: 848 },
+    title: tr("metaTitle", { name: service.title }),
+    description: service.summary ?? "",
+    image: service.image?.url ? { url: absUrl(service.image.url, site.url), width: service.image.width ?? 1272, height: service.image.height ?? 848 } : undefined,
   });
 }
 
 export default async function ServicePage({ params }: PageProps<"/[locale]/servicii/[slug]">) {
-  const { slug } = await params;
-  const s = services.find((x) => x.slug === slug);
+  const { slug, locale } = await params;
+  const [s, all, tr, tc, tn] = await Promise.all([
+    getService(slug, locale as Locale),
+    getServices(locale as Locale),
+    getTranslations("Service"),
+    getTranslations("Common"),
+    getTranslations("Nav"),
+  ]);
   if (!s) notFound();
 
-  const items = s.priceIds.map(priceOf);
-  const people = s.team.map(specialist).filter((p) => p !== undefined);
-  const others = services.filter((x) => x.slug !== s.slug);
-  const [tr, tc, tn] = await Promise.all([getTranslations("Service"), getTranslations("Common"), getTranslations("Nav")]);
+  const items = s.prices;
+  const people = s.team;
+  const others = all.filter((x) => x.slug !== s.slug);
 
   return (
     <>
       <PageHero
-        title={t(s.title)}
-        lede={t(s.intro)}
+        title={s.title}
+        lede={s.intro ?? undefined}
         crumbs={[{ href: "/servicii", label: tn("servicii") }]}
-        image={s.image}
-        imageAlt={t(s.imageAlt)}
+        image={s.image?.url ?? undefined}
+        imageAlt={s.image?.alt}
         imageTransition={`service-${s.slug}`}
       >
         <ButtonLink href={{ pathname: "/programare", query: { serviciu: s.slug } }}>{tc("book")}</ButtonLink>
@@ -60,10 +65,10 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
         <div data-reveal>
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("forWhom")}</h2>
           <ul className="mt-8 border-t border-ink/80">
-            {s.forWhom.map((f) => (
-              <li key={t(f)} className="flex gap-4 border-b border-ink/15 py-4 text-base">
+            {(s.forWhom ?? []).map((f) => (
+              <li key={f.id} className="flex gap-4 border-b border-ink/15 py-4 text-base">
                 <Check size={20} weight="bold" className="mt-0.5 shrink-0 text-olive" aria-hidden />
-                {t(f)}
+                {f.text}
               </li>
             ))}
           </ul>
@@ -71,12 +76,12 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
         <div data-reveal>
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("steps")}</h2>
           <ol className="mt-8 space-y-px bg-ink/15">
-            {s.steps.map((step, i) => (
-              <li key={t(step)} className="flex gap-5 bg-paper py-5">
+            {(s.steps ?? []).map((step, i) => (
+              <li key={step.id} className="flex gap-5 bg-paper py-5">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-olive text-sm font-semibold text-white tabular-nums">
                   {i + 1}
                 </span>
-                <p className="pt-2 text-base leading-relaxed">{t(step)}</p>
+                <p className="pt-2 text-base leading-relaxed">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -106,7 +111,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       {people.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            {tr("specialists", { name: t(s.title).toLowerCase() })}
+            {tr("specialists", { name: s.title.toLowerCase() })}
           </h2>
           <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
             {people.map((p) => (
@@ -124,7 +129,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           {others.map((o) => (
             <li key={o.slug} className="border-b border-ink/15">
               <Link href={{ pathname: "/servicii/[slug]", params: { slug: o.slug } }} className="group flex min-h-14 items-center justify-between gap-4 py-3 font-semibold hover:text-olive">
-                {t(o.title)}
+                {o.title}
                 <ArrowUpRight size={18} aria-hidden className="text-olive transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </li>

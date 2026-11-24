@@ -3,13 +3,13 @@ import { Phone } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
-import { locations, navHrefs, t } from "@/lib/content";
+import { currentLocale, getLocations, navHrefs } from "@/lib/content";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ButtonLink } from "./ui";
 
 export async function Header() {
-  const [tr, tn] = await Promise.all([getTranslations("Common"), getTranslations("Nav")]);
+  const [tr, tn, locations] = await Promise.all([getTranslations("Common"), getTranslations("Nav"), currentLocale().then(getLocations)]);
   const nav = navHrefs.map((h) => ({ href: h as StaticPathname, label: tn(h.slice(1)) }));
   const main = locations[0];
 
@@ -56,7 +56,7 @@ export async function Header() {
           <MobileMenu
             nav={nav}
             labels={{ home: tr("home"), homeAria: tr("homeAria"), book: tr("book") }}
-            phones={locations.map((l) => ({ href: `tel:${l.phone}`, label: l.phoneDisplay, place: t(l.name) }))}
+            phones={locations.map((l) => ({ href: `tel:${l.phone}`, label: l.phoneDisplay, place: l.name }))}
           />
         </div>
       </div>

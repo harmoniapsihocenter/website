@@ -1,9 +1,10 @@
-import { locations } from "@/lib/content";
+import { getLocations } from "@/lib/content";
 import { CtaBand } from "../../cta-band";
 import { LocationCard } from "../../location-card";
 import { Eyebrow } from "../../ui";
 
-export function Locations() {
+export async function Locations() {
+  const locations = await getLocations("ro");
   return (
     <section id="cabinete" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
       <div data-reveal className="max-w-2xl">
@@ -15,7 +16,7 @@ export function Locations() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {locations.map((l) => (
-          <LocationCard key={l.id} l={l} />
+          <LocationCard key={l.key} l={l} />
         ))}
       </div>
 

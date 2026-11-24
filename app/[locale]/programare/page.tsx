@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Clock, Phone } from "@phosphor-icons/react/ssr";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
-import { locations, services, t, team, type Locale } from "@/lib/content";
+import { currentLocale, getLocations, getServices, getTeam, type Locale, type Location, type Service, type Specialist } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
@@ -15,22 +15,31 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/programa
   return pageMetadata({ locale: (await params).locale as Locale, href: "/programare", title: tr("metaTitle"), description: tr("metaDescription") });
 }
 
-const teamOf = (...slugs: string[]) => services.filter((s) => slugs.includes(s.slug)).flatMap((s) => s.team);
-
-// Service options + who offers each (from services.json `team`). CES/CAS reuse the matching service teams.
-const flowData = (ces: string, cas: string) => ({
+// Service options + who offers each (the service's `team` relation). CES/CAS reuse the matching service teams.
+// Plain serializable props for the client booking flow.
+const flowData = (services: Service[], team: Specialist[], locations: Location[], ces: string, cas: string) => {
+  const teamOf = (...slugs: string[]) => services.filter((s) => slugs.includes(s.slug)).flatMap((s) => s.team.map((p) => p.slug));
+  return {
   services: [
-    ...services.map((s) => ({ value: s.slug, label: t(s.title), team: s.team, online: !!s.online })),
+    ...services.map((s) => ({ value: s.slug, label: s.title, team: s.team.map((p) => p.slug), online: !!s.online })),
     { value: "ces", label: ces, team: teamOf("psihologie-clinica", "psihiatrie-pediatrica", "logopedie"), online: false },
     { value: "cas", label: cas, team: teamOf("psihiatrie-adulti", "psihiatrie-pediatrica"), online: false },
   ].map((o) => ({ ...o, team: [...new Set(o.team)] })),
-  people: team.map((p) => ({ slug: p.slug, name: p.name, role: t(p.role), photo: p.photo, locations: p.locations })),
-  places: locations.map((l) => ({ id: l.id, name: t(l.name), street: t(l.street) })),
-});
+  people: team.map((p) => ({ slug: p.slug, name: p.name, role: p.role, photo: p.photo?.url ?? null, locations: p.locations.map((l) => l.key) })),
+  places: locations.map((l) => ({ id: l.key, name: l.name, street: l.street ?? "" })),
+  };
+};
 
 export default async function BookingPage() {
-  const [tr, tc] = await Promise.all([getTranslations("BookingPage"), getTranslations("Common")]);
-  const flow = flowData(tr("optionCes"), tr("optionCas"));
+  const locale = await currentLocale();
+  const [tr, tc, services, team, locations] = await Promise.all([
+    getTranslations("BookingPage"),
+    getTranslations("Common"),
+    getServices(locale),
+    getTeam(locale),
+    getLocations(locale),
+  ]);
+  const flow = flowData(services, team, locations, tr("optionCes"), tr("optionCas"));
   const next = tr.raw("next") as string[];
   return (
     <>
@@ -67,10 +76,10 @@ export default async function BookingPage() {
               <h2 className="text-sm font-semibold">{tr("phoneTitle")}</h2>
               <ul className="mt-3 space-y-1">
                 {locations.map((l) => (
-                  <li key={l.id}>
+                  <li key={l.key}>
                     <a href={`tel:${l.phone}`} className="flex min-h-11 items-center gap-3 font-semibold hover:text-lime">
                       <Phone size={18} aria-hidden /> {l.phoneDisplay}
-                      <span className="text-xs font-normal text-white/70">{t(l.name)}</span>
+                      <span className="text-xs font-normal text-white/70">{l.name}</span>
                     </a>
                   </li>
                 ))}

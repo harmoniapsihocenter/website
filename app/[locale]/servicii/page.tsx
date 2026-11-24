@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { ViewTransition } from "react";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
-import { conditions, services, t, type Locale } from "@/lib/content";
+import { currentLocale, getConditions, getServices, type Locale } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { CtaSection } from "@/components/cta-band";
@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/servicii
 const extraHrefs = ["/teste", "/ces", "/cas"] as const;
 
 export default async function ServicesPage() {
-  const [tr, tc] = await Promise.all([getTranslations("Services"), getTranslations("Common")]);
+  const locale = await currentLocale();
+  const [tr, tc, services, conditions] = await Promise.all([getTranslations("Services"), getTranslations("Common"), getServices(locale), getConditions(locale)]);
   const extras = (tr.raw("extras") as { title: string; text: string }[]).map((e, i) => ({ ...e, href: extraHrefs[i] }));
   return (
     <>
@@ -47,14 +48,18 @@ export default async function ServicesPage() {
               {/* Same name as the PageHero photo on /servicii/[slug]: the photo morphs into the hero on click. */}
               <ViewTransition name={`service-${s.slug}`} share="morph" default="none">
                 <div className="overflow-hidden rounded-3xl">
-                  <Image
-                    src={s.image}
-                    alt={t(s.imageAlt)}
-                    width={1272}
-                    height={848}
-                    sizes="(min-width: 1024px) 700px, 100vw"
-                    className="aspect-[3/2] w-full object-cover transition duration-700 ease-soft group-hover:scale-[1.03]"
-                  />
+                  {s.image?.url ? (
+                    <Image
+                      src={s.image.url}
+                      alt={s.image.alt}
+                      width={s.image.width ?? 1272}
+                      height={s.image.height ?? 848}
+                      sizes="(min-width: 1024px) 700px, 100vw"
+                      className="aspect-[3/2] w-full object-cover transition duration-700 ease-soft group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="aspect-[3/2] w-full bg-lime-100" />
+                  )}
                 </div>
               </ViewTransition>
               <span className="absolute top-4 right-4 grid size-12 place-items-center rounded-full bg-paper text-olive-900 transition-colors group-hover:bg-lime">
@@ -62,13 +67,13 @@ export default async function ServicesPage() {
               </span>
             </Link>
             <div data-reveal className="lg:col-span-5">
-              <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t(s.title)}</h2>
-              <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">{t(s.intro)}</p>
+              <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{s.title}</h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">{s.intro}</p>
               <ul className="mt-6 border-t border-ink/15">
-                {s.forWhom.slice(0, 3).map((f) => (
-                  <li key={t(f)} className="flex gap-3 border-b border-ink/15 py-3 text-sm">
+                {(s.forWhom ?? []).slice(0, 3).map((f) => (
+                  <li key={f.id} className="flex gap-3 border-b border-ink/15 py-3 text-sm">
                     <Check size={18} weight="bold" className="mt-0.5 shrink-0 text-olive" aria-hidden />
-                    {t(f)}
+                    {f.text}
                   </li>
                 ))}
               </ul>
@@ -78,7 +83,7 @@ export default async function ServicesPage() {
                   href={{ pathname: "/servicii/[slug]", params: { slug: s.slug } }}
                   className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
                 >
-                  {tr("more")}<span className="sr-only"> {tr("moreSr", { name: t(s.title).toLowerCase() })}</span>
+                  {tr("more")}<span className="sr-only"> {tr("moreSr", { name: s.title.toLowerCase() })}</span>
                   <ArrowRight size={14} weight="bold" aria-hidden className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
@@ -123,14 +128,14 @@ export default async function ServicesPage() {
         </div>
         <div className="border-t border-ink/80 lg:col-span-8">
           {conditions.map((c) => (
-            <details key={t(c.title)} data-reveal className="group border-b border-ink/15">
+            <details key={c.id} data-reveal className="group border-b border-ink/15">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold">
-                {t(c.title)}
+                {c.title}
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime-100 text-olive-900 transition duration-300 group-open:rotate-45 group-open:bg-olive group-open:text-white">
                   <Plus size={16} weight="bold" aria-hidden />
                 </span>
               </summary>
-              <p className="max-w-2xl pb-6 text-base leading-relaxed text-ink-soft">{t(c.text)}</p>
+              <p className="max-w-2xl pb-6 text-base leading-relaxed text-ink-soft">{c.text}</p>
             </details>
           ))}
         </div>

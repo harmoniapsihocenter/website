@@ -1,13 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { CalendarCheck, MapPin, UsersThree } from "@phosphor-icons/react/ssr";
-import { locations, team } from "@/lib/content";
+import { currentLocale, getLocations, getTeam } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../ui";
 
 // Dark olive band (same as the values band on /despre-noi): statement + facts beside the founders' portrait with a
 // floating caption card.
 export async function About() {
-  const t = await getTranslations("Home.About");
+  const locale = await currentLocale();
+  const [t, team, locations] = await Promise.all([getTranslations("Home.About"), getTeam(locale), getLocations(locale)]);
   const facts = [
     { Icon: CalendarCheck, value: 2021, label: t("factYear") },
     { Icon: UsersThree, value: team.length, label: t("factTeam") },

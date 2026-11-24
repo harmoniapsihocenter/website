@@ -5,7 +5,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { A11yWidget } from "@/components/a11y-widget";
 import { a11yInitScript } from "@/lib/a11y";
-import { site } from "@/lib/content";
+import { getSite } from "@/lib/content";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
@@ -25,7 +25,7 @@ const gelasio = Gelasio({ variable: "--font-gelasio", subsets: ["latin-ext"] });
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Meta.Home");
+  const [t, site] = await Promise.all([getTranslations("Meta.Home"), getSite()]);
   return {
     metadataBase: new URL(site.url),
     title: { default: t("title"), template: "%s | Harmonia Psihocenter" },

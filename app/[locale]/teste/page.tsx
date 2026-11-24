@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { priceOf, t, tests, type Locale } from "@/lib/content";
+import { currentLocale, getTests, type Locale } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { CtaSection } from "@/components/cta-band";
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/teste">)
 }
 
 export default async function TestsPage() {
-  const [tr, tc, tn] = await Promise.all([getTranslations("Tests"), getTranslations("Common"), getTranslations("Nav")]);
+  const [tr, tc, tn, tests] = await Promise.all([getTranslations("Tests"), getTranslations("Common"), getTranslations("Nav"), currentLocale().then(getTests)]);
   return (
     <>
       <PageHero
@@ -26,21 +26,22 @@ export default async function TestsPage() {
 
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
         {tests.map((x) => {
-          const price = priceOf(x.priceId);
           const rows = [
-            { label: tr("purpose"), value: t(x.purpose) },
-            { label: tr("forWhom"), value: t(x.forWhom) },
-            { label: tr("how"), value: t(x.how) },
-            { label: tr("by"), value: t(x.by) },
+            { label: tr("purpose"), value: x.purpose },
+            { label: tr("forWhom"), value: x.forWhom },
+            { label: tr("how"), value: x.how },
+            { label: tr("by"), value: x.by },
           ];
           return (
             <article key={x.slug} id={x.slug} className="grid scroll-mt-24 gap-8 border-t border-ink/80 py-12 lg:grid-cols-12 lg:gap-16 lg:py-16">
               <div data-reveal className="lg:col-span-4">
                 <h2 className="text-4xl font-semibold tracking-tight text-olive sm:text-5xl">{x.name}</h2>
-                <p className="mt-3 text-lg font-medium text-balance">{t(x.full)}</p>
-                <p className="mt-6 text-sm text-ink-soft">
-                  {tr.rich("from", { price: price.price, b: (c) => <span className="text-2xl font-semibold text-ink tabular-nums">{c}</span> })}
-                </p>
+                <p className="mt-3 text-lg font-medium text-balance">{x.full}</p>
+                {x.price && (
+                  <p className="mt-6 text-sm text-ink-soft">
+                    {tr.rich("from", { price: x.price.price, b: (c) => <span className="text-2xl font-semibold text-ink tabular-nums">{c}</span> })}
+                  </p>
+                )}
                 <div className="mt-6">
                   <ButtonLink href="/programare">{tc("book")}</ButtonLink>
                 </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Check } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
-import { priceOf, type Locale } from "@/lib/content";
+import { currentLocale, getPrices, pricesByKey, type Locale } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PriceList } from "@/components/price-list";
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/ces">): 
 }
 
 export default async function CesPage() {
-  const [tr, tc, tn] = await Promise.all([getTranslations("Ces"), getTranslations("Common"), getTranslations("Nav")]);
+  const [tr, tc, tn, prices] = await Promise.all([getTranslations("Ces"), getTranslations("Common"), getTranslations("Nav"), currentLocale().then(getPrices)]);
   const evaluations = tr.raw("evaluations") as { title: string; text: string }[];
   const documents = tr.raw("documents") as string[];
   const steps = tr.raw("steps") as string[];
@@ -98,7 +98,7 @@ export default async function CesPage() {
           </div>
         </div>
         <div className="lg:col-span-8">
-          <PriceList items={["examen-psihologic", "consult-psihiatric", "logopedie", "certificat-a5", "referat-medical"].map(priceOf)} />
+          <PriceList items={pricesByKey(prices, ["examen-psihologic", "consult-psihiatric", "logopedie", "certificat-a5", "referat-medical"])} />
         </div>
       </section>
 

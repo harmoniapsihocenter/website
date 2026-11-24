@@ -3,16 +3,20 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
 import { EnvelopeSimple, FacebookLogo, InstagramLogo, Phone, TiktokLogo } from "@phosphor-icons/react/ssr";
-import { legalHrefs, locations, navHrefs, site, t } from "@/lib/content";
-
-const socials = [
-  { href: site.socials.facebook, label: "Facebook", Icon: FacebookLogo },
-  { href: site.socials.instagram, label: "Instagram", Icon: InstagramLogo },
-  { href: site.socials.tiktok, label: "TikTok", Icon: TiktokLogo },
-];
+import { currentLocale, getLocations, getSite, legalHrefs, navHrefs } from "@/lib/content";
 
 export async function Footer() {
-  const [tf, tn] = await Promise.all([getTranslations("Footer"), getTranslations("Nav")]);
+  const [tf, tn, site, locations] = await Promise.all([
+    getTranslations("Footer"),
+    getTranslations("Nav"),
+    getSite(),
+    currentLocale().then(getLocations),
+  ]);
+  const socials = [
+    { href: site.socials?.facebook, label: "Facebook", Icon: FacebookLogo },
+    { href: site.socials?.instagram, label: "Instagram", Icon: InstagramLogo },
+    { href: site.socials?.tiktok, label: "TikTok", Icon: TiktokLogo },
+  ].filter((s): s is typeof s & { href: string } => !!s.href);
   return (
     <footer className="relative isolate mt-16 overflow-hidden bg-olive-900 text-white/80 lg:mt-24">
       <Image
@@ -71,10 +75,10 @@ export async function Footer() {
         </nav>
 
         {locations.map((l) => (
-          <address key={l.id} className="not-italic">
-            <h2 className="text-sm font-semibold text-white">{t(l.name)}</h2>
+          <address key={l.key} className="not-italic">
+            <h2 className="text-sm font-semibold text-white">{l.name}</h2>
             <p className="mt-4 text-sm leading-relaxed">
-              {t(l.street)}
+              {l.street}
               <br />
               {l.city}
             </p>

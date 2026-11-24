@@ -10,7 +10,7 @@ import { Locations } from "@/components/home/locations";
 import { PageMotion } from "@/components/motion";
 import { Loader } from "@/components/loader";
 import { getTranslations } from "next-intl/server";
-import { faq, locations, site, t, type Locale } from "@/lib/content";
+import { absUrl, getFaq, getLocations, getSite, type Faq as FaqDoc, type Locale, type Location, type Site } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
 // Title/description ported from the old index.html, en/index-en.html, hu/index-hu.html.
@@ -28,36 +28,36 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 
 const inLanguage: Record<Locale, string> = { ro: "ro-RO", en: "en", hu: "hu-HU" };
 
-const jsonLd = (locale: Locale) => ({
+const jsonLd = (locale: Locale, site: Site, locations: Location[], faq: FaqDoc[]) => ({
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, inLanguage: inLanguage[locale] },
     ...locations.map((l, i) => ({
       "@type": "MedicalClinic",
-      "@id": `${site.url}/#${l.id}`,
-      name: i === 0 ? site.name : `${site.name} - ${t(l.name)}`,
+      "@id": `${site.url}/#${l.key}`,
+      name: i === 0 ? site.name : `${site.name} - ${l.name}`,
       url: site.url,
-      image: `${site.url}${l.photo}`,
+      ...(l.photo?.url && { image: absUrl(l.photo.url, site.url) }),
       logo: `${site.url}/brand/logo.svg`,
       telephone: l.phone,
       email: site.email,
       medicalSpecialty: ["Psychiatric", "Pediatric"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: t(l.street),
+        streetAddress: l.street,
         addressLocality: l.city,
         addressRegion: "CJ",
         addressCountry: "RO",
         ...(l.postalCode && { postalCode: l.postalCode }),
       },
-      ...(i === 0 ? { sameAs: Object.values(site.socials) } : { parentOrganization: { "@id": `${site.url}/#${locations[0].id}` } }),
+      ...(i === 0 ? { sameAs: Object.values(site.socials ?? {}).filter(Boolean) } : { parentOrganization: { "@id": `${site.url}/#${locations[0].key}` } }),
     })),
     {
       "@type": "FAQPage",
       mainEntity: faq.map((f) => ({
         "@type": "Question",
-        name: t(f.q),
-        acceptedAnswer: { "@type": "Answer", text: t(f.a) },
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     },
   ],
@@ -65,11 +65,12 @@ const jsonLd = (locale: Locale) => ({
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
+  const [site, locations, faq] = await Promise.all([getSite(), getLocations(locale), getFaq(locale)]);
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale)).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale, site, locations, faq)).replace(/</g, "\\u003c") }}
       />
       <Loader />
       <Hero />

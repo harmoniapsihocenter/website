@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FileText, IdentificationCard, Phone, Stethoscope } from "@phosphor-icons/react/ssr";
-import { locations, prices, t } from "@/lib/content";
+import { getLocations, getPrices, type Location } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../../ui";
 
 const documents = [
@@ -9,7 +9,7 @@ const documents = [
   { Icon: IdentificationCard, text: "Card de sănătate" },
 ];
 
-const steps = [
+const steps = (locations: Location[]) => [
   {
     Icon: FileText,
     title: "Bilet de trimitere",
@@ -23,13 +23,13 @@ const steps = [
       <div className="mt-4 flex flex-wrap gap-2">
         {locations.map((l) => (
           <a
-            key={l.id}
+            key={l.key}
             href={`tel:${l.phone}`}
             className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-white px-4 text-sm font-semibold whitespace-nowrap text-olive-900 shadow-soft transition-colors hover:bg-lime-100"
           >
             <Phone size={16} aria-hidden />
             <span className="tabular-nums">{l.phoneDisplay}</span>
-            <span className="font-normal text-ink-soft max-sm:sr-only">{t(l.name)}</span>
+            <span className="font-normal text-ink-soft max-sm:sr-only">{l.name}</span>
           </a>
         ))}
       </div>
@@ -53,7 +53,9 @@ const steps = [
 ];
 
 // Light panel: CNAS card with what's covered on the left, vertical step timeline on the right.
-export function Cas() {
+export async function Cas() {
+  const [locations, prices] = await Promise.all([getLocations("ro"), getPrices("ro")]);
+  const list = steps(locations);
   return (
     <section id="cas" aria-labelledby="cas-title" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
       <div className="grid gap-14 rounded-3xl bg-lime-50 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-14 lg:py-20">
@@ -83,7 +85,7 @@ export function Cas() {
                 .filter((p) => p.cas)
                 .map((p) => (
                   <div key={p.id} className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="text-sm leading-snug">{t(p.name)}</dt>
+                    <dt className="text-sm leading-snug">{p.name}</dt>
                     <dd className="shrink-0 text-right">
                       <span className="block text-sm font-semibold text-olive">Gratuit</span>
                       <span className="block text-xs text-ink-soft">{p.price} lei fără bilet</span>
@@ -96,9 +98,9 @@ export function Cas() {
 
         <div className="lg:col-span-7 lg:pt-1">
           <ol>
-            {steps.map(({ Icon, title, text, extra }, i) => (
+            {list.map(({ Icon, title, text, extra }, i) => (
               <li key={title} data-reveal className="relative flex gap-5 pb-10 last:pb-0 sm:gap-6">
-                {i < steps.length - 1 && (
+                {i < list.length - 1 && (
                   <span data-cas-line="y" aria-hidden className="absolute top-14 bottom-2 left-6 w-px origin-top bg-olive/35" />
                 )}
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-olive text-white">

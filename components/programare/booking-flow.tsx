@@ -10,7 +10,7 @@ import { Consent, Field, SubmitButton, TextArea } from "@/components/form";
 import { ThankYou } from "@/components/thank-you";
 
 export type ServiceOption = { value: string; label: string; team: string[]; online: boolean };
-export type Person = { slug: string; name: string; role: string; photo: string; locations: string[] };
+export type Person = { slug: string; name: string; role: string; photo: string | null; locations: string[] };
 export type Place = { id: string; name: string; street: string };
 type Data = { services: ServiceOption[]; people: Person[]; places: Place[] };
 
@@ -264,7 +264,11 @@ export function BookingFlow({
                       .map((p) => (
                         <li key={p.slug}>
                           <button type="button" aria-pressed={s.specialist === p.slug} onClick={() => choose({ specialist: p.slug })} className={`${tile} h-full gap-3 p-2 pr-3`}>
-                            <Image src={p.photo} alt="" width={800} height={1000} sizes="56px" className="aspect-[4/5] w-14 shrink-0 rounded-xl object-cover" />
+                            {p.photo ? (
+                              <Image src={p.photo} alt="" width={800} height={1000} sizes="56px" className="aspect-[4/5] w-14 shrink-0 rounded-xl object-cover" />
+                            ) : (
+                              <span className="aspect-[4/5] w-14 shrink-0 rounded-xl bg-lime-100" />
+                            )}
                             <span className="min-w-0">
                               <span className="block text-sm leading-snug font-semibold">{p.name}</span>
                               <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{p.role}</span>

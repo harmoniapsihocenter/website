@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { FileText, IdentificationCard, Phone, Stethoscope } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
-import { faq, locations, prices, t, type Locale } from "@/lib/content";
+import { currentLocale, getFaq, getLocations, getPrices, type Locale } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PriceList } from "@/components/price-list";
@@ -18,7 +18,14 @@ const stepIcons = [FileText, Phone, Stethoscope];
 const documentIcons = [FileText, IdentificationCard, Stethoscope];
 
 export default async function CasPage() {
-  const [tr, tn] = await Promise.all([getTranslations("CasPage"), getTranslations("Nav")]);
+  const locale = await currentLocale();
+  const [tr, tn, locations, faq, prices] = await Promise.all([
+    getTranslations("CasPage"),
+    getTranslations("Nav"),
+    getLocations(locale),
+    getFaq(locale),
+    getPrices(locale),
+  ]);
   const steps = (tr.raw("steps") as string[]).map((text, i) => ({ text, Icon: stepIcons[i] }));
   const documents = (tr.raw("documents") as string[]).map((text, i) => ({ text, Icon: documentIcons[i] }));
   return (
@@ -47,9 +54,9 @@ export default async function CasPage() {
           </ol>
           <div data-reveal className="mt-14 grid gap-px bg-white/20 sm:grid-cols-2">
             {locations.map((l) => (
-              <a key={l.id} href={`tel:${l.phone}`} className="group flex items-center justify-between gap-4 bg-olive py-5 sm:px-6 sm:first:pl-0">
+              <a key={l.key} href={`tel:${l.phone}`} className="group flex items-center justify-between gap-4 bg-olive py-5 sm:px-6 sm:first:pl-0">
                 <span>
-                  <span className="block text-sm text-white/75">{tr("phoneLabel", { place: t(l.name) })}</span>
+                  <span className="block text-sm text-white/75">{tr("phoneLabel", { place: l.name })}</span>
                   <span className="mt-1 block text-2xl font-semibold tracking-tight tabular-nums">{l.phoneDisplay}</span>
                 </span>
                 <span className="grid size-12 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-lime group-hover:text-olive-900">
@@ -102,9 +109,9 @@ export default async function CasPage() {
         <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr("faqTitle")}</h2>
         <div className="mt-8 grid gap-px bg-ink/15 md:grid-cols-2">
           {faq.slice(0, 2).map((f) => (
-            <div key={t(f.q)} data-reveal className="bg-paper py-6 md:p-8 md:first:pl-0">
-              <h3 className="text-lg font-semibold tracking-tight">{t(f.q)}</h3>
-              <p className="mt-3 leading-relaxed text-ink-soft">{t(f.a)}</p>
+            <div key={f.id} data-reveal className="bg-paper py-6 md:p-8 md:first:pl-0">
+              <h3 className="text-lg font-semibold tracking-tight">{f.q}</h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">{f.a}</p>
             </div>
           ))}
         </div>

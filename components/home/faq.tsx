@@ -1,11 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { ChatCircleDots, Phone, Plus } from "@phosphor-icons/react/ssr";
-import { faq, locations, t } from "@/lib/content";
+import { currentLocale, getFaq, getLocations } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../ui";
 
 export async function Faq() {
-  const tr = await getTranslations("Home.Faq");
+  const locale = await currentLocale();
+  const [tr, faq, locations] = await Promise.all([getTranslations("Home.Faq"), getFaq(locale), getLocations(locale)]);
   return (
     <section className="mx-auto grid max-w-7xl gap-12 px-4 py-15 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-21">
       <div className="lg:col-span-8">
@@ -18,14 +19,14 @@ export async function Faq() {
 
         <div className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
           {faq.map((f) => (
-            <details key={t(f.q)} data-reveal className="group">
+            <details key={f.id} data-reveal className="group">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-semibold sm:text-lg">
-                {t(f.q)}
+                {f.q}
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime-100 text-olive-900 transition duration-300 group-open:rotate-45 group-open:bg-olive group-open:text-white">
                   <Plus size={16} weight="bold" aria-hidden />
                 </span>
               </summary>
-              <p className="max-w-2xl pb-6 text-base leading-relaxed text-ink-soft">{t(f.a)}</p>
+              <p className="max-w-2xl pb-6 text-base leading-relaxed text-ink-soft">{f.a}</p>
             </details>
           ))}
         </div>
@@ -49,7 +50,7 @@ export async function Faq() {
           <p className="mt-2 text-base leading-relaxed text-ink-soft">{tr("asideText")}</p>
           <ul className="mt-5 space-y-1">
             {locations.map((l) => (
-              <li key={l.id}>
+              <li key={l.key}>
                 <a
                   href={`tel:${l.phone}`}
                   className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-olive"

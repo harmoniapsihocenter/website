@@ -1,18 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { priceOf } from "@/lib/content";
+import { currentLocale, getPrices, pricesByKey } from "@/lib/content";
 import { PriceList } from "../price-list";
 import { Eyebrow, TextLink } from "../ui";
 
-const items = [
-  "examen-psihologic",
-  "certificat-a5",
-  "referat-medical",
-  "adeverinta-medicala",
-].map(priceOf);
+const keys = ["examen-psihologic", "certificat-a5", "referat-medical", "adeverinta-medicala"];
 
 export async function Evaluations() {
-  const t = await getTranslations("Home.Evaluations");
+  const [t, prices] = await Promise.all([getTranslations("Home.Evaluations"), currentLocale().then(getPrices)]);
+  const items = pricesByKey(prices, keys);
   return (
     // Same lime-50 as the CAS band above, so the colour runs on uninterrupted.
     <section className="bg-lime-50">

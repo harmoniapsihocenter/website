@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { CalendarCheck, MapPin, UsersThree } from "@phosphor-icons/react/ssr";
-import { locations, team } from "@/lib/content";
+import { getLocations, getTeam } from "@/lib/content";
 import { ButtonLink, Eyebrow } from "../../ui";
 
 const statement =
   "Credem că oricine merită o sănătate mintală bună și că nu trebuie să existe niciun tabu în a cere ajutor. Din 2021, psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru copii și adulți.";
 
 // Statement + facts beside a rounded photo with a floating caption card (page1.png).
-export function About() {
+export async function About() {
+  const [team, locations] = await Promise.all([getTeam("ro"), getLocations("ro")]);
   const facts = [
     { Icon: CalendarCheck, value: 2021, label: "anul înființării" },
     { Icon: UsersThree, value: team.length, label: "specialiști" },

@@ -1,12 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { EnvelopeSimple } from "@phosphor-icons/react/ssr";
-import { site } from "@/lib/content";
+import { getSite } from "@/lib/content";
 import { ButtonLink } from "./ui";
 
 /** Closing booking band: bookends the home hero with the same waiting-room photo under the olive wash. */
 export async function CtaBand({ title }: { title?: string }) {
-  const t = await getTranslations("Common");
+  const [t, site] = await Promise.all([getTranslations("Common"), getSite()]);
   return (
     <div data-reveal className="relative isolate overflow-hidden rounded-3xl bg-olive-900 text-white">
       <Image

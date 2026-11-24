@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { priceOf } from "@/lib/content";
+import { getPrices, pricesByKey } from "@/lib/content";
 import { PriceList } from "../../price-list";
 import { Eyebrow, TextLink } from "../../ui";
 
-const items = ["examen-psihologic", "certificat-a5", "referat-medical", "adeverinta-medicala"].map(priceOf);
+const keys = ["examen-psihologic", "certificat-a5", "referat-medical", "adeverinta-medicala"];
 
-export function Evaluations() {
+export async function Evaluations() {
+  const items = pricesByKey(await getPrices("ro"), keys);
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
       <div data-reveal className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
