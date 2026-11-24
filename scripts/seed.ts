@@ -15,12 +15,24 @@ const arr = (a: L[] | undefined, l: (typeof LOCALES)[number]) => (a ?? []).map((
 const payload = (await getPayload({ config })) as unknown as {
   find: (a: Record<string, unknown>) => Promise<{ docs: { id: string | number }[] }>;
   create: (a: Record<string, unknown>) => Promise<{ id: string | number } & Record<string, unknown>>;
+  findByID: (a: Record<string, unknown>) => Promise<Record<string, unknown>>;
   update: (a: Record<string, unknown>) => Promise<unknown>;
   findGlobal: (a: Record<string, unknown>) => Promise<{ name?: string }>;
   updateGlobal: (a: Record<string, unknown>) => Promise<unknown>;
 };
-const stats: Record<string, { created: number; skipped: number }> = {};
-const count = (c: string, k: "created" | "skipped") => ((stats[c] ??= { created: 0, skipped: 0 })[k] += 1);
+const stats: Record<string, { created: number; skipped: number; completed: number }> = {};
+const count = (c: string, k: "created" | "skipped" | "completed") => ((stats[c] ??= { created: 0, skipped: 0, completed: 0 })[k] += 1);
+
+// array rows are shared across locales: reuse the ro row ids (same count, by index) or the update would replace the rows
+const withRowIds = (data: Record<string, unknown>, ro: Record<string, unknown>) => {
+  for (const [k, v] of Object.entries(data))
+    if (Array.isArray(v)) data[k] = v.map((row, i) => ({ ...row, id: (ro[k] as { id: string }[])[i].id }));
+  return data;
+};
+const must = (m: Record<string, string | number>, k: string) => {
+  if (m[k] === undefined) throw new Error(`seed: unresolved relation key "${k}"`);
+  return m[k];
+};
 
 // Create in ro, then update same id per other locale. `fields(l)` returns the localized part
 // (plus, for ro, the non-localized part via `base`).
@@ -32,17 +44,24 @@ async function seed(
 ): Promise<string | number | undefined> {
   const found = await payload.find({ collection, where, limit: 1, depth: 0, pagination: false });
   if (found.docs[0]) {
-    count(collection, "skipped");
-    return found.docs[0].id;
+    // Crash-safe: a row left RO-only by an interrupted run gets only its EMPTY locales filled. ro and filled locales are never touched.
+    const id = found.docs[0].id;
+    const probe = Object.entries(fields("ro")).find(([, v]) => typeof v === "string" && v !== "")?.[0];
+    const ro = await payload.findByID({ collection, id, locale: "ro", depth: 0 });
+    let completed = false;
+    for (const l of ["en", "hu"] as const) {
+      const cur = await payload.findByID({ collection, id, locale: l, fallbackLocale: false, depth: 0 });
+      if (!probe || cur[probe]) continue;
+      await payload.update({ collection, id, locale: l, data: withRowIds(fields(l), ro) });
+      console.log(`${collection} ${String(id)}: completed ${l}`);
+      completed = true;
+    }
+    count(collection, completed ? "completed" : "skipped");
+    return id;
   }
-  const doc = await payload.create({ collection, locale: "ro", data: { ...base, ...fields("ro") }  });
-  for (const l of ["en", "hu"] as const) {
-    // array rows are shared across locales: reuse the ro row ids (same count, by index) or the update would replace the rows
-    const data = fields(l);
-    for (const [k, v] of Object.entries(data))
-      if (Array.isArray(v)) data[k] = v.map((row, i) => ({ ...row, id: (doc[k] as { id: string }[])[i].id }));
-    await payload.update({ collection, id: doc.id, locale: l, data: data  });
-  }
+  const doc = await payload.create({ collection, locale: "ro", data: { ...base, ...fields("ro") } });
+  for (const l of ["en", "hu"] as const)
+    await payload.update({ collection, id: doc.id, locale: l, data: withRowIds(fields(l), doc) });
   count(collection, "created");
   return doc.id;
 }
@@ -91,18 +110,18 @@ for (const x of read<Price[]>("prices"))
 const teamIds: Record<string, string | number> = {};
 for (const x of read<Person[]>("team")) {
   const photo = await media(x.photo, Object.fromEntries(LOCALES.map((l) => [l, `${x.name} - ${loc(x.role, l)}`])) as L);
-  teamIds[x.slug] = (await seed("team", { slug: { equals: x.slug } }, { slug: x.slug, name: x.name, category: x.category, languages: x.languages, locations: x.locations.map((k) => locIds[k]), photo, oldUrls: x.oldUrls }, (l) => ({ role: loc(x.role, l), bio: loc(x.bio, l), specialties: arr(x.specialties, l) })))!;
+  teamIds[x.slug] = (await seed("team", { slug: { equals: x.slug } }, { slug: x.slug, name: x.name, category: x.category, languages: x.languages, locations: x.locations.map((k) => must(locIds, k)), photo, oldUrls: x.oldUrls }, (l) => ({ role: loc(x.role, l), bio: loc(x.bio, l), specialties: arr(x.specialties, l) })))!;
 }
 
 // 4. services
 for (const x of read<Service[]>("services")) {
   const image = await media(x.image, x.imageAlt);
-  await seed("services", { slug: { equals: x.slug } }, { slug: x.slug, image, online: !!x.online, prices: x.priceIds.map((k) => priceIds[k]), team: x.team.map((k) => teamIds[k]) }, (l) => ({ title: loc(x.title, l), summary: loc(x.summary, l), intro: loc(x.intro, l), forWhom: arr(x.forWhom, l), steps: arr(x.steps, l) }));
+  await seed("services", { slug: { equals: x.slug } }, { slug: x.slug, image, online: !!x.online, prices: x.priceIds.map((k) => must(priceIds, k)), team: x.team.map((k) => must(teamIds, k)) }, (l) => ({ title: loc(x.title, l), summary: loc(x.summary, l), intro: loc(x.intro, l), forWhom: arr(x.forWhom, l), steps: arr(x.steps, l) }));
 }
 
 // 5. tests
 for (const x of read<Test[]>("tests"))
-  await seed("tests", { slug: { equals: x.slug } }, { slug: x.slug, name: x.name, price: priceIds[x.priceId] }, (l) => ({ full: loc(x.full, l), purpose: loc(x.purpose, l), forWhom: loc(x.forWhom, l), how: loc(x.how, l), by: loc(x.by, l) }));
+  await seed("tests", { slug: { equals: x.slug } }, { slug: x.slug, name: x.name, price: must(priceIds, x.priceId) }, (l) => ({ full: loc(x.full, l), purpose: loc(x.purpose, l), forWhom: loc(x.forWhom, l), how: loc(x.how, l), by: loc(x.by, l) }));
 
 // 6. conditions, faq (no slug: lookup by ro title / question)
 for (const x of read<Cond[]>("conditions")) await seed("conditions", { title: { equals: x.title.ro } }, {}, (l) => ({ title: loc(x.title, l), text: loc(x.text, l) }));
@@ -114,11 +133,11 @@ for (const x of read<Legal[]>("legal"))
 
 // 8. site global: only if empty (name is required, so empty = never saved)
 const site = await payload.findGlobal({ slug: "site", depth: 0 });
-if (site?.name) (stats.site = { created: 0, skipped: 1 });
+if (site?.name) (stats.site = { created: 0, skipped: 1, completed: 0 });
 else {
   await payload.updateGlobal({ slug: "site", data: read<Record<string, unknown>>("site")  });
-  stats.site = { created: 1, skipped: 0 };
+  stats.site = { created: 1, skipped: 0, completed: 0 };
 }
 
-for (const [c, s] of Object.entries(stats)) console.log(`${c}: created ${s.created} / skipped ${s.skipped}`);
+for (const [c, s] of Object.entries(stats)) console.log(`${c}: created ${s.created} / skipped ${s.skipped} / completed ${s.completed}`);
 process.exit(0);
