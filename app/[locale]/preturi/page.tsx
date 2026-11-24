@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
-import { prices, type Locale, type PriceCategory } from "@/lib/content";
+import { getPrices, type Locale, type PriceCategory } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
 import { PriceList } from "@/components/price-list";
@@ -18,8 +18,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/preturi"
 // Display order; titles and notes in messages Prices.categories.<id>.
 const categories: PriceCategory[] = ["psihiatrie", "psihoterapie", "psihologie", "logopedie", "acte"];
 
-export default async function PricesPage() {
+export default async function PricesPage({ params }: PageProps<"/[locale]/preturi">) {
   const tr = await getTranslations("Prices");
+  const prices = await getPrices((await params).locale as Locale);
   return (
     <>
       <PageHero

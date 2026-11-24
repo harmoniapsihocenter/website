@@ -7,6 +7,10 @@ import faqJson from "@/content/faq.json";
 import testsJson from "@/content/tests.json";
 import conditionsJson from "@/content/conditions.json";
 import legalJson from "@/content/legal.json";
+import { cacheTag } from "next/cache";
+import { getPayload } from "payload";
+import config from "@payload-config";
+import type { Price as PayloadPrice } from "@/payload-types";
 
 export type Locale = "ro" | "en" | "hu";
 // ponytail: en/hu optional until those locales are built; t() falls back to ro.
@@ -89,3 +93,12 @@ export const priceOf = (id: string) => prices.find((p) => p.id === id)!;
 export const specialist = (slug: string) => team.find((p) => p.slug === slug);
 export const locationName = (id: string) => t(locations.find((l) => l.id === id)!.name);
 
+
+/** Prices from Payload, `name` resolved to `locale` (ro fallback). Busted by the prices hooks. */
+export async function getPrices(locale: Locale): Promise<PayloadPrice[]> {
+  "use cache";
+  cacheTag("prices");
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({ collection: "prices", locale, sort: "_order", limit: 0, pagination: false });
+  return docs;
+}

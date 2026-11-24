@@ -7,16 +7,25 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "payload": "payload",
+    "generate:types": "payload generate:types --disable-transpile",
     "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@neon/config": "^1.14.6",
+    "@neon/env": "^2.1.9",
+    "@payloadcms/db-postgres": "^3.94.1",
+    "@payloadcms/next": "^3.94.1",
     "@phosphor-icons/react": "^2.1.10",
+    "graphql": "^16.15.0",
     "gsap": "^3.15.0",
     "next": "16.4.6",
     "next-intl": "^4.15.3",
+    "payload": "^3.94.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
