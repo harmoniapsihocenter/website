@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "payload": "payload",
+    "seed": "payload run scripts/seed.ts --disable-transpile",
     "generate:types": "payload generate:types --disable-transpile",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:content": "node scripts/check-content.mjs"
