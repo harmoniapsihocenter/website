@@ -38,6 +38,9 @@ export const legalHrefs = ["/politica-de-confidentialitate", "/politica-de-cooki
 export const currentLocale = async () => (await getLocale()) as Locale;
 
 /** `media.url` is relative locally (`/api/media/file/...`) and absolute on Vercel Blob; JSON-LD/OG need absolute. */
+const SITE_URL = "https://www.harmoniapsihocenter.ro";
+// A bad admin value must never throw in new URL() / break canonicals.
+export const safeSiteUrl = (u?: string | null) => (u && /^https:\/\/[^\s/]+$/.test(u) ? u : SITE_URL);
 export const absUrl = (url: string, siteUrl: string) => (/^https?:\/\//.test(url) ? url : `${siteUrl}${url}`);
 
 const isObj = <T extends object>(v: unknown): v is T => typeof v === "object" && v !== null;
@@ -74,7 +77,8 @@ export async function getSite(): Promise<Site> {
   "use cache";
   cacheTag("site");
   const payload = await getPayload({ config });
-  return payload.findGlobal({ slug: "site" });
+  const site = await payload.findGlobal({ slug: "site" });
+  return { ...site, url: safeSiteUrl(site.url) };
 }
 
 export async function getLocations(locale: Locale): Promise<Location[]> {

@@ -8,7 +8,13 @@ export const Site: GlobalConfig = {
   hooks: { afterChange: revalidate("site").afterChange },
   fields: [
     { name: "name", type: "text", required: true },
-    { name: "url", type: "text", required: true },
+    {
+      name: "url",
+      type: "text",
+      required: true,
+      admin: { readOnly: true },
+      validate: (v: string | null | undefined) => (v && /^https:\/\/[^\s/]+$/.test(v) ? true : "Format: https://domeniu (fără / la final)"),
+    },
     { name: "email", type: "email", required: true },
     { name: "bookingHref", type: "text" },
     {

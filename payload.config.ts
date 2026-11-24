@@ -55,7 +55,11 @@ export default buildConfig({
     }),
   ],
   localization: { locales: ["ro", "en", "hu"], defaultLocale: "ro", fallback: true },
-  secret: process.env.PAYLOAD_SECRET || "",
+  secret:
+    process.env.PAYLOAD_SECRET ??
+    (() => {
+      throw new Error("PAYLOAD_SECRET is not set");
+    })(),
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
   db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL } }),
   sharp,
