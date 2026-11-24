@@ -38,7 +38,8 @@ export type Specialist = {
   role: Localized;
   locations: string[];
   photo: string;
-  oldUrl: string;
+  category: "adult" | "child" | "psy" | "speech";
+  oldUrls: { ro: string; en: string; hu: string };
   bio: Localized;
   specialties: Localized[];
   languages: string[];
@@ -82,7 +83,7 @@ export type LegalDoc = {
 
 export const site = siteJson;
 export const locations: Location[] = locationsJson;
-export const team: Specialist[] = teamJson;
+export const team = teamJson as Specialist[];
 export const services = servicesJson as Service[];
 export const prices = pricesJson as Price[];
 export const faq: Faq[] = faqJson;

@@ -87,7 +87,7 @@ comes from JSON in `content/` and pages are generated from it (`generateStaticPa
 and typed in `lib/content.ts` (one loader, `t()` for localized fields) — extend that file, don't add loaders.
 
 Existing: `site.json` (contact, socials, nav, legal links, `bookingHref`), `locations.json` (Str. Zambilei 3 and
-Bd. 21 Decembrie 1989 nr. 37), `team.json` (17 clinicians, with `oldUrl` for redirects), `services.json`,
+Bd. 21 Decembrie 1989 nr. 37), `team.json` (17 clinicians, with `oldUrls` {ro,en,hu} for redirects), `services.json`,
 `prices.json`, `faq.json`. Add fields/files when the page that needs them is built (e.g. `tests.json` for
 DIVA-5/Raven; bios, specialties and languages on `team.json` for profile pages).
 
