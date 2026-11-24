@@ -80,19 +80,23 @@ family. Exception: **all headings (h1–h3) site-wide** use **Scotch Text** from
 - Animate only `transform`/`opacity`. Never hide the H1 or LCP image before a tween runs.
 - Register ScrollTrigger once; keep effects subtle (fades, gentle reveals, parallax on decorative elements only).
 
-## Content: JSON-driven
+## Content: Payload CMS
 
-The old site had one HTML file per specialist, per language. In the new site, all repeatable/dynamic content
-comes from JSON in `content/` and pages are generated from it (`generateStaticParams`). All JSON is imported
-and typed in `lib/content.ts` (one loader, `t()` for localized fields) — extend that file, don't add loaders.
+Content lives in Payload CMS (admin `/admin`; Postgres on Neon; uploads on Vercel Blob, local `media/` without a token).
+Every text field is localized ro/en/hu with fallback to ro.
 
-Existing: `site.json` (contact, socials, nav, legal links, `bookingHref`), `locations.json` (Str. Zambilei 3 and
-Bd. 21 Decembrie 1989 nr. 37), `team.json` (17 clinicians, with `oldUrls` {ro,en,hu} for redirects), `services.json`,
-`prices.json`, `faq.json`. Add fields/files when the page that needs them is built (e.g. `tests.json` for
-DIVA-5/Raven; bios, specialties and languages on `team.json` for profile pages).
-
-Translatable fields are objects keyed by locale: `{ "ro": "...", "en": "...", "hu": "..." }` — only `ro` is
-filled so far. Read JSON in Server Components only.
+- `lib/content.ts` is the one loader: async cached getters (`getSite`, `getLocations`, `getTeam`, `getServices`, `getPrices`,
+  `getFaq`, `getTests`, `getConditions`, `getSpecialist`, `getService`, `getLegal`, `getSlugs`) with `"use cache"` +
+  `cacheTag(<collection>)`. Hooks in `payload/hooks/revalidate.ts` revalidate the tag on save. Server Components only.
+  `navHrefs`/`legalHrefs` stay static UI. Extend that file, don't add loaders.
+- Schema: `payload/collections/*.ts`, `payload/globals/site.ts`, `payload/fields.ts`. Admin theme: `admin-theme/`.
+- Add a field: edit the collection, `npx payload migrate:create <name> --disable-transpile` (then change the value imports to
+  `import { type MigrateUpArgs, type MigrateDownArgs, sql }`), `npm run generate:types`.
+- Payload CLI always needs `--disable-transpile` (tsx crashes on Node 24).
+- Local DB: Neon branch via `neon checkout <branch>` + `neon env pull` (writes `.env.local`; also needs `PAYLOAD_SECRET`).
+  Branches created from the `neon.ts` policy expire after 7 days.
+- `npm run seed`: one-time create-only bootstrap from `content/*.json`; fills only missing locales on existing rows,
+  never overwrites. After the production seed the admin is the source of truth. See `docs/payload-handoff.md`.
 
 ## Code layout
 
@@ -112,13 +116,12 @@ Built with **next-intl** (`localePrefix: "as-needed"`, no browser-language redir
   are the `pathnames` map in `i18n/routing.ts` — the one place to add a route. `proxy.ts` runs the next-intl middleware.
 - Locale comes from the `[locale]` root param (`i18n/request.ts` reads `next/root-params`), so pages stay static.
 - **All static UI text** goes in `messages/{ro,en,hu}.json` (one namespace per page/section). Server Components use
-  `getTranslations`; when a file also uses the content `t()` from `lib/content.ts`, name the translator `tr`.
+  `getTranslations`.
   Client components use `useTranslations` with only their namespaces passed down: site-wide ones via the layout
   provider (`A11y`, `Menu`, `Lang`), page forms via a nested `NextIntlClientProvider` + `pick()` (`lib/i18n.ts`).
 - Internal links: `Link` / `getPathname` from `@/i18n/navigation`; dynamic routes as `{ pathname: "/servicii/[slug]", params }`.
 - Metadata: `pageMetadata()` in `lib/metadata.ts` sets title, description, OG, canonical and hreflang (ro-RO / en / hu-HU + x-default → ro).
 - `npm run check:i18n` — key parity across the three files + no Romanian left hardcoded in `app/`/`components/`. Run it with build + lint.
-- `content/*.json` (services, team, faq, legal, …) is still RO only and goes to Payload CMS later — see `docs/payload-handoff.md`.
 - `/v1` (old design) stays RO only.
 
 ## SEO — nothing from the old site gets lost
@@ -147,6 +150,6 @@ Domain redirects (non-www → www) and the old-URL 301 map go in Next config / `
 ## Don't
 
 - Don't copy the old Bootstrap/Font Awesome/line-awesome CSS or JS — rebuild with Tailwind.
-- Don't hardcode content that belongs in `content/*.json`.
+- Don't hardcode content that belongs in Payload.
 - Don't add dependencies for what Tailwind, CSS or a few lines of code can do.
 - Don't publish anything from `sources/old_website/config/` (contains mail credentials).
