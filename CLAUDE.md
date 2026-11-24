@@ -132,7 +132,7 @@ For every page we build, port from the matching old HTML file (ro, `en/`, `hu/`)
 - hreflang alternates for all three languages.
 - **301 redirects** from every old `.html` URL (all three languages — see `sitemap-ro.xml`, `en/sitemap-en.xml`,
   `hu/sitemap-hu.xml` and the file list) to its new route. Keep the mapping in one place.
-- `app/sitemap.ts` and `app/robots.ts` generated from routes + JSON content.
+- `app/sitemap.ts` and `app/robots.ts` generated from routes + Payload content.
 - Old `.htaccess` forces `https://www.` but old canonicals/sitemaps use the non-www host — pick **one** host
   (default: `https://www.harmoniapsihocenter.ro`) and use it consistently in canonicals, sitemap, JSON-LD.
 - Analytics: GTM container `GTM-KT5VXFTW`, loaded only after cookie consent (Consent Mode v2).
