@@ -20,6 +20,8 @@ import { hu } from "@payloadcms/translations/languages/hu";
 import { adminTheme } from "./admin-theme/index.ts";
 import { navIcons } from "./admin-theme/icons.ts";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
+import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
+import { logTransport } from "./payload/email.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -31,6 +33,12 @@ export default buildConfig({
   i18n: { supportedLanguages: { ro, en, hu }, fallbackLanguage: "ro" },
   collections: [Services, Tests, Conditions, Faq, Team, Prices, Locations, Legal, Media, Users],
   globals: [Site],
+  email: nodemailerAdapter({
+    defaultFromAddress: "no-reply@harmoniapsihocenter.ro",
+    defaultFromName: "Harmonia Psihocenter",
+    transport: logTransport,
+    skipVerify: true, // the log transport has nothing to verify
+  }),
   plugins: [
     adminTheme({
       icons: {

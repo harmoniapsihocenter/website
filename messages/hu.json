@@ -527,5 +527,41 @@
       "description": "Általános szerződési feltételek - Harmonia Psihocenter - Mentálhigiénés központ",
       "h1": "Általános szerződési feltételek"
     }
+  },
+  "Emails": {
+    "bookingSubject": "Megkaptuk az időpontkérését",
+    "bookingTitle": "Megkaptuk a jelentkezését",
+    "bookingIntro": "Köszönjük, {name}. A Harmonia Psihocenter recepciója hamarosan felhívja, hogy egyeztessék az időpontot.",
+    "contactSubject": "Megkaptuk az üzenetét",
+    "contactTitle": "Megkaptuk az üzenetét",
+    "contactIntro": "Köszönjük, {name}. Hamarosan válaszolunk.",
+    "receptionBookingSubject": "Időpontkérés #{id} — {service}",
+    "receptionBookingTitle": "Új időpontkérés",
+    "receptionBookingIntro": "A weboldalról érkezett kérés. Hívja fel a pácienst az időpont egyeztetéséhez.",
+    "receptionContactSubject": "Új üzenet a weboldalról — {name}",
+    "receptionContactTitle": "Új üzenet a weboldalról",
+    "receptionContactIntro": "A kapcsolati űrlapon küldött üzenet.",
+    "openAdmin": "Megnyitás az adminban",
+    "service": "Szolgáltatás",
+    "language": "A konzultáció nyelve",
+    "specialist": "Szakember",
+    "anySpecialist": "Bármelyik szabad szakember",
+    "location": "Helyszín",
+    "online": "Online",
+    "urgency": "Sürgősség",
+    "urgent": "Sürgős",
+    "flexible": "Ráér",
+    "name": "Név",
+    "phone": "Telefon",
+    "email": "Email",
+    "notes": "Megjegyzés",
+    "subject": "Tárgy",
+    "message": "Üzenet",
+    "languages": {
+      "ro": "Román",
+      "en": "Angol",
+      "hu": "Magyar"
+    },
+    "footer": "Harmonia Psihocenter · Kolozsvár · Ez egy automatikus email."
   }
 }

@@ -17,6 +17,7 @@
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@payloadcms/db-postgres": "^3.94.1",
+    "@payloadcms/email-nodemailer": "^3.94.1",
     "@payloadcms/next": "^3.94.1",
     "@payloadcms/storage-vercel-blob": "^3.94.1",
     "@phosphor-icons/react": "^2.1.10",

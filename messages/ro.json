@@ -527,5 +527,41 @@
       "description": "Harmonia Psihocenter - Centru de igienă mentală",
       "h1": "Termeni și condiții"
     }
+  },
+  "Emails": {
+    "bookingSubject": "Am primit cererea dumneavoastră de programare",
+    "bookingTitle": "Am primit cererea dumneavoastră",
+    "bookingIntro": "Vă mulțumim, {name}. Recepția Harmonia Psihocenter vă va suna în curând pentru a stabili data și ora programării.",
+    "contactSubject": "Am primit mesajul dumneavoastră",
+    "contactTitle": "Am primit mesajul dumneavoastră",
+    "contactIntro": "Vă mulțumim, {name}. Vă răspundem în cel mai scurt timp.",
+    "receptionBookingSubject": "Cerere de programare #{id} — {service}",
+    "receptionBookingTitle": "Cerere nouă de programare",
+    "receptionBookingIntro": "Cerere trimisă de pe site. Sunați pacientul pentru a stabili programarea.",
+    "receptionContactSubject": "Mesaj nou de pe site — {name}",
+    "receptionContactTitle": "Mesaj nou de pe site",
+    "receptionContactIntro": "Mesaj trimis prin formularul de contact.",
+    "openAdmin": "Deschide în admin",
+    "service": "Serviciu",
+    "language": "Limba consultației",
+    "specialist": "Specialist",
+    "anySpecialist": "Oricare specialist disponibil",
+    "location": "Locație",
+    "online": "Online",
+    "urgency": "Urgență",
+    "urgent": "Urgent",
+    "flexible": "Nu e urgent",
+    "name": "Nume",
+    "phone": "Telefon",
+    "email": "Email",
+    "notes": "Mențiuni",
+    "subject": "Subiect",
+    "message": "Mesaj",
+    "languages": {
+      "ro": "Română",
+      "en": "Engleză",
+      "hu": "Maghiară"
+    },
+    "footer": "Harmonia Psihocenter · Cluj-Napoca · Acest email a fost trimis automat."
   }
 }

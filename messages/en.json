@@ -527,5 +527,41 @@
       "description": "Terms and conditions - Harmonia Psihocenter - Mental hygiene center",
       "h1": "Terms and conditions"
     }
+  },
+  "Emails": {
+    "bookingSubject": "We received your appointment request",
+    "bookingTitle": "We received your request",
+    "bookingIntro": "Thank you, {name}. The Harmonia Psihocenter reception will call you soon to agree on the date and time of your appointment.",
+    "contactSubject": "We received your message",
+    "contactTitle": "We received your message",
+    "contactIntro": "Thank you, {name}. We will reply as soon as possible.",
+    "receptionBookingSubject": "Appointment request #{id} — {service}",
+    "receptionBookingTitle": "New appointment request",
+    "receptionBookingIntro": "Request sent from the website. Call the patient to schedule the appointment.",
+    "receptionContactSubject": "New website message — {name}",
+    "receptionContactTitle": "New website message",
+    "receptionContactIntro": "Message sent through the contact form.",
+    "openAdmin": "Open in admin",
+    "service": "Service",
+    "language": "Consultation language",
+    "specialist": "Specialist",
+    "anySpecialist": "Any available specialist",
+    "location": "Location",
+    "online": "Online",
+    "urgency": "Urgency",
+    "urgent": "Urgent",
+    "flexible": "Not urgent",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "notes": "Notes",
+    "subject": "Subject",
+    "message": "Message",
+    "languages": {
+      "ro": "Romanian",
+      "en": "English",
+      "hu": "Hungarian"
+    },
+    "footer": "Harmonia Psihocenter · Cluj-Napoca · This email was sent automatically."
   }
 }
