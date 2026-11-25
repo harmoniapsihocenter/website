@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatEmailLog } from "./email.ts";
+import { errorSummary, formatEmailLog } from "./email.ts";
 
 const mail = {
   to: "recepție@example.ro",
@@ -17,9 +17,21 @@ test("dev log has the full message", () => {
 
 test("production log has no body", () => {
   const out = formatEmailLog(mail, true);
-  assert.match(out, /recepție@example\.ro/);
   assert.match(out, /Programare nouă #42/);
   assert.match(out, /42/);
   assert.doesNotMatch(out, /Ana Pop/);
   assert.doesNotMatch(out, /0744/);
+});
+
+test("production log has no recipient", () => {
+  const out = formatEmailLog({ ...mail, to: "pacient@example.ro" }, true);
+  assert.doesNotMatch(out, /pacient/);
+  assert.doesNotMatch(out, /example\.ro/);
+});
+
+test("errorSummary keeps no row data", () => {
+  const err = Object.assign(new Error('null value in column "x" violates not-null constraint. Failing row contains (Ana Pop, 0744123456)'), { code: "23502" });
+  const out = errorSummary(err);
+  assert.match(out, /23502/);
+  assert.doesNotMatch(out, /Ana Pop|0744/);
 });

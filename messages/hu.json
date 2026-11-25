@@ -544,7 +544,7 @@
     "receptionBookingSubject": "Időpontkérés #{id} — {service}",
     "receptionBookingTitle": "Új időpontkérés",
     "receptionBookingIntro": "A weboldalról érkezett kérés. Hívja fel a pácienst az időpont egyeztetéséhez.",
-    "receptionContactSubject": "Új üzenet a weboldalról — {name}",
+    "receptionContactSubject": "Új üzenet a weboldalról",
     "receptionContactTitle": "Új üzenet a weboldalról",
     "receptionContactIntro": "A kapcsolati űrlapon küldött üzenet.",
     "openAdmin": "Megnyitás az adminban",

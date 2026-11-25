@@ -544,7 +544,7 @@
     "receptionBookingSubject": "Cerere de programare #{id} — {service}",
     "receptionBookingTitle": "Cerere nouă de programare",
     "receptionBookingIntro": "Cerere trimisă de pe site. Sunați pacientul pentru a stabili programarea.",
-    "receptionContactSubject": "Mesaj nou de pe site — {name}",
+    "receptionContactSubject": "Mesaj nou de pe site",
     "receptionContactTitle": "Mesaj nou de pe site",
     "receptionContactIntro": "Mesaj trimis prin formularul de contact.",
     "openAdmin": "Deschide în admin",

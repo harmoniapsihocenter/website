@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import type { BookingInput, ContactInput, Lang } from "./booking.ts";
 import { layout, plain } from "./email-html.ts";
+import { errorSummary } from "../payload/email.ts";
 
 export type Mail = { to: string; subject: string; html: string; text: string; headers?: Record<string, string> };
 
@@ -70,7 +71,7 @@ export async function contactConfirmation(d: ContactInput): Promise<Mail> {
 
 export async function contactReception(d: ContactInput, site: { email: string }): Promise<Mail> {
   const tr = await t("ro");
-  return mail(site.email, tr("receptionContactSubject", { name: d.name }), tr("receptionContactTitle"), tr("receptionContactIntro"), await contactRows(d, "ro"), tr("footer"));
+  return mail(site.email, tr("receptionContactSubject"), tr("receptionContactTitle"), tr("receptionContactIntro"), await contactRows(d, "ro"), tr("footer"));
 }
 
 /** Sends every mail; failures are logged and never thrown (the request is already stored). */
@@ -79,6 +80,6 @@ export async function sendAll(mails: Mail[]): Promise<void> {
   const from = process.env.EMAIL_FROM;
   const results = await Promise.allSettled(mails.map((m) => payload.sendEmail(from ? { ...m, from } : m)));
   results.forEach((r, i) => {
-    if (r.status === "rejected") payload.logger.error({ err: r.reason, msg: `email failed: ${mails[i].subject}` });
+    if (r.status === "rejected") payload.logger.error(`email failed: ${mails[i].subject} (${errorSummary(r.reason)})`);
   });
 }

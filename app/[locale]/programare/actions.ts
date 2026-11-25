@@ -6,6 +6,7 @@ import config from "@payload-config";
 import { getLocations, getServices, getSite, getTeam, safeSiteUrl } from "@/lib/content";
 import { buildFlowData, LANGS, localize, validateBooking, type BookingState, type FlowData, type Lang } from "@/lib/booking";
 import { bookingConfirmation, bookingReception, sendAll } from "@/lib/email";
+import { errorSummary } from "@/payload/email";
 
 async function flowFor(locale: Lang): Promise<FlowData> {
   const [tr, services, team, locations] = await Promise.all([
@@ -55,7 +56,7 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
     });
     id = doc.id;
   } catch (err) {
-    console.error("booking request not stored", err);
+    console.error(`booking request not stored: ${errorSummary(err)}`);
     return { status: "failed" };
   }
 

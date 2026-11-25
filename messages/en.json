@@ -544,7 +544,7 @@
     "receptionBookingSubject": "Appointment request #{id} — {service}",
     "receptionBookingTitle": "New appointment request",
     "receptionBookingIntro": "Request sent from the website. Call the patient to schedule the appointment.",
-    "receptionContactSubject": "New website message — {name}",
+    "receptionContactSubject": "New website message",
     "receptionContactTitle": "New website message",
     "receptionContactIntro": "Message sent through the contact form.",
     "openAdmin": "Open in admin",
