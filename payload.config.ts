@@ -30,6 +30,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: { titleSuffix: " | Harmonia Admin", icons: [{ url: "/brand/mark.svg" }] },
+    components: { beforeDashboard: ["/payload/admin/booking-dashboard#BookingDashboard"] },
   },
   i18n: { supportedLanguages: { ro, en, hu }, fallbackLanguage: "ro" },
   collections: [BookingRequests, Services, Tests, Conditions, Faq, Team, Prices, Locations, Legal, Media, Users],
