@@ -4,8 +4,18 @@ import { getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { getLocations, getServices, getSite, getTeam, safeSiteUrl } from "@/lib/content";
-import { buildFlowData, LANGS, validateBooking, type BookingState, type Lang } from "@/lib/booking";
+import { buildFlowData, LANGS, localize, validateBooking, type BookingState, type FlowData, type Lang } from "@/lib/booking";
 import { bookingConfirmation, bookingReception, sendAll } from "@/lib/email";
+
+async function flowFor(locale: Lang): Promise<FlowData> {
+  const [tr, services, team, locations] = await Promise.all([
+    getTranslations({ locale, namespace: "BookingPage" }),
+    getServices(locale),
+    getTeam(locale),
+    getLocations(locale),
+  ]);
+  return buildFlowData(services, team, locations, { ces: tr("optionCes"), cas: tr("optionCas") });
+}
 
 export async function submitBooking(_prev: BookingState, form: FormData): Promise<BookingState> {
   // Honeypot: bots fill every field. Pretend it worked, do nothing.
@@ -14,15 +24,10 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
   const raw = Object.fromEntries([...form.entries()].map(([k, v]) => [k, typeof v === "string" ? v : ""]));
   const locale: Lang = (LANGS as string[]).includes(raw.locale) ? (raw.locale as Lang) : "ro";
 
-  const [tr, services, team, locations, site] = await Promise.all([
-    getTranslations({ locale, namespace: "BookingPage" }),
-    getServices(locale),
-    getTeam(locale),
-    getLocations(locale),
-    getSite(),
-  ]);
-  const flow = buildFlowData(services, team, locations, { ces: tr("optionCes"), cas: tr("optionCas") });
-  const result = validateBooking({ ...raw, locale }, flow);
+  // Validate and store with Romanian labels (admin, reception email and per-service stats stay in one language);
+  // the visitor's confirmation gets their page language via localize().
+  const [flowRo, flowLocal, site] = await Promise.all([flowFor("ro"), locale === "ro" ? null : flowFor(locale), getSite()]);
+  const result = validateBooking({ ...raw, locale }, flowRo);
   if (!result.ok) return { status: "error", errors: result.errors };
   const d = result.data;
 
@@ -54,6 +59,6 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
     return { status: "failed" };
   }
 
-  await sendAll([await bookingConfirmation(d), await bookingReception(d, id, { email: site.email, url: safeSiteUrl(site.url) })]);
+  await sendAll([await bookingConfirmation(flowLocal ? localize(d, flowLocal) : d), await bookingReception(d, id, { email: site.email, url: safeSiteUrl(site.url) })]);
   return { status: "ok" };
 }

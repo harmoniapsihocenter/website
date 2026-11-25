@@ -162,6 +162,16 @@ export function validateBooking(form: Record<string, string>, flow: FlowData): R
   };
 }
 
+/** The same request with service / place / specialist labels from another locale's flow (slugs and keys match across locales). */
+export function localize(d: BookingInput, flow: FlowData): BookingInput {
+  return {
+    ...d,
+    serviceLabel: flow.services.find((s) => s.value === d.service)?.label ?? d.serviceLabel,
+    location: d.location ? (flow.places.find((p) => p.key === d.location!.key) ?? d.location) : null,
+    specialist: d.specialist ? (flow.people.find((p) => p.slug === d.specialist!.slug) ?? d.specialist) : null,
+  };
+}
+
 export function validateContact(form: Record<string, string>): Result<ContactInput, ContactField> {
   const e: Partial<Record<ContactField, ErrorCode>> = {};
   const base = person(form, e);

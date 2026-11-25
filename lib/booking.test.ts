@@ -4,6 +4,7 @@ import {
   candidates,
   defaultLanguage,
   languagesFor,
+  localize,
   locationOptions,
   validateBooking,
   validateContact,
@@ -101,4 +102,18 @@ test("contact valid / too long", () => {
   assert.ok(validateContact(form).ok);
   const r = validateContact({ ...form, message: "x".repeat(2001) });
   assert.equal(r.ok ? undefined : r.errors.message, "tooLong");
+});
+
+test("localize swaps labels to the visitor's language", () => {
+  const r = validateBooking(valid, flow);
+  assert.ok(r.ok);
+  const en: FlowData = {
+    services: flow.services.map((s) => ({ ...s, label: s.value === "logopedie" ? "Speech therapy" : s.label })),
+    people: flow.people,
+    places: flow.places.map((p) => ({ ...p, name: p.key === "zambilei" ? "Zambilei practice" : p.name })),
+  };
+  const d = localize(r.data, en);
+  assert.equal(d.serviceLabel, "Speech therapy");
+  assert.equal(d.location?.name, "Zambilei practice");
+  assert.equal(r.data.serviceLabel, "Logopedie"); // stored data stays as validated
 });
