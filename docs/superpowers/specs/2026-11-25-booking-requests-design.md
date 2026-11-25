@@ -1,6 +1,6 @@
 # Booking requests, emails and reception dashboard — design
 
-Date: 2026-11-25 · Status: in review · Source brief: `docs/registration_form.md`
+Date: 2026-11-25 · Status: approved · implemented · Source brief: `docs/registration_form.md`
 
 ## Intent
 
