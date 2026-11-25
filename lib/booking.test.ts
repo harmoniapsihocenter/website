@@ -1,0 +1,104 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  candidates,
+  defaultLanguage,
+  languagesFor,
+  locationOptions,
+  validateBooking,
+  validateContact,
+  type FlowData,
+} from "./booking.ts";
+
+const flow: FlowData = {
+  services: [
+    { value: "psihiatrie-adulti", docId: 1, label: "Psihiatrie adulți", team: ["a"], online: true },
+    { value: "logopedie", docId: 2, label: "Logopedie", team: ["a", "b"], online: false },
+  ],
+  people: [
+    { slug: "a", docId: 10, name: "A", role: "", photo: null, locations: ["zambilei", "decembrie"], languages: ["ro", "hu"] },
+    { slug: "b", docId: 11, name: "B", role: "", photo: null, locations: ["zambilei"], languages: ["ro"] },
+  ],
+  places: [
+    { key: "zambilei", docId: 20, name: "Zambilei", street: "" },
+    { key: "decembrie", docId: 21, name: "Decembrie", street: "" },
+  ],
+};
+
+const valid = {
+  service: "logopedie",
+  language: "ro",
+  specialist: "b",
+  location: "zambilei",
+  urgency: "urgent",
+  name: "Ana Pop",
+  phone: "+40 744 123 456",
+  email: "ana@example.ro",
+  notes: "",
+  consent: "on",
+  locale: "hu",
+};
+const errorsOf = (form: Record<string, string>) => {
+  const r = validateBooking(form, flow);
+  return r.ok ? {} : r.errors;
+};
+
+test("candidates filters by language", () => {
+  assert.deepEqual(candidates(flow, "logopedie", "hu").map((p) => p.slug), ["a"]);
+});
+
+test("languagesFor specialist", () => {
+  assert.deepEqual(languagesFor(flow, "logopedie", "b"), ["ro"]);
+  assert.deepEqual(languagesFor(flow, "logopedie", "any"), ["ro", "hu"]);
+});
+
+test("defaultLanguage", () => {
+  assert.equal(defaultLanguage(["ro", "hu"], "hu"), "hu");
+  assert.equal(defaultLanguage(["ro"], "hu"), "ro");
+  assert.equal(defaultLanguage([], "ro"), null);
+});
+
+test("locationOptions any", () => {
+  assert.deepEqual(locationOptions(flow, "psihiatrie-adulti", "ro", "any").map((o) => o.value), ["zambilei", "decembrie", "online"]);
+  assert.deepEqual(locationOptions(flow, "logopedie", "ro", "b").map((o) => o.value), ["zambilei"]);
+});
+
+test("valid booking", () => {
+  const r = validateBooking(valid, flow);
+  assert.ok(r.ok);
+  assert.equal(r.data.specialist?.slug, "b");
+  assert.equal(r.data.online, false);
+  assert.equal(r.data.locale, "hu");
+});
+
+test("rejects unknown specialist", () => {
+  assert.equal(errorsOf({ ...valid, specialist: "zz" }).specialist, "invalid");
+});
+
+test("rejects specialist without language", () => {
+  assert.equal(errorsOf({ ...valid, language: "hu" }).specialist, "invalid");
+});
+
+test("rejects location not offered", () => {
+  assert.equal(errorsOf({ ...valid, location: "decembrie" }).location, "invalid");
+});
+
+test("phone formats", () => {
+  for (const phone of ["+40 744 123 456", "0744-123-456", "(0264) 123456"]) assert.equal(errorsOf({ ...valid, phone }).phone, undefined, phone);
+  for (const phone of ["abc", "123"]) assert.equal(errorsOf({ ...valid, phone }).phone, "phone", phone);
+});
+
+test("missing consent and email", () => {
+  const noConsent: Record<string, string> = { ...valid };
+  delete noConsent.consent;
+  const e = errorsOf({ ...noConsent, email: "x@" });
+  assert.equal(e.consent, "required");
+  assert.equal(e.email, "email");
+});
+
+test("contact valid / too long", () => {
+  const form = { name: "Ana Pop", phone: "0744123456", email: "ana@example.ro", subject: "", message: "Salut", consent: "on", locale: "ro" };
+  assert.ok(validateContact(form).ok);
+  const r = validateContact({ ...form, message: "x".repeat(2001) });
+  assert.equal(r.ok ? undefined : r.errors.message, "tooLong");
+});
