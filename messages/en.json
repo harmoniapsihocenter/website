@@ -449,19 +449,27 @@
   "Forms": {
     "consent": "I agree to the processing of my data in accordance with the <link>privacy policy</link>.",
     "thanks": "Thank you!",
-    "backHome": "Back to the home page"
+    "backHome": "Back to the home page",
+    "errors": {
+      "required": "Required field.",
+      "invalid": "Invalid value.",
+      "email": "The email address is not valid.",
+      "phone": "The phone number is not valid.",
+      "tooLong": "The text is too long.",
+      "server": "The request could not be sent. Please try again or call us."
+    }
   },
   "BookingPage": {
     "metaTitle": "Book online",
     "metaDescription": "Request an appointment with a psychiatrist, psychologist, psychotherapist or speech therapist at Harmonia Psihocenter, Cluj-Napoca.",
     "title": "Book an appointment",
-    "lede": "Choose the service, the specialist and a suitable time. The request is not yet an appointment: reception checks it and gets back to you with a confirmation.",
+    "lede": "Choose the service, the language and the specialist. The request is not yet an appointment: reception calls you to agree on the date and time.",
     "optionCes": "Assessments for the CES file",
     "optionCas": "Consultation through CAS (with a referral)",
     "nextTitle": "What happens next",
     "next": [
-      "Reception checks the chosen specialist's availability.",
-      "We call or write to you to confirm the day and time.",
+      "Reception checks the specialists' availability.",
+      "We call you to agree on the day and time.",
       "You receive the appointment confirmation. We look forward to seeing you!"
     ],
     "phoneTitle": "Prefer the phone?",
@@ -470,16 +478,16 @@
   "Booking": {
     "steps": {
       "service": "Service",
+      "language": "Consultation language",
       "specialist": "Specialist",
-      "time": "Date and time",
       "location": "Location",
+      "urgency": "How urgent is it?",
       "details": "Your details"
     },
     "online": "Online",
     "onlineSub": "Video consultation",
     "any": "Any available specialist",
-    "anyAssigned": "Any → {name}",
-    "anySub": "See all free slots, we choose the specialist",
+    "anySub": "Reception picks the right specialist based on availability",
     "sentTitle": "Your request has been sent",
     "sentText": "Reception checks availability and contacts you to confirm the appointment.",
     "again": "New appointment",
@@ -490,25 +498,23 @@
     "phone": "Phone",
     "email": "Email",
     "notes": "Notes (optional)",
-    "notesPlaceholder": "For example: appointment for a child, preferred language",
+    "notesPlaceholder": "For example: appointment for a child, times that suit you",
     "submit": "Send request",
-    "prevMonth": "Previous month",
-    "nextMonth": "Next month",
-    "weekdays": [
-      "Mo",
-      "Tu",
-      "We",
-      "Th",
-      "Fr",
-      "Sa",
-      "Su"
-    ],
-    "dayUnavailable": "{day}, unavailable",
-    "slotBusy": "{time}, taken",
-    "busy": "taken",
-    "pickDay": "Pick a day in the calendar to see the free times.",
-    "free": "Free",
-    "busyLegend": "Taken"
+    "languages": {
+      "ro": "Română",
+      "en": "English",
+      "hu": "Magyar"
+    },
+    "languageUnavailable": "{lang}, no specialist available",
+    "urgency": {
+      "urgent": "Urgent",
+      "urgentSub": "I would like an appointment as soon as possible",
+      "flexible": "Not urgent",
+      "flexibleSub": "I can wait for a suitable date"
+    },
+    "errors": {
+      "stale": "This option is no longer available. Please choose again."
+    }
   },
   "Legal": {
     "toc": "Contents",

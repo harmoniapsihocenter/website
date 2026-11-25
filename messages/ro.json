@@ -449,19 +449,27 @@
   "Forms": {
     "consent": "Sunt de acord cu prelucrarea datelor conform <link>politicii de confidențialitate</link>.",
     "thanks": "Mulțumim!",
-    "backHome": "Înapoi la pagina principală"
+    "backHome": "Înapoi la pagina principală",
+    "errors": {
+      "required": "Câmp obligatoriu.",
+      "invalid": "Valoare invalidă.",
+      "email": "Adresa de email nu este validă.",
+      "phone": "Numărul de telefon nu este valid.",
+      "tooLong": "Textul este prea lung.",
+      "server": "Cererea nu a putut fi trimisă. Încercați din nou sau sunați-ne."
+    }
   },
   "BookingPage": {
     "metaTitle": "Programare online",
     "metaDescription": "Cereți o programare la psihiatru, psiholog, psihoterapeut sau logoped la Harmonia Psihocenter, Cluj-Napoca.",
     "title": "Programare",
-    "lede": "Alegeți serviciul, specialistul și ora potrivită. Cererea nu este încă o programare: recepția o verifică și revine cu o confirmare.",
+    "lede": "Alegeți serviciul, limba și specialistul. Cererea nu este încă o programare: recepția vă sună pentru a stabili data și ora.",
     "optionCes": "Evaluări pentru dosarul CES",
     "optionCas": "Consultație prin CAS (cu bilet de trimitere)",
     "nextTitle": "Ce urmează",
     "next": [
-      "Recepția verifică disponibilitatea specialistului ales.",
-      "Vă sunăm sau vă scriem pentru a confirma ziua și ora.",
+      "Recepția verifică disponibilitatea specialiștilor.",
+      "Vă sunăm pentru a stabili ziua și ora.",
       "Primiți confirmarea programării. Vă așteptăm!"
     ],
     "phoneTitle": "Preferați telefonul?",
@@ -470,16 +478,16 @@
   "Booking": {
     "steps": {
       "service": "Serviciul",
+      "language": "Limba consultației",
       "specialist": "Specialistul",
-      "time": "Data și ora",
       "location": "Locația",
+      "urgency": "Cât de urgent este?",
       "details": "Datele dumneavoastră"
     },
     "online": "Online",
     "onlineSub": "Consultație video",
     "any": "Oricare specialist disponibil",
-    "anyAssigned": "Oricare → {name}",
-    "anySub": "Vedeți toate intervalele libere, noi alegem specialistul",
+    "anySub": "Recepția alege specialistul potrivit, în funcție de disponibilitate",
     "sentTitle": "Cererea a fost trimisă",
     "sentText": "Recepția verifică disponibilitatea și vă contactează pentru a confirma programarea.",
     "again": "Programare nouă",
@@ -490,25 +498,23 @@
     "phone": "Telefon",
     "email": "Email",
     "notes": "Mențiuni (opțional)",
-    "notesPlaceholder": "De exemplu: programare pentru copil, limba preferată",
+    "notesPlaceholder": "De exemplu: programare pentru copil, intervale orare potrivite",
     "submit": "Trimite cererea",
-    "prevMonth": "Luna anterioară",
-    "nextMonth": "Luna următoare",
-    "weekdays": [
-      "L",
-      "Ma",
-      "Mi",
-      "J",
-      "V",
-      "S",
-      "D"
-    ],
-    "dayUnavailable": "{day}, indisponibil",
-    "slotBusy": "{time}, ocupat",
-    "busy": "ocupat",
-    "pickDay": "Alegeți o zi din calendar pentru a vedea orele libere.",
-    "free": "Liber",
-    "busyLegend": "Ocupat"
+    "languages": {
+      "ro": "Română",
+      "en": "English",
+      "hu": "Magyar"
+    },
+    "languageUnavailable": "{lang}, niciun specialist disponibil",
+    "urgency": {
+      "urgent": "Urgent",
+      "urgentSub": "Aș dori o programare cât mai curând",
+      "flexible": "Nu e urgent",
+      "flexibleSub": "Pot aștepta o dată potrivită"
+    },
+    "errors": {
+      "stale": "Opțiunea nu mai este disponibilă. Vă rugăm alegeți din nou."
+    }
   },
   "Legal": {
     "toc": "Cuprins",

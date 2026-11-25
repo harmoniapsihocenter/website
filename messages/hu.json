@@ -449,19 +449,27 @@
   "Forms": {
     "consent": "Hozzájárulok adataim kezeléséhez az <link>adatvédelmi szabályzat</link> szerint.",
     "thanks": "Köszönjük!",
-    "backHome": "Vissza a főoldalra"
+    "backHome": "Vissza a főoldalra",
+    "errors": {
+      "required": "Kötelező mező.",
+      "invalid": "Érvénytelen érték.",
+      "email": "Az email cím nem érvényes.",
+      "phone": "A telefonszám nem érvényes.",
+      "tooLong": "A szöveg túl hosszú.",
+      "server": "A kérést nem sikerült elküldeni. Próbálja újra, vagy hívjon minket."
+    }
   },
   "BookingPage": {
     "metaTitle": "Online időpontfoglalás",
     "metaDescription": "Kérjen időpontot pszichiáterhez, pszichológushoz, pszichoterapeutához vagy logopédushoz a kolozsvári Harmonia Psihocenterben.",
     "title": "Időpontfoglalás",
-    "lede": "Válassza ki a szolgáltatást, a szakembert és a megfelelő időpontot. A kérés még nem foglalás: a recepció ellenőrzi, és visszaigazolással jelentkezik.",
+    "lede": "Válassza ki a szolgáltatást, a nyelvet és a szakembert. A kérés még nem foglalás: a recepció felhívja, hogy egyeztessék a napot és az órát.",
     "optionCes": "Felmérések a CES-dossziéhoz",
     "optionCas": "Konzultáció CAS-támogatással (beutalóval)",
     "nextTitle": "Mi következik",
     "next": [
-      "A recepció ellenőrzi a választott szakember elérhetőségét.",
-      "Felhívjuk vagy írunk Önnek, hogy egyeztessük a napot és az órát.",
+      "A recepció ellenőrzi a szakemberek elérhetőségét.",
+      "Felhívjuk, hogy egyeztessük a napot és az órát.",
       "Megkapja az időpont visszaigazolását. Szeretettel várjuk!"
     ],
     "phoneTitle": "Inkább telefonálna?",
@@ -470,16 +478,16 @@
   "Booking": {
     "steps": {
       "service": "Szolgáltatás",
+      "language": "A konzultáció nyelve",
       "specialist": "Szakember",
-      "time": "Dátum és időpont",
       "location": "Helyszín",
+      "urgency": "Mennyire sürgős?",
       "details": "Az Ön adatai"
     },
     "online": "Online",
     "onlineSub": "Videókonzultáció",
     "any": "Bármely szabad szakember",
-    "anyAssigned": "Bármely → {name}",
-    "anySub": "Minden szabad időpontot lát, a szakembert mi választjuk",
+    "anySub": "A recepció választja ki a megfelelő szakembert, az elérhetőség szerint",
     "sentTitle": "Kérését elküldtük",
     "sentText": "A recepció ellenőrzi az elérhetőséget, és felveszi Önnel a kapcsolatot az időpont visszaigazolásához.",
     "again": "Új időpont",
@@ -490,25 +498,23 @@
     "phone": "Telefon",
     "email": "E-mail",
     "notes": "Megjegyzés (nem kötelező)",
-    "notesPlaceholder": "Például: gyermek részére, preferált nyelv",
+    "notesPlaceholder": "Például: gyermek részére, Önnek megfelelő időszakok",
     "submit": "Kérés elküldése",
-    "prevMonth": "Előző hónap",
-    "nextMonth": "Következő hónap",
-    "weekdays": [
-      "H",
-      "K",
-      "Sze",
-      "Cs",
-      "P",
-      "Szo",
-      "V"
-    ],
-    "dayUnavailable": "{day}, nem elérhető",
-    "slotBusy": "{time}, foglalt",
-    "busy": "foglalt",
-    "pickDay": "Válasszon egy napot a naptárban a szabad időpontokhoz.",
-    "free": "Szabad",
-    "busyLegend": "Foglalt"
+    "languages": {
+      "ro": "Română",
+      "en": "English",
+      "hu": "Magyar"
+    },
+    "languageUnavailable": "{lang}, nincs elérhető szakember",
+    "urgency": {
+      "urgent": "Sürgős",
+      "urgentSub": "Minél hamarabb szeretnék időpontot",
+      "flexible": "Ráér",
+      "flexibleSub": "Várhatok egy megfelelő időpontra"
+    },
+    "errors": {
+      "stale": "Ez a lehetőség már nem elérhető. Kérjük, válasszon újra."
+    }
   },
   "Legal": {
     "toc": "Tartalom",

@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { Clock, Phone } from "@phosphor-icons/react/ssr";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
-import { currentLocale, getLocations, getServices, getTeam, type Locale, type Location, type Service, type Specialist } from "@/lib/content";
+import { currentLocale, getLocations, getServices, getTeam, type Locale } from "@/lib/content";
+import { buildFlowData } from "@/lib/booking";
 import { pick } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/page-hero";
@@ -15,21 +16,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/programa
   return pageMetadata({ locale: (await params).locale as Locale, href: "/programare", title: tr("metaTitle"), description: tr("metaDescription") });
 }
 
-// Service options + who offers each (the service's `team` relation). CES/CAS reuse the matching service teams.
-// Plain serializable props for the client booking flow.
-const flowData = (services: Service[], team: Specialist[], locations: Location[], ces: string, cas: string) => {
-  const teamOf = (...slugs: string[]) => services.filter((s) => slugs.includes(s.slug)).flatMap((s) => s.team.map((p) => p.slug));
-  return {
-  services: [
-    ...services.map((s) => ({ value: s.slug, label: s.title, team: s.team.map((p) => p.slug), online: !!s.online })),
-    { value: "ces", label: ces, team: teamOf("psihologie-clinica", "psihiatrie-pediatrica", "logopedie"), online: false },
-    { value: "cas", label: cas, team: teamOf("psihiatrie-adulti", "psihiatrie-pediatrica"), online: false },
-  ].map((o) => ({ ...o, team: [...new Set(o.team)] })),
-  people: team.map((p) => ({ slug: p.slug, name: p.name, role: p.role, photo: p.photo?.url ?? null, locations: p.locations.map((l) => l.key) })),
-  places: locations.map((l) => ({ id: l.key, name: l.name, street: l.street ?? "" })),
-  };
-};
-
 export default async function BookingPage() {
   const locale = await currentLocale();
   const [tr, tc, services, team, locations] = await Promise.all([
@@ -39,7 +25,7 @@ export default async function BookingPage() {
     getTeam(locale),
     getLocations(locale),
   ]);
-  const flow = flowData(services, team, locations, tr("optionCes"), tr("optionCas"));
+  const flow = buildFlowData(services, team, locations, { ces: tr("optionCes"), cas: tr("optionCas") });
   const next = tr.raw("next") as string[];
   return (
     <>

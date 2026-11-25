@@ -1,11 +1,23 @@
+"use client";
+
+import { useId } from "react";
+import { useFormStatus } from "react-dom";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
-// Soft (rounded), native form controls. Design only for now: forms have no action until the Server Action is wired.
+// Soft (rounded), native form controls. `error` is the translated server-side message for the field.
 const control =
   "mt-2 block w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/70 transition focus:border-olive focus:outline-2 focus:outline-offset-0 focus:outline-olive/30";
 
-type Common = { label: string; name: string; required?: boolean; className?: string };
+type Common = { label: string; name: string; required?: boolean; className?: string; error?: string };
+
+function ErrorText({ id, error }: { id: string; error?: string }) {
+  return error ? (
+    <span id={id} className="mt-1.5 block text-sm font-medium text-red-700">
+      {error}
+    </span>
+  ) : null;
+}
 
 function Label({ label, required }: { label: string; required?: boolean }) {
   return (
@@ -16,11 +28,13 @@ function Label({ label, required }: { label: string; required?: boolean }) {
   );
 }
 
-export function Field({ label, name, required, className = "", ...rest }: Common & React.InputHTMLAttributes<HTMLInputElement>) {
+export function Field({ label, name, required, className = "", error, ...rest }: Common & React.InputHTMLAttributes<HTMLInputElement>) {
+  const id = useId();
   return (
     <label className={`block ${className}`}>
       <Label label={label} required={required} />
-      <input name={name} required={required} className={control} {...rest} />
+      <input name={name} required={required} aria-invalid={!!error || undefined} aria-describedby={error ? id : undefined} className={control} {...rest} />
+      <ErrorText id={id} error={error} />
     </label>
   );
 }
@@ -36,11 +50,13 @@ export function Select({ label, name, required, className = "", children }: Comm
   );
 }
 
-export function TextArea({ label, name, required, className = "", ...rest }: Common & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextArea({ label, name, required, className = "", error, ...rest }: Common & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const id = useId();
   return (
     <label className={`block ${className}`}>
       <Label label={label} required={required} />
-      <textarea name={name} required={required} rows={5} className={`${control} resize-y`} {...rest} />
+      <textarea name={name} required={required} rows={5} aria-invalid={!!error || undefined} aria-describedby={error ? id : undefined} className={`${control} resize-y`} {...rest} />
+      <ErrorText id={id} error={error} />
     </label>
   );
 }
@@ -63,11 +79,15 @@ export function Consent() {
   );
 }
 
-export function SubmitButton({ children }: { children: React.ReactNode }) {
+/** Disabled while its form's action runs, so a double tap on a slow phone sends once. Pass `pending` when the form submits via onSubmit. */
+export function SubmitButton({ children, pending: busy }: { children: React.ReactNode; pending?: boolean }) {
+  const pending = useFormStatus().pending || !!busy;
   return (
     <button
       type="submit"
-      className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full whitespace-nowrap bg-olive-700 px-8 text-sm font-semibold text-white transition hover:bg-olive-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive active:scale-[0.98]"
+      disabled={pending}
+      aria-busy={pending || undefined}
+      className="inline-flex disabled:cursor-wait disabled:opacity-60 min-h-12 shrink-0 items-center justify-center rounded-full whitespace-nowrap bg-olive-700 px-8 text-sm font-semibold text-white transition hover:bg-olive-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive active:scale-[0.98]"
     >
       {children}
     </button>
