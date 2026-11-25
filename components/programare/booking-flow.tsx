@@ -13,6 +13,7 @@ import {
   ANY,
   candidates,
   defaultLanguage,
+  exclude,
   LANGS,
   languagesFor,
   locationOptions,
@@ -58,7 +59,7 @@ export function BookingFromParams(data: FlowData) {
 export function BookingFlow({
   initialService = null,
   initialSpecialist = null,
-  ...flow
+  ...data
 }: FlowData & { initialService?: string | null; initialSpecialist?: string | null }) {
   const specialistFirst = !!initialSpecialist && !initialService;
   const order: Step[] = specialistFirst
@@ -69,29 +70,32 @@ export function BookingFlow({
   const tf = useTranslations("Forms");
   const pageLocale = useLocale() as Lang;
   const title = (step: Step) => t(`steps.${step}`);
+  // Options the server rejected (changed in the admin after the page loaded) are hidden from then on.
+  const [blocked, setBlocked] = useState<string[]>([]);
+  const flow = exclude(data, blocked);
   const person = (slug: string | null) => flow.people.find((p) => p.slug === slug);
 
-  const locOpts = (st: State) =>
-    st.service && st.language && st.specialist ? locationOptions(flow, st.service, st.language, st.specialist) : null;
+  const locOpts = (st: State, f = flow) =>
+    st.service && st.language && st.specialist ? locationOptions(f, st.service, st.language, st.specialist) : null;
 
   // Keeps the choices consistent after any change: drops what no longer fits, preselects the obvious.
-  function settle(n: State, picked: Partial<State>): State {
-    const svc = flow.services.find((o) => o.value === n.service);
+  function settle(n: State, picked: Partial<State>, f = flow): State {
+    const svc = f.services.find((o) => o.value === n.service);
     if (svc && n.specialist && n.specialist !== ANY && !svc.team.includes(n.specialist)) {
       // The side that wasn't just picked gives way.
       if ("specialist" in picked) n.service = null;
       else n.specialist = null;
     }
     if (n.service) {
-      const langs = languagesFor(flow, n.service, n.specialist);
+      const langs = languagesFor(f, n.service, n.specialist);
       if (!n.language || !langs.includes(n.language)) n.language = defaultLanguage(langs, pageLocale);
     }
     if (n.service && n.language && n.specialist) {
-      const pool = candidates(flow, n.service, n.language);
+      const pool = candidates(f, n.service, n.language);
       if (n.specialist === ANY ? !pool.length : !pool.some((p) => p.slug === n.specialist)) n.specialist = null;
     }
     if (n.specialist === ANY && !n.service) n.specialist = null;
-    const opts = locOpts(n);
+    const opts = locOpts(n, f);
     if (!opts || !opts.some((o) => o.value === n.location)) n.location = opts?.length === 1 ? opts[0].value : null;
     return n;
   }
@@ -107,6 +111,8 @@ export function BookingFlow({
   const [open, setOpen] = useState<Step>(() => firstOpen(s));
   const [stale, setStale] = useState<Step | null>(null);
   const [dismissed, setDismissed] = useState<BookingState | null>(null);
+  // Contact details survive a rejected submit (the details step unmounts while another step is reopened).
+  const [draft, setDraft] = useState({ name: "", phone: "", email: "", notes: "" });
 
   function choose(patch: Partial<State>) {
     const n = settle({ ...s, ...patch }, patch);
@@ -127,9 +133,13 @@ export function BookingFlow({
       });
     // A choice the server no longer accepts (changed in the admin meanwhile): reopen that step.
     if (r.status === "error") {
+      const text = (k: string) => String(form.get(k) ?? "");
+      setDraft({ name: text("name"), phone: text("phone"), email: text("email"), notes: text("notes") });
       const bad = CHOICES.find((c) => (r.errors as Partial<Record<BookingField, string>>)[c]);
       if (bad) {
-        const n = settle({ ...s, [bad]: null }, {});
+        const next = [...blocked, text(bad)];
+        setBlocked(next);
+        const n = settle({ ...s, [bad]: null }, {}, exclude(data, next));
         setS(n);
         setStale(bad);
         setOpen(bad);
@@ -359,10 +369,10 @@ export function BookingFlow({
                       <input type="text" name="website" tabIndex={-1} autoComplete="off" />
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <Field label={t("name")} name="name" autoComplete="name" required error={fieldError("name")} />
-                      <Field label={t("phone")} name="phone" type="tel" autoComplete="tel" required error={fieldError("phone")} />
-                      <Field label={t("email")} name="email" type="email" autoComplete="email" required className="sm:col-span-2" error={fieldError("email")} />
-                      <TextArea label={t("notes")} name="notes" className="sm:col-span-2" placeholder={t("notesPlaceholder")} maxLength={2000} error={fieldError("notes")} />
+                      <Field label={t("name")} name="name" autoComplete="name" required defaultValue={draft.name} error={fieldError("name")} />
+                      <Field label={t("phone")} name="phone" type="tel" autoComplete="tel" required defaultValue={draft.phone} error={fieldError("phone")} />
+                      <Field label={t("email")} name="email" type="email" autoComplete="email" required className="sm:col-span-2" defaultValue={draft.email} error={fieldError("email")} />
+                      <TextArea label={t("notes")} name="notes" className="sm:col-span-2" placeholder={t("notesPlaceholder")} maxLength={2000} defaultValue={draft.notes} error={fieldError("notes")} />
                     </div>
                     {state.status === "failed" && (
                       <p role="alert" className="rounded-2xl bg-lime-50 px-4 py-3 text-sm font-medium">

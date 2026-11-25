@@ -35,6 +35,16 @@ export function buildFlowData(services: Service[], team: Specialist[], locations
   };
 }
 
+/** The flow without options the server rejected (removed in the admin after the page loaded). */
+export function exclude(flow: FlowData, values: string[]): FlowData {
+  if (!values.length) return flow;
+  return {
+    services: flow.services.filter((s) => !values.includes(s.value)).map((s) => ({ ...s, team: s.team.filter((p) => !values.includes(p)) })),
+    people: flow.people.filter((p) => !values.includes(p.slug)),
+    places: flow.places.filter((p) => !values.includes(p.key)),
+  };
+}
+
 /** People in the service team who speak `lang` (any language when null). */
 export function candidates(flow: FlowData, service: string, lang: Lang | null): Person[] {
   const team = flow.services.find((s) => s.value === service)?.team ?? [];

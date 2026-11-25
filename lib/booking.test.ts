@@ -4,6 +4,7 @@ import {
   candidates,
   defaultLanguage,
   languagesFor,
+  exclude,
   localize,
   locationOptions,
   validateBooking,
@@ -116,4 +117,12 @@ test("localize swaps labels to the visitor's language", () => {
   assert.equal(d.serviceLabel, "Speech therapy");
   assert.equal(d.location?.name, "Zambilei practice");
   assert.equal(r.data.serviceLabel, "Logopedie"); // stored data stays as validated
+});
+
+test("exclude drops rejected options everywhere", () => {
+  const f = exclude(flow, ["b", "decembrie"]);
+  assert.deepEqual(f.people.map((p) => p.slug), ["a"]);
+  assert.deepEqual(f.services.find((s) => s.value === "logopedie")?.team, ["a"]);
+  assert.deepEqual(f.places.map((p) => p.key), ["zambilei"]);
+  assert.equal(exclude(flow, []), flow);
 });
