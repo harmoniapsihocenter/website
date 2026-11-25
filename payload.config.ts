@@ -14,6 +14,7 @@ import { Locations } from "./payload/collections/locations.ts";
 import { Legal } from "./payload/collections/legal.ts";
 import { Media } from "./payload/collections/media.ts";
 import { Site } from "./payload/globals/site.ts";
+import { BookingRequests } from "./payload/collections/booking-requests.ts";
 import { ro } from "@payloadcms/translations/languages/ro";
 import { en } from "@payloadcms/translations/languages/en";
 import { hu } from "@payloadcms/translations/languages/hu";
@@ -31,7 +32,7 @@ export default buildConfig({
     meta: { titleSuffix: " | Harmonia Admin", icons: [{ url: "/brand/mark.svg" }] },
   },
   i18n: { supportedLanguages: { ro, en, hu }, fallbackLanguage: "ro" },
-  collections: [Services, Tests, Conditions, Faq, Team, Prices, Locations, Legal, Media, Users],
+  collections: [BookingRequests, Services, Tests, Conditions, Faq, Team, Prices, Locations, Legal, Media, Users],
   globals: [Site],
   email: nodemailerAdapter({
     defaultFromAddress: "no-reply@harmoniapsihocenter.ro",
@@ -53,6 +54,7 @@ export default buildConfig({
         locations: navIcons.map,
         legal: navIcons.page,
         "global:site": navIcons.settings,
+        "booking-requests": navIcons.inbox,
       },
       footerLinks: [{ href: "/", icon: navIcons.globe, label: "Vezi site-ul" }],
     }),

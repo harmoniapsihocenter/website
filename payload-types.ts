@@ -67,16 +67,17 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
-    prices: Price;
-    team: Team;
+    'booking-requests': BookingRequest;
     services: Service;
     tests: Test;
     conditions: Condition;
     faq: Faq;
+    team: Team;
+    prices: Price;
     locations: Location;
     legal: Legal;
+    media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,16 +85,17 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    prices: PricesSelect<false> | PricesSelect<true>;
-    team: TeamSelect<false> | TeamSelect<true>;
+    'booking-requests': BookingRequestsSelect<false> | BookingRequestsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     tests: TestsSelect<false> | TestsSelect<true>;
     conditions: ConditionsSelect<false> | ConditionsSelect<true>;
     faq: FaqSelect<false> | FaqSelect<true>;
+    team: TeamSelect<false> | TeamSelect<true>;
+    prices: PricesSelect<false> | PricesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     legal: LegalSelect<false> | LegalSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -139,29 +141,59 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "booking-requests".
  */
-export interface User {
+export interface BookingRequest {
   id: number;
+  status: 'new' | 'contacted' | 'scheduled' | 'closed';
+  urgency: 'urgent' | 'flexible';
+  name: string;
+  phone: string;
+  email: string;
+  service?: (number | null) | Service;
+  serviceLabel: string;
+  language: 'ro' | 'en' | 'hu';
+  /**
+   * Gol = oricare specialist disponibil
+   */
+  specialist?: (number | null) | Team;
+  location?: (number | null) | Location;
+  online?: boolean | null;
+  notes?: string | null;
+  locale: 'ro' | 'en' | 'hu';
+  internalNote?: string | null;
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  _order?: string | null;
+  slug: string;
+  title: string;
+  summary?: string | null;
+  image?: (number | null) | Media;
+  intro?: string | null;
+  forWhom?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        text: string;
+        id?: string | null;
       }[]
     | null;
-  password?: string | null;
-  collection: 'users';
+  steps?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  prices?: (number | Price)[] | null;
+  team?: (number | Team)[] | null;
+  online?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -246,36 +278,6 @@ export interface Location {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services".
- */
-export interface Service {
-  id: number;
-  _order?: string | null;
-  slug: string;
-  title: string;
-  summary?: string | null;
-  image?: (number | null) | Media;
-  intro?: string | null;
-  forWhom?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  steps?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  prices?: (number | Price)[] | null;
-  team?: (number | Team)[] | null;
-  online?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tests".
  */
 export interface Test {
@@ -336,6 +338,32 @@ export interface Legal {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -359,20 +387,8 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
-      } | null)
-    | ({
-        relationTo: 'media';
-        value: number | Media;
-      } | null)
-    | ({
-        relationTo: 'prices';
-        value: number | Price;
-      } | null)
-    | ({
-        relationTo: 'team';
-        value: number | Team;
+        relationTo: 'booking-requests';
+        value: number | BookingRequest;
       } | null)
     | ({
         relationTo: 'services';
@@ -391,12 +407,28 @@ export interface PayloadLockedDocument {
         value: number | Faq;
       } | null)
     | ({
+        relationTo: 'team';
+        value: number | Team;
+      } | null)
+    | ({
+        relationTo: 'prices';
+        value: number | Price;
+      } | null)
+    | ({
         relationTo: 'locations';
         value: number | Location;
       } | null)
     | ({
         relationTo: 'legal';
         value: number | Legal;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -442,86 +474,23 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "booking-requests_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  updatedAt?: T;
-  createdAt?: T;
+export interface BookingRequestsSelect<T extends boolean = true> {
+  status?: T;
+  urgency?: T;
+  name?: T;
+  phone?: T;
   email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "prices_select".
- */
-export interface PricesSelect<T extends boolean = true> {
-  _order?: T;
-  key?: T;
-  category?: T;
-  name?: T;
-  price?: T;
-  cas?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team_select".
- */
-export interface TeamSelect<T extends boolean = true> {
-  _order?: T;
-  slug?: T;
-  name?: T;
-  role?: T;
-  category?: T;
-  locations?: T;
-  photo?: T;
-  bio?: T;
-  specialties?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  languages?: T;
-  oldUrls?:
-    | T
-    | {
-        ro?: T;
-        en?: T;
-        hu?: T;
-      };
+  service?: T;
+  serviceLabel?: T;
+  language?: T;
+  specialist?: T;
+  location?: T;
+  online?: T;
+  notes?: T;
+  locale?: T;
+  internalNote?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -594,6 +563,50 @@ export interface FaqSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team_select".
+ */
+export interface TeamSelect<T extends boolean = true> {
+  _order?: T;
+  slug?: T;
+  name?: T;
+  role?: T;
+  category?: T;
+  locations?: T;
+  photo?: T;
+  bio?: T;
+  specialties?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  languages?: T;
+  oldUrls?:
+    | T
+    | {
+        ro?: T;
+        en?: T;
+        hu?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prices_select".
+ */
+export interface PricesSelect<T extends boolean = true> {
+  _order?: T;
+  key?: T;
+  category?: T;
+  name?: T;
+  price?: T;
+  cas?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "locations_select".
  */
 export interface LocationsSelect<T extends boolean = true> {
@@ -626,6 +639,47 @@ export interface LegalSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
