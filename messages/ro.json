@@ -505,7 +505,6 @@
       "en": "English",
       "hu": "Magyar"
     },
-    "languageUnavailable": "{lang}, niciun specialist disponibil",
     "urgency": {
       "urgent": "Urgent",
       "urgentSub": "Aș dori o programare cât mai curând",
@@ -514,7 +513,8 @@
     },
     "errors": {
       "stale": "Opțiunea nu mai este disponibilă. Vă rugăm alegeți din nou."
-    }
+    },
+    "pageLanguage": "Limba acestui site"
   },
   "Legal": {
     "toc": "Cuprins",

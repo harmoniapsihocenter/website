@@ -505,7 +505,6 @@
       "en": "English",
       "hu": "Magyar"
     },
-    "languageUnavailable": "{lang}, nincs elérhető szakember",
     "urgency": {
       "urgent": "Sürgős",
       "urgentSub": "Minél hamarabb szeretnék időpontot",
@@ -514,7 +513,8 @@
     },
     "errors": {
       "stale": "Ez a lehetőség már nem elérhető. Kérjük, válasszon újra."
-    }
+    },
+    "pageLanguage": "Az oldal nyelve"
   },
   "Legal": {
     "toc": "Tartalom",

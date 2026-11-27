@@ -17,7 +17,7 @@ reception sees the open requests and a few numbers, and changes a request's stat
 
 1. New booking flow, mobile-first, in this order:
    1. **Service**
-   2. **Language** of the consultation (ro / en / hu). The default is the page's locale.
+   2. **Language** of the consultation (ro / en / hu). The visitor picks it; the page's language is highlighted, not preselected.
    3. **Specialist.** Only specialists who offer the service **and** speak the language, plus
       "Any specialist" (no specialist is assigned).
    4. **Location.** Shown only when the chosen specialist (or, with "any", the possible specialists)
@@ -129,9 +129,9 @@ with "Modifică", view transitions, focus moves to the open step, progress dots)
 the mock availability and the `date/time/assigned` state.
 
 - `Person` gets `languages: string[]`; `flowData` in `app/[locale]/programare/page.tsx` passes it.
-- Language step: three tiles (Română / English / Magyar), preselected with the page locale, so the step
-  shows as done and the visitor only edits it when needed. A language with no matching specialist for the
-  service is disabled.
+- Language step: only the languages the service's specialists (or the chosen specialist) offer. The page's
+  language comes first, marked "language of this site", but is never preselected (changed 2026-11-27 at the
+  user's request). Set automatically only when one language is possible.
 - Specialist step: filtered by service + language. "Any" stays first.
 - Location step: options = locations of the chosen specialist, or the union over the possible
   specialists for "any"; plus "Online" when the service is online. Auto-set and hidden when only one.

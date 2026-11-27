@@ -505,7 +505,6 @@
       "en": "English",
       "hu": "Magyar"
     },
-    "languageUnavailable": "{lang}, no specialist available",
     "urgency": {
       "urgent": "Urgent",
       "urgentSub": "I would like an appointment as soon as possible",
@@ -514,7 +513,8 @@
     },
     "errors": {
       "stale": "This option is no longer available. Please choose again."
-    }
+    },
+    "pageLanguage": "Language of this site"
   },
   "Legal": {
     "toc": "Contents",

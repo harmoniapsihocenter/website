@@ -12,7 +12,7 @@ import { submitBooking } from "@/app/[locale]/programare/actions";
 import {
   ANY,
   candidates,
-  defaultLanguage,
+  autoLanguage,
   exclude,
   LANGS,
   languagesFor,
@@ -88,7 +88,7 @@ export function BookingFlow({
     }
     if (n.service) {
       const langs = languagesFor(f, n.service, n.specialist);
-      if (!n.language || !langs.includes(n.language)) n.language = defaultLanguage(langs, pageLocale);
+      if (!n.language || !langs.includes(n.language)) n.language = autoLanguage(langs);
     }
     if (n.service && n.language && n.specialist) {
       const pool = candidates(f, n.service, n.language);
@@ -267,25 +267,25 @@ export function BookingFlow({
                 )}
 
                 {step === "language" && (
-                  <ul className="grid grid-cols-3 gap-2">
-                    {LANGS.map((l) => {
-                      const ok = !s.service || languagesFor(flow, s.service, s.specialist).includes(l);
-                      return (
+                  // Only languages the service's specialists offer; the site's language goes first, marked, never preselected.
+                  <ul className="grid gap-2 sm:grid-cols-3">
+                    {(s.service ? languagesFor(flow, s.service, s.specialist) : LANGS)
+                      .toSorted((a, b) => Number(b === pageLocale) - Number(a === pageLocale))
+                      .map((l) => (
                         <li key={l}>
                           <button
                             type="button"
-                            lang={l}
-                            disabled={!ok}
                             aria-pressed={s.language === l}
-                            aria-label={ok ? undefined : t("languageUnavailable", { lang: t(`languages.${l}`) })}
                             onClick={() => choose({ language: l })}
-                            className={`${tile} min-h-14 justify-center px-3 py-3 text-sm font-semibold`}
+                            className={`${tile} min-h-14 flex-col items-start justify-center px-4 py-3 ${l === pageLocale ? "border-olive/60" : ""}`}
                           >
-                            {t(`languages.${l}`)}
+                            <span lang={l} className="text-sm font-semibold">
+                              {t(`languages.${l}`)}
+                            </span>
+                            {l === pageLocale && <span className="mt-0.5 text-xs text-olive-700">{t("pageLanguage")}</span>}
                           </button>
                         </li>
-                      );
-                    })}
+                      ))}
                   </ul>
                 )}
 

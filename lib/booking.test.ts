@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   candidates,
-  defaultLanguage,
+  autoLanguage,
   languagesFor,
   exclude,
   localize,
@@ -54,10 +54,10 @@ test("languagesFor specialist", () => {
   assert.deepEqual(languagesFor(flow, "logopedie", "any"), ["ro", "hu"]);
 });
 
-test("defaultLanguage", () => {
-  assert.equal(defaultLanguage(["ro", "hu"], "hu"), "hu");
-  assert.equal(defaultLanguage(["ro"], "hu"), "ro");
-  assert.equal(defaultLanguage([], "ro"), null);
+test("autoLanguage picks only when there is no choice", () => {
+  assert.equal(autoLanguage(["ro", "hu"]), null);
+  assert.equal(autoLanguage(["ro"]), "ro");
+  assert.equal(autoLanguage([]), null);
 });
 
 test("locationOptions any", () => {

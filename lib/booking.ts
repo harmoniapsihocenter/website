@@ -58,8 +58,8 @@ export function languagesFor(flow: FlowData, service: string | null, specialist:
   return LANGS.filter((l) => who.some((p) => p.languages.includes(l)));
 }
 
-export const defaultLanguage = (available: Lang[], pageLocale: Lang): Lang | null =>
-  available.includes(pageLocale) ? pageLocale : (available[0] ?? null);
+/** The visitor picks the language; it is set for them only when there is no choice. */
+export const autoLanguage = (available: Lang[]): Lang | null => (available.length === 1 ? available[0] : null);
 
 /** Places of the specialist (or of every candidate for "any"), plus "online" for online services. Online label is the UI's job. */
 export function locationOptions(flow: FlowData, service: string, lang: Lang, specialist: string) {
