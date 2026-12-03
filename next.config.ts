@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
     // Free-tier quota: only the widths our `sizes` need (1x/2x), WebP only, cache a year.
-    deviceSizes: [640, 828, 1080, 1440, 1920],
+    deviceSizes: [640, 828, 1080, 1200, 1440, 1920],
     imageSizes: [64, 128, 256, 384],
     formats: ["image/webp"],
     minimumCacheTTL: 31536000,
