@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -75,6 +75,7 @@ const toTest = (x: PayloadTest): Test => ({ ...x, price: isObj<Price>(x.price) ?
 
 export async function getSite(): Promise<Site> {
   "use cache";
+  cacheLife("max");
   cacheTag("site");
   const payload = await getPayload({ config });
   const site = await payload.findGlobal({ slug: "site" });
@@ -83,6 +84,7 @@ export async function getSite(): Promise<Site> {
 
 export async function getLocations(locale: Locale): Promise<Location[]> {
   "use cache";
+  cacheLife("max");
   cacheTag("locations", "media");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "locations", locale, depth: 1, sort: "id", limit: 0, pagination: false });
@@ -91,6 +93,7 @@ export async function getLocations(locale: Locale): Promise<Location[]> {
 
 export async function getTeam(locale: Locale): Promise<Specialist[]> {
   "use cache";
+  cacheLife("max");
   cacheTag("team", "locations", "media");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "team", locale, depth: 1, sort: "_order", limit: 0, pagination: false });
@@ -99,6 +102,7 @@ export async function getTeam(locale: Locale): Promise<Specialist[]> {
 
 export async function getSpecialist(slug: string, locale: Locale): Promise<Specialist | null> {
   "use cache";
+  cacheLife("max");
   cacheTag("team", "locations", "media");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "team", locale, depth: 1, where: { slug: { equals: slug } }, limit: 1, pagination: false });
@@ -107,6 +111,7 @@ export async function getSpecialist(slug: string, locale: Locale): Promise<Speci
 
 export async function getServices(locale: Locale): Promise<Service[]> {
   "use cache";
+  cacheLife("max");
   cacheTag("services", "prices", "team", "locations", "media");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "services", locale, depth: 2, sort: "_order", limit: 0, pagination: false });
@@ -115,6 +120,7 @@ export async function getServices(locale: Locale): Promise<Service[]> {
 
 export async function getService(slug: string, locale: Locale): Promise<Service | null> {
   "use cache";
+  cacheLife("max");
   cacheTag("services", "prices", "team", "locations", "media");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "services", locale, depth: 2, where: { slug: { equals: slug } }, limit: 1, pagination: false });
@@ -123,6 +129,7 @@ export async function getService(slug: string, locale: Locale): Promise<Service 
 
 export async function getPrices(locale: Locale): Promise<Price[]> {
   "use cache";
+  cacheLife("max");
   cacheTag("prices");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "prices", locale, sort: "_order", limit: 0, pagination: false });
@@ -134,6 +141,7 @@ export const pricesByKey = (prices: Price[], keys: string[]) => keys.flatMap((k)
 
 export async function getFaq(locale: Locale): Promise<Faq[]> {
   "use cache";
+  cacheLife("max");
   cacheTag("faq");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "faq", locale, sort: "_order", limit: 0, pagination: false });
@@ -142,6 +150,7 @@ export async function getFaq(locale: Locale): Promise<Faq[]> {
 
 export async function getTests(locale: Locale): Promise<Test[]> {
   "use cache";
+  cacheLife("max");
   cacheTag("tests", "prices");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "tests", locale, depth: 1, sort: "id", limit: 0, pagination: false });
@@ -150,6 +159,7 @@ export async function getTests(locale: Locale): Promise<Test[]> {
 
 export async function getConditions(locale: Locale): Promise<Condition[]> {
   "use cache";
+  cacheLife("max");
   cacheTag("conditions");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "conditions", locale, sort: "_order", limit: 0, pagination: false });
@@ -158,6 +168,7 @@ export async function getConditions(locale: Locale): Promise<Condition[]> {
 
 export async function getLegal(slug: string, locale: Locale): Promise<Legal | null> {
   "use cache";
+  cacheLife("max");
   cacheTag("legal");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "legal", locale, where: { slug: { equals: slug } }, limit: 1, pagination: false });
@@ -166,6 +177,7 @@ export async function getLegal(slug: string, locale: Locale): Promise<Legal | nu
 
 export async function getSlugs(collection: "team" | "services"): Promise<string[]> {
   "use cache";
+  cacheLife("max");
   cacheTag(collection);
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection, depth: 0, select: { slug: true }, sort: "_order", limit: 0, pagination: false });
