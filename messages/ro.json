@@ -183,9 +183,9 @@
     "imageAlt": "Recepția Harmonia Psihocenter, cu logo pe peretele verde",
     "storyTitle": "Povestea noastră",
     "story": [
-      "Istoria centrului Harmonia Psihocenter datează din 2021, când am deschis porțile unui cabinet psihiatric pentru pacienții noștri. Fondatorii sunt Dr. Vaida Ildikó, psihiatru, și soțul ei Vaida István Gellért, preot reformat. Amândoi cred că este important să păstrăm și să protejăm sănătatea spirituală ca să trăim viața de zi cu zi în armonie interioară și pentru a menține relații sănătoase cu oamenii din jurul nostru.",
+      "Istoria centrului Harmonia Psihocenter datează din 2021, când am deschis porțile unui cabinet de psihiatrie pentru pacienții noștri. Fondatorii sunt Dr. Vaida Ildikó, psihiatru, și soțul ei Vaida István Gellért, preot reformat. Amândoi cred că este important să păstrăm și să protejăm sănătatea sufletească, ca să trăim viața de zi cu zi în armonie interioară și să menținem relații sănătoase cu oamenii din jurul nostru.",
       "Ulterior, centrul nostru de sănătate mintală s-a extins pentru a include psihologie, psihiatrie pediatrică, logopedie și alte domenii de specializare.",
-      "În ultimii ani, am reușit să creăm un centru de sănătate mintală prietenos, în care pacienții adulți și copii sunt bineveniți. Specialiștii noștri – psihiatri, psihologi, psihoterapeuți și logopezi – își sprijină pacienții cu experiență și metode moderne."
+      "În ultimii ani, am reușit să creăm un centru de sănătate mintală prietenos, în care adulții și copiii sunt bineveniți. Specialiștii noștri – psihiatri, psihologi, psihoterapeuți și logopezi – își sprijină pacienții cu experiență și metode moderne."
     ],
     "factYear": "anul înființării",
     "factTeam": "specialiști",
@@ -364,7 +364,7 @@
     "steps": [
       "Cereți bilet de trimitere de la medicul de familie.",
       "Sunați-ne pentru a afla locurile disponibile luna aceasta.",
-      "Veniți la consultație. Costul este decontat prin CAS."
+      "Veniți la consultație. Consultația poate fi decontată de CAS, în limita fondurilor lunare."
     ],
     "phoneLabel": "Programări CAS · {place}",
     "coveredTitle": "Ce este decontat",

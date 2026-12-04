@@ -182,3 +182,20 @@ Open:
   until the clinic sends photos.
 - D1 (home-visit price, Cluj-Napoca vs. county) and D2 (ramp per location): need the clinic's answer.
 - Specialist languages (K1): confirm the list per specialist.
+
+### Review round (4 subagents: coverage + code, Romanian, Hungarian + English, rendered pages + redirects)
+
+Applied: legal texts (no ANPC/SAL — it does not cover health services; complaints to DSP Cluj / professional
+colleges; Gmail listed as a recipient; health data sent through the contact form; required fields notice;
+Law 46/2003; payment methods incl. online sessions; Hungarian legal terms), CAS wording „poate fi decontată”,
+About text in Romanian, „paediatric” in English, grammar fixes in team and condition texts.
+
+Not applied, on purpose:
+
+- P2 status in the `role` of cristina-szekely and laszlo-boglarka: their supervision / training is about
+  psychotherapy only; their main title (paediatric psychiatrist, clinical psychologist) is full. The status is
+  on the psychotherapy specialty.
+- Laura Barariu's Hungarian bio is a different, longer text than ro/en — the specialist should confirm which is
+  current.
+- Hungarian „mentálhigiénés központ” stays (correct in Hungarian; the audit named only ro/en).
+- Old sitemap URLs: redirect them once `app/sitemap.ts` exists (there is no sitemap yet).

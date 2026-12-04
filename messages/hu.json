@@ -364,7 +364,7 @@
     "steps": [
       "Kérjen beutalót a háziorvosától.",
       "Hívjon minket az e havi szabad időpontokért.",
-      "Jöjjön el a konzultációra. A költséget az Egészségbiztosítási Pénztár (CAS) fedezi."
+      "Jöjjön el a konzultációra. A költséget az Egészségbiztosítási Pénztár (CAS) fedezheti, a havi keret erejéig."
     ],
     "phoneLabel": "CAS-időpontok · {place}",
     "coveredTitle": "Mit fedez a támogatás",

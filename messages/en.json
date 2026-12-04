@@ -184,7 +184,7 @@
     "storyTitle": "Our story",
     "story": [
       "The history of Harmonia Psihocenter dates back to 2021, when we opened the doors of a psychiatric office for our patients. The founders are Dr. Ildikó Vaida, a psychiatrist, and her husband István Gellért Vaida, a Reformed pastor. We both believe that it is essential to maintain and protect our mental health, to live our daily lives in inner harmony and to maintain healthy relationships with the people around us.",
-      "Our mental health centre has since expanded to include psychology, pediatric psychiatry, speech and language therapy, and other specialty areas.",
+      "Our mental health centre has since expanded to include psychology, paediatric psychiatry, speech and language therapy, and other specialty areas.",
       "In recent years, we have created a friendly mental health centre where adult and child patients are equally welcome. Our specialists – psychiatrists, psychologists, psychotherapists and speech therapists – support our patients with experience and up-to-date methods."
     ],
     "factYear": "year founded",
@@ -364,7 +364,7 @@
     "steps": [
       "Ask your family doctor for a referral.",
       "Call us to find out this month's available slots.",
-      "Come to the consultation. The cost is covered by the Health Insurance House (CAS)."
+      "Come to the consultation. The cost can be covered by the Health Insurance House (CAS), subject to its monthly budget."
     ],
     "phoneLabel": "CAS appointments · {place}",
     "coveredTitle": "What is covered",
