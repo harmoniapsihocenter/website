@@ -34,7 +34,7 @@ export function ThankYou({
       ref={ref}
       onClose={onClose}
       aria-labelledby="ty-title"
-      className="ty fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto bg-paper p-0 text-ink backdrop:bg-transparent"
+      className="ty fixed inset-0 m-0 size-full max-h-none max-w-none overflow-x-hidden overflow-y-auto bg-paper p-0 text-ink backdrop:bg-transparent"
     >
       <div aria-hidden className="ty-glow pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_42%,var(--color-lime-100),transparent)]" />
       <Image
@@ -53,11 +53,11 @@ export function ThankYou({
         className="ty-sway pointer-events-none absolute -right-16 -bottom-12 w-56 rotate-[160deg] opacity-40 sm:w-80"
       />
 
-      <div className="relative mx-auto flex min-h-full max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
-        <div className="relative grid size-28 place-items-center">
+      <div className="relative mx-auto flex min-h-full max-w-xl flex-col items-center justify-center px-4 py-10 text-center sm:py-16">
+        <div className="relative grid size-20 shrink-0 place-items-center sm:size-28">
           <span aria-hidden className="ty-ripple absolute inset-0 rounded-full bg-lime" />
           <span aria-hidden className="ty-ripple absolute inset-0 rounded-full bg-lime" style={{ "--d": "0.5s" } as React.CSSProperties} />
-          <svg viewBox="0 0 112 112" className="ty-pop relative size-28" aria-hidden>
+          <svg viewBox="0 0 112 112" className="ty-pop relative size-20 sm:size-28" aria-hidden>
             <circle cx="56" cy="56" r="54" className="fill-olive" />
             <circle cx="56" cy="56" r="46" pathLength={1} className="ty-draw fill-none stroke-lime/60 [stroke-width:2]" />
             <path
@@ -69,7 +69,7 @@ export function ThankYou({
           </svg>
         </div>
 
-        <p className="ty-up mt-10 text-xs font-semibold tracking-[0.18em] text-olive uppercase" style={{ "--d": "0.55s" } as React.CSSProperties}>
+        <p className="ty-up mt-6 text-xs sm:mt-10 font-semibold tracking-[0.18em] text-olive uppercase" style={{ "--d": "0.55s" } as React.CSSProperties}>
           {t("thanks")}
         </p>
         <h2 id="ty-title" className="ty-up mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl" style={{ "--d": "0.65s" } as React.CSSProperties}>
@@ -79,11 +79,11 @@ export function ThankYou({
           {text}
         </p>
         {children && (
-          <div className="ty-up mt-8 w-full" style={{ "--d": "0.85s" } as React.CSSProperties}>
+          <div className="ty-up mt-6 w-full sm:mt-8" style={{ "--d": "0.85s" } as React.CSSProperties}>
             {children}
           </div>
         )}
-        <div className="ty-up mt-10 flex flex-col items-center gap-3 sm:flex-row" style={{ "--d": "0.95s" } as React.CSSProperties}>
+        <div className="ty-up mt-8 flex flex-col items-center gap-3 sm:mt-10 sm:flex-row" style={{ "--d": "0.95s" } as React.CSSProperties}>
           <ButtonLink href="/">{t("backHome")}</ButtonLink>
           <button
             type="button"

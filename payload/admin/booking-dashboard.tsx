@@ -124,7 +124,7 @@ const CSS = `
 .hb-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin-bottom:1rem}
 .hb-head h2{margin:0}
 .hb-head a{font-weight:600;color:var(--prisma-accent)}
-.hb ul{list-style:none;margin:0;padding:0}
+.hb :where(ul){list-style:none;margin:0;padding:0}
 .hb-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:1rem}
 @media (min-width:900px){.hb-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .hb-tile{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.25rem;border-radius:16px;background:var(--theme-elevation-0);box-shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(0 0 0/.12)}
