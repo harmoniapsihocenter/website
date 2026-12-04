@@ -155,3 +155,30 @@ is correct and stays.
 
 - `/v1` (frozen old design).
 - A cookie consent banner / GTM — separate task; K2 only removes the false references now.
+
+## Status (2026-12-04)
+
+Done (code, `content/*.json` and the production database):
+
+- K1, R1–R15, H1–H10, E1–E3, P1–P3, R13 (incl. FAQ), R14, D3 (Köntes Tünde Beáta lists English).
+- K5: **Vaida** everywhere (team name and profile slug already used it); ro/hu family-first, en given-first.
+  The team `name` field is not localized, so profile headings stay „Dr. Vaida Ildikó” in English too.
+- K2–K4: the three legal pages are rewritten for the clinic (drafts, see below). The booking consent checkbox now
+  names health data explicitly (GDPR art. 9).
+- 301 map for every old `.html` URL: `redirects.ts`.
+
+Defaults chosen without the clinic — confirm before launch:
+
+- K5 spelling „Vaida” (not „Vajda”).
+- R10 hospital name: Spitalul Clinic Județean de Urgență Cluj-Napoca / Kolozs Megyei Sürgősségi Klinikai Kórház.
+- P2 wording: „(în supervizare)”, „(în formare)”, „(sub supervizare)”.
+- Legal texts: 12-month retention for booking requests and messages, „at least 24 hours” cancellation notice,
+  payment at the clinic after the consultation, processors Vercel / Neon / email provider. **A lawyer must approve
+  the three texts before launch.**
+
+Open:
+
+- P4: no high-resolution real clinic photo exists (largest is 763 px wide); the AI hero image and its label stay
+  until the clinic sends photos.
+- D1 (home-visit price, Cluj-Napoca vs. county) and D2 (ramp per location): need the clinic's answer.
+- Specialist languages (K1): confirm the list per specialist.

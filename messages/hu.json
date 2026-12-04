@@ -115,13 +115,13 @@
     "About": {
       "eyebrow": "Rólunk",
       "title": "Egy csapat gyermekekért és felnőttekért",
-      "statement": "A Harmonia 2021-ben indult Dr. Vajda Ildikó pszichiáter és férje, Vajda István Gellért református lelkész kezdeményezésére. Mindketten hiszik, hogy a lelki egészségünkre való odafigyelés segít harmóniában élni önmagunkkal és a környezetünkkel. Ma pszichiáterek, pszichológusok, pszichoterapeuták és logopédusok dolgoznak együtt gyermekekért és felnőttekért, tabuk nélkül a segítségkérés körül.",
+      "statement": "A Harmonia 2021-ben indult Dr. Vaida Ildikó pszichiáter és férje, Vaida István Gellért református lelkész kezdeményezésére. Mindketten hiszik, hogy a lelki egészségünkre való odafigyelés segít harmóniában élni önmagunkkal és a környezetünkkel. Ma pszichiáterek, pszichológusok, pszichoterapeuták és logopédusok dolgoznak együtt gyermekekért és felnőttekért, tabuk nélkül a segítségkérés körül.",
       "story": "A Harmonia története",
       "factYear": "alapítás éve",
       "factTeam": "szakember",
       "factLocations": "rendelő Kolozsváron",
-      "photoAlt": "Dr. Vajda Ildikó és Vajda István Gellért, a Harmonia Psihocenter alapítói",
-      "foundersNames": "Dr. Vajda Ildikó és Vajda István Gellért",
+      "photoAlt": "Dr. Vaida Ildikó és Vaida István Gellért, a Harmonia Psihocenter alapítói",
+      "foundersNames": "Dr. Vaida Ildikó és Vaida István Gellért",
       "founders": "A Harmonia Psihocenter alapítói"
     },
     "Team": {
@@ -183,7 +183,7 @@
     "imageAlt": "A Harmonia Psihocenter recepciója, logóval a zöld falon",
     "storyTitle": "Történetünk",
     "story": [
-      "A Harmonia Psihocenter alapítói Dr. Vajda Ildikó pszichiáter szakorvos és Vajda István Gellért református lelkipásztor. Mindkettőnk számára fontos a lelki egészség megőrzése és a mentális jólét védelme ahhoz, hogy belső harmóniával éljük a mindennapjainkat, és egészséges emberi kapcsolatokat tartsunk fenn környezetünkkel.",
+      "A Harmonia Psihocenter alapítói Dr. Vaida Ildikó pszichiáter szakorvos és Vaida István Gellért református lelkipásztor. Mindkettőnk számára fontos a lelki egészség megőrzése és a mentális jólét védelme ahhoz, hogy belső harmóniával éljük a mindennapjainkat, és egészséges emberi kapcsolatokat tartsunk fenn környezetünkkel.",
       "Kezdetben egy pszichiátriai rendelővel nyitottuk meg kapuinkat pácienseink előtt, a későbbiekben mentálhigiénés központunk tovább bővült pszichológia, gyermekpszichiátria, logopédia és egyéb szakágakkal.",
       "Az elmúlt években sikerült létrehoznunk egy barátságos, otthonos mentálhigiénés központot, ahová felnőtt és gyermek pácienseink egyaránt szívesen térnek be. Szakembereink – pszichiáterek, pszichológusok, pszichoterapeuták és logopédusok – tapasztalattal és korszerű módszerekkel támogatják pácienseiket."
     ],
@@ -447,7 +447,7 @@
     }
   },
   "Forms": {
-    "consent": "Hozzájárulok adataim kezeléséhez az <link>adatvédelmi szabályzat</link> szerint.",
+    "consent": "Hozzájárulok, hogy adataimat – a kérésben szereplő egészségügyi információkat is – az időpontfoglaláshoz az <link>adatvédelmi szabályzat</link> szerint kezeljék.",
     "thanks": "Köszönjük!",
     "backHome": "Vissza a főoldalra",
     "errors": {

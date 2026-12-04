@@ -115,13 +115,13 @@
     "About": {
       "eyebrow": "About us",
       "title": "One team, for children and adults",
-      "statement": "Harmonia was founded in 2021 on the initiative of Dr. Vaida Ildikó, psychiatrist, and her husband, Vaida István Gellért, a Reformed minister. Both believe that caring for our mental health helps us live in harmony with ourselves and with those around us. Today, psychiatrists, psychologists, psychotherapists and speech therapists work together, for children and adults, with no taboo around asking for help.",
+      "statement": "Harmonia was founded in 2021 on the initiative of Dr. Ildikó Vaida, psychiatrist, and her husband, István Gellért Vaida, a Reformed minister. Both believe that caring for our mental health helps us live in harmony with ourselves and with those around us. Today, psychiatrists, psychologists, psychotherapists and speech therapists work together, for children and adults, with no taboo around asking for help.",
       "story": "The Harmonia story",
       "factYear": "year founded",
       "factTeam": "specialists",
       "factLocations": "clinics in Cluj",
-      "photoAlt": "Dr. Vaida Ildikó and Vaida István Gellért, founders of Harmonia Psihocenter",
-      "foundersNames": "Dr. Vaida Ildikó and Vaida István Gellért",
+      "photoAlt": "Dr. Ildikó Vaida and István Gellért Vaida, founders of Harmonia Psihocenter",
+      "foundersNames": "Dr. Ildikó Vaida and István Gellért Vaida",
       "founders": "Founders of Harmonia Psihocenter"
     },
     "Team": {
@@ -183,7 +183,7 @@
     "imageAlt": "Harmonia Psihocenter reception, with the logo on the green wall",
     "storyTitle": "Our story",
     "story": [
-      "The history of Harmonia Psihocenter dates back to 2021, when we opened the doors of a psychiatric office for our patients. The founders are Dr. Ildikó Vajda, a psychiatrist, and her husband István Gellért Vajda, a Reformed pastor. We both believe that it is essential to maintain and protect our mental health, to live our daily lives in inner harmony and to maintain healthy relationships with the people around us.",
+      "The history of Harmonia Psihocenter dates back to 2021, when we opened the doors of a psychiatric office for our patients. The founders are Dr. Ildikó Vaida, a psychiatrist, and her husband István Gellért Vaida, a Reformed pastor. We both believe that it is essential to maintain and protect our mental health, to live our daily lives in inner harmony and to maintain healthy relationships with the people around us.",
       "Our mental health centre has since expanded to include psychology, pediatric psychiatry, speech and language therapy, and other specialty areas.",
       "In recent years, we have created a friendly mental health centre where adult and child patients are equally welcome. Our specialists – psychiatrists, psychologists, psychotherapists and speech therapists – support our patients with experience and up-to-date methods."
     ],
@@ -447,7 +447,7 @@
     }
   },
   "Forms": {
-    "consent": "I agree to the processing of my data in accordance with the <link>privacy policy</link>.",
+    "consent": "I agree to the processing of my data, including any health information in my request, to book my appointment, in accordance with the <link>privacy policy</link>.",
     "thanks": "Thank you!",
     "backHome": "Back to the home page",
     "errors": {
