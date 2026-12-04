@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@next/third-parties": "^16.5.0",
     "@payloadcms/db-postgres": "^3.94.1",
     "@payloadcms/email-nodemailer": "^3.94.1",
     "@payloadcms/next": "^3.94.1",

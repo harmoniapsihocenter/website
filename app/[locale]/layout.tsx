@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Gelasio, Montserrat } from "next/font/google";
 import { ArrowUp } from "@phosphor-icons/react/ssr";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { A11yWidget } from "@/components/a11y-widget";
@@ -53,6 +54,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* Saved accessibility settings (components/a11y-widget.tsx) apply before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: a11yInitScript }} />
+        {/* Consent Mode v2: all denied before GTM loads. CookieScript (loaded by the GTM container) asks and sends the update. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500})",
+          }}
+        />
         {/* Flower loader: lifts on window load, but not before the flower has opened (~2.2s from navigation start). */}
         <script
           dangerouslySetInnerHTML={{
@@ -61,6 +69,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           }}
         />
       </head>
+      {/* Container from the old site; loads after hydration via next/script. */}
+      <GoogleTagManager gtmId="GTM-KT5VXFTW" />
       <body className="flex min-h-dvh flex-col">
         {/* Locale + only the namespaces of site-wide client components (a11y widget, mobile menu, language switcher). */}
         <NextIntlClientProvider locale={locale} messages={pick(await getMessages(), ["A11y", "Menu", "Lang"])}>
