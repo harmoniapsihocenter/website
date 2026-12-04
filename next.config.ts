@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { withPayload } from "@payloadcms/next/withPayload";
+import { redirects } from "./redirects";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -18,6 +19,8 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
     minimumCacheTTL: 31536000,
   },
+  // Old static-site .html URLs -> new routes (301), see redirects.ts.
+  redirects: async () => redirects,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
