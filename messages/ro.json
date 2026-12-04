@@ -5,8 +5,8 @@
   },
   "Meta": {
     "Home": {
-      "title": "Harmonia Psihocenter - Centru de igienă mentală Cluj-Napoca",
-      "description": "Centru de igienă mentală din Cluj-Napoca. Psihiatri, psihologi, psihoterapeuți și logopezi profesioniști - servicii de tratarea problemelor de igienă mentală."
+      "title": "Harmonia Psihocenter - Centru de sănătate mintală Cluj-Napoca",
+      "description": "Centru de sănătate mintală din Cluj-Napoca. Psihiatri, psihologi, psihoterapeuți și logopezi profesioniști - servicii pentru problemele de sănătate mintală."
     }
   },
   "A11y": {
@@ -84,8 +84,8 @@
   },
   "Languages": {
     "ro": "Română",
-    "en": "Romanian",
-    "hu": "Román"
+    "en": "Engleză",
+    "hu": "Maghiară"
   },
   "Footer": {
     "label": "Subsol",
@@ -176,7 +176,7 @@
   "About": {
     "meta": {
       "title": "Despre noi - Harmonia Psihocenter - Echipa de profesioniști",
-      "description": "Harmonia Psihocenter - Echipa de profesioniști - psihiatri, psihologi, logopezi. Centru de igienă mentală Cluj."
+      "description": "Harmonia Psihocenter - Echipa de profesioniști - psihiatri, psihologi, logopezi. Centru de sănătate mintală Cluj."
     },
     "title": "Despre noi",
     "lede": "Credem că oricine merită o sănătate mintală bună și că nu trebuie să existe niciun tabu în a cere ajutor.",
@@ -184,8 +184,8 @@
     "storyTitle": "Povestea noastră",
     "story": [
       "Istoria centrului Harmonia Psihocenter datează din 2021, când am deschis porțile unui cabinet psihiatric pentru pacienții noștri. Fondatorii sunt Dr. Ildikó Vajda, psihiatru, și soțul ei István Gellért Vajda, preot reformat. Amândoi cred că este important să păstrăm și să protejăm sănătatea spirituală ca să trăim viața de zi cu zi în armonie interioară și pentru a menține relații sănătoase cu oamenii din jurul nostru.",
-      "Ulterior, centrul nostru de igienă mentală s-a extins pentru a include psihologie, psihiatrie pediatrică, logopedie și alte domenii de specializare.",
-      "În ultimii ani, am reușit să creăm un centru de igienă mentală prietenos, în care pacienții adulți și copii sunt bineveniți. Experții noștri sunt medici de încredere, cu experiență, care au cunoștințele și tehnicile necesare pentru a ajuta pacienții noștri să se recupereze eficient."
+      "Ulterior, centrul nostru de sănătate mintală s-a extins pentru a include psihologie, psihiatrie pediatrică, logopedie și alte domenii de specializare.",
+      "În ultimii ani, am reușit să creăm un centru de sănătate mintală prietenos, în care pacienții adulți și copii sunt bineveniți. Specialiștii noștri – psihiatri, psihologi, psihoterapeuți și logopezi – își sprijină pacienții cu experiență și metode moderne."
     ],
     "factYear": "anul înființării",
     "factTeam": "specialiști",
@@ -312,7 +312,7 @@
   },
   "Prices": {
     "meta": {
-      "title": "Prețurile ședințelor de psihoterapiei și consultațiilor",
+      "title": "Prețurile ședințelor de psihoterapie și ale consultațiilor",
       "description": "Prețuri pentru consultații psihiatrice, psihoterapie, examen psihologic, logopedie și documente medicale la Harmonia Psihocenter, Cluj-Napoca."
     },
     "title": "Prețuri",
@@ -364,9 +364,9 @@
     "steps": [
       "Cereți bilet de trimitere de la medicul de familie.",
       "Sunați-ne pentru a afla locurile disponibile luna aceasta.",
-      "Veniți la consultație. Costul este decontat prin CNAS."
+      "Veniți la consultație. Costul este decontat prin CAS."
     ],
-    "phoneLabel": "Programări CNAS · {place}",
+    "phoneLabel": "Programări CAS · {place}",
     "coveredTitle": "Ce este decontat",
     "coveredText": "Consultațiile psihiatrice pentru adulți și copii, în limita locurilor disponibile în fiecare lună.",
     "pricesNote": "Prețurile afișate se aplică doar fără bilet de trimitere.",
@@ -520,17 +520,17 @@
     "toc": "Cuprins",
     "politica-de-confidentialitate": {
       "title": "Confidențialitate - Harmonia Psihocenter",
-      "description": "Confidențialitate - Harmonia Psihocenter - Centru de igienă mentală",
+      "description": "Confidențialitate - Harmonia Psihocenter - Centru de sănătate mintală",
       "h1": "Politica de confidențialitate"
     },
     "politica-de-cookie": {
       "title": "Politica de cookie",
-      "description": "Politica de cookie - Harmonia Psihocenter - Centru de igienă mentală",
+      "description": "Politica de cookie - Harmonia Psihocenter - Centru de sănătate mintală",
       "h1": "Politica de utilizare a cookie-urilor"
     },
     "termeni-si-conditii": {
-      "title": "Termene și condiții - Harmonia Psihocenter",
-      "description": "Harmonia Psihocenter - Centru de igienă mentală",
+      "title": "Termeni și condiții - Harmonia Psihocenter",
+      "description": "Termeni și condiții - Harmonia Psihocenter - Centru de sănătate mintală",
       "h1": "Termeni și condiții"
     }
   },

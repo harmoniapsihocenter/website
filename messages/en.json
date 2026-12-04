@@ -5,8 +5,8 @@
   },
   "Meta": {
     "Home": {
-      "title": "Harmonia Psihocenter - Mental Hygiene Center Cluj",
-      "description": "Mental hygiene center in Cluj-Napoca. Professional psychiatrists, psychologists, psychotherapists and speech therapists - services for treating mental hygiene problems."
+      "title": "Harmonia Psihocenter - Mental Health Centre Cluj",
+      "description": "Mental health centre in Cluj-Napoca. Professional psychiatrists, psychologists, psychotherapists and speech therapists - support for mental health problems."
     }
   },
   "A11y": {
@@ -83,9 +83,9 @@
     "hu": "Magyar"
   },
   "Languages": {
-    "ro": "Engleză",
+    "ro": "Romanian",
     "en": "English",
-    "hu": "Angol"
+    "hu": "Hungarian"
   },
   "Footer": {
     "label": "Footer",
@@ -176,7 +176,7 @@
   "About": {
     "meta": {
       "title": "About us - Harmonia Psihocenter - Team of Professionals",
-      "description": "Harmonia Psihocenter - Team of Professionals - psychiatrists, psychologists, speech therapists. Mental hygiene center Cluj."
+      "description": "Harmonia Psihocenter - Team of Professionals - psychiatrists, psychologists, speech therapists. Mental health centre Cluj."
     },
     "title": "About us",
     "lede": "We believe that everybody deserves good mental health and that there should be no taboo about asking for help.",
@@ -184,8 +184,8 @@
     "storyTitle": "Our story",
     "story": [
       "The history of Harmonia Psihocenter dates back to 2021, when we opened the doors of a psychiatric office for our patients. The founders are Dr. Ildikó Vajda, a psychiatrist, and her husband István Gellért Vajda, a Reformed pastor. We both believe that it is essential to maintain and protect our mental health, to live our daily lives in inner harmony and to maintain healthy relationships with the people around us.",
-      "Our mental health center has since expanded to include psychology, pediatric psychiatry, speech and language therapy, and other specialty areas.",
-      "In recent years, we have created a friendly mental hygiene center where adult and child patients are equally welcome. Our experts are trusted, experienced doctors with the right knowledge and techniques to help our patients recover effectively."
+      "Our mental health centre has since expanded to include psychology, pediatric psychiatry, speech and language therapy, and other specialty areas.",
+      "In recent years, we have created a friendly mental health centre where adult and child patients are equally welcome. Our specialists – psychiatrists, psychologists, psychotherapists and speech therapists – support our patients with experience and up-to-date methods."
     ],
     "factYear": "year founded",
     "factTeam": "specialists",
@@ -364,9 +364,9 @@
     "steps": [
       "Ask your family doctor for a referral.",
       "Call us to find out this month's available slots.",
-      "Come to the consultation. The cost is covered by CNAS."
+      "Come to the consultation. The cost is covered by the Health Insurance House (CAS)."
     ],
-    "phoneLabel": "CNAS appointments · {place}",
+    "phoneLabel": "CAS appointments · {place}",
     "coveredTitle": "What is covered",
     "coveredText": "Psychiatric consultations for adults and children, within the slots available each month.",
     "pricesNote": "The prices shown apply only without a referral.",
@@ -520,17 +520,17 @@
     "toc": "Contents",
     "politica-de-confidentialitate": {
       "title": "Privacy policy - Harmonia Psihocenter",
-      "description": "Privacy policy - Harmonia Psihocenter - Mental hygiene center",
+      "description": "Privacy policy - Harmonia Psihocenter - Mental health centre",
       "h1": "Privacy policy"
     },
     "politica-de-cookie": {
       "title": "Cookie policy - Harmonia Psihocenter",
-      "description": "Cookie policy - Harmonia Psihocenter - Mental hygiene center",
+      "description": "Cookie policy - Harmonia Psihocenter - Mental health centre",
       "h1": "Cookie policy"
     },
     "termeni-si-conditii": {
       "title": "Terms and conditions - Harmonia Psihocenter",
-      "description": "Terms and conditions - Harmonia Psihocenter - Mental hygiene center",
+      "description": "Terms and conditions - Harmonia Psihocenter - Mental health centre",
       "h1": "Terms and conditions"
     }
   },

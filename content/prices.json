@@ -1,6 +1,6 @@
 [
   { "id": "consult-psihiatric", "category": "psihiatrie", "name": { "ro": "Consult psihiatric pentru adulți și copii", "en": "Psychiatric consultation for adults and children", "hu": "Pszichiátriai konzultáció felnőtteknek és gyermekeknek" }, "price": 300, "cas": true },
-  { "id": "control-psihiatric", "category": "psihiatrie", "name": { "ro": "Control psihiatric la 30 de zile", "en": "Psychiatric check-up in 30 days", "hu": "Pszichiátriai kontroll 30 napon belül" }, "price": 250, "cas": true },
+  { "id": "control-psihiatric", "category": "psihiatrie", "name": { "ro": "Control psihiatric la 30 de zile", "en": "Psychiatric follow-up after 30 days", "hu": "Pszichiátriai kontroll 30 nap után" }, "price": 250, "cas": true },
   { "id": "domiciliu-cluj", "category": "psihiatrie", "name": { "ro": "Consult la domiciliu în Cluj-Napoca", "en": "Consultation at home in Cluj-Napoca", "hu": "Otthoni konzultáció Kolozsváron" }, "price": 500 },
   { "id": "domiciliu-judet", "category": "psihiatrie", "name": { "ro": "Consult la domiciliu în județul Cluj", "en": "Consultation at home in Cluj County", "hu": "Otthoni konzultáció Kolozs megyében" }, "price": 500 },
   { "id": "psihoterapie", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie", "en": "Psychotherapy session", "hu": "Pszichoterápia" }, "price": 250 },

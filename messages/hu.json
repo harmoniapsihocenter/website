@@ -83,9 +83,9 @@
     "hu": "Magyar"
   },
   "Languages": {
-    "ro": "Maghiară",
-    "en": "Hungarian",
-    "hu": "Magyar"
+    "ro": "román",
+    "en": "angol",
+    "hu": "magyar"
   },
   "Footer": {
     "label": "Lábléc",
@@ -185,7 +185,7 @@
     "story": [
       "A Harmonia Psihocenter alapítói Dr. Vajda Ildikó pszichiáter szakorvos és Vajda István Gellért református lelkipásztor. Mindkettőnk számára fontos a lelki egészség megőrzése és a mentális jólét védelme ahhoz, hogy belső harmóniával éljük a mindennapjainkat, és egészséges emberi kapcsolatokat tartsunk fenn környezetünkkel.",
       "Kezdetben egy pszichiátriai rendelővel nyitottuk meg kapuinkat pácienseink előtt, a későbbiekben mentálhigiénés központunk tovább bővült pszichológia, gyermekpszichiátria, logopédia és egyéb szakágakkal.",
-      "Az elmúlt években sikerült létrehoznunk egy barátságos, otthonos mentálhigiénés központot, ahová felnőtt és gyermek pácienseink egyaránt szívesen térnek be. Szakembereink megbízható, tapasztalt orvosok, akik birtokában vannak annak a tudásnak és azoknak a módszereknek, amelyekkel segítik pácienseink gyors és tartós gyógyulását."
+      "Az elmúlt években sikerült létrehoznunk egy barátságos, otthonos mentálhigiénés központot, ahová felnőtt és gyermek pácienseink egyaránt szívesen térnek be. Szakembereink – pszichiáterek, pszichológusok, pszichoterapeuták és logopédusok – tapasztalattal és korszerű módszerekkel támogatják pácienseiket."
     ],
     "factYear": "alapítás éve",
     "factTeam": "szakember",
@@ -364,9 +364,9 @@
     "steps": [
       "Kérjen beutalót a háziorvosától.",
       "Hívjon minket az e havi szabad időpontokért.",
-      "Jöjjön el a konzultációra. A költséget a CNAS fedezi."
+      "Jöjjön el a konzultációra. A költséget az Egészségbiztosítási Pénztár (CAS) fedezi."
     ],
-    "phoneLabel": "CNAS-időpontok · {place}",
+    "phoneLabel": "CAS-időpontok · {place}",
     "coveredTitle": "Mit fedez a támogatás",
     "coveredText": "Felnőtt- és gyermekpszichiátriai konzultációk, a havonta elérhető helyek erejéig.",
     "pricesNote": "A feltüntetett árak csak beutaló nélkül érvényesek.",
