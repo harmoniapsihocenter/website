@@ -39,7 +39,7 @@ export async function LocationCard({
 						<MapPin size={20} aria-hidden />
 					</span>
 					<p>
-						{l.street}, {l.city}
+						{l.street}, {tr("city")}
 						{l.postalCode && `, ${l.postalCode}`}
 					</p>
 				</address>

@@ -58,7 +58,8 @@
     "currency": "lei",
     "loading": "Loading",
     "ctaTitle": "Take the first step towards a more balanced life.",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "city": "Cluj-Napoca"
   },
   "Nav": {
     "main": "Main",
@@ -98,30 +99,30 @@
     "Hero": {
       "aiImage": "AI-generated image",
       "eyebrow": "Mental health centre <br></br>in Cluj-Napoca",
-      "title": "Support for <em>your mental balance</em>",
-      "lede": "Psychiatry, psychology, psychotherapy and speech therapy for children and adults. Consultations in Romanian and Hungarian.",
+      "title": "Support for <em>your emotional balance</em>",
+      "lede": "Psychiatry, psychology, psychotherapy and speech therapy for children and adults. Consultations in Romanian, Hungarian and English, in a discreet and confidential setting.",
       "seeServices": "See our services",
       "trustAges": "Children and adults",
-      "trustLanguages": "Romanian and Hungarian",
+      "trustLanguages": "Romanian, Hungarian and English",
       "trustPrivate": "Discreet and confidential",
       "scroll": "Scroll to services"
     },
     "Services": {
       "eyebrow": "Our services",
       "title": "How we can help",
-      "lede": "Specialists working together, for adults and for children.",
+      "lede": "At Harmonia Psihocenter, a team of specialists works together to provide integrated care for adults and children alike. The approach is tailored to each patient's needs, in a safe and welcoming environment.",
       "more": "Learn more"
     },
     "About": {
       "eyebrow": "About us",
       "title": "One team, for children and adults",
-      "statement": "Harmonia was founded in 2021 on the initiative of Dr. Ildikó Vaida, psychiatrist, and her husband, István Gellért Vaida, a Reformed minister. Both believe that caring for our mental health helps us live in harmony with ourselves and with those around us. Today, psychiatrists, psychologists, psychotherapists and speech therapists work together, for children and adults, with no taboo around asking for help.",
+      "statement": "Harmonia was founded in 2021 on the initiative of Dr. Ildikó Vajda, psychiatrist, and her husband, István Gellért Vajda, a Reformed minister. Both believe that caring for our mental health helps us live in harmony with ourselves and with those around us. Today, psychiatrists, psychologists, psychotherapists and speech therapists work together, for children and adults, with no taboo around asking for help.",
       "story": "The Harmonia story",
       "factYear": "year founded",
       "factTeam": "specialists",
       "factLocations": "clinics in Cluj",
-      "photoAlt": "Dr. Ildikó Vaida and István Gellért Vaida, founders of Harmonia Psihocenter",
-      "foundersNames": "Dr. Ildikó Vaida and István Gellért Vaida",
+      "photoAlt": "Dr. Ildikó Vajda and István Gellért Vajda, founders of Harmonia Psihocenter",
+      "foundersNames": "Dr. Ildikó Vajda and István Gellért Vajda",
       "founders": "Founders of Harmonia Psihocenter"
     },
     "Team": {
@@ -139,8 +140,8 @@
       "lede": "The cost is covered by the Health Insurance House (CAS), within its monthly funds.",
       "cnasAlt": "Logo of the National Health Insurance House (CNAS)",
       "contract": "Clinic under contract with the Health Insurance House",
-      "free": "Free",
-      "withoutReferral": "{price} lei without referral",
+      "free": "Covered by CAS*",
+      "withoutReferral": "{price} lei – paid consultation",
       "docReferral": "Referral",
       "docId": "ID document",
       "docCard": "Health card",
@@ -151,7 +152,8 @@
       "step3Title": "The consultation",
       "step3Text": "Come to the clinic with the documents below. You pay nothing.",
       "more": "Learn more",
-      "moreSr": "about CAS"
+      "moreSr": "about CAS",
+      "footnote": "*Services covered by CAS are available under the eligibility conditions set by current legislation and within the available funds."
     },
     "Evaluations": {
       "photoAlt": "Materials for the psychological assessment of children",
@@ -183,7 +185,7 @@
     "imageAlt": "Harmonia Psihocenter reception, with the logo on the green wall",
     "storyTitle": "Our story",
     "story": [
-      "The history of Harmonia Psihocenter dates back to 2021, when we opened the doors of a psychiatric office for our patients. The founders are Dr. Ildikó Vaida, a psychiatrist, and her husband István Gellért Vaida, a Reformed pastor. We both believe that it is essential to maintain and protect our mental health, to live our daily lives in inner harmony and to maintain healthy relationships with the people around us.",
+      "The history of Harmonia Psihocenter dates back to 2021, when we opened the doors of a psychiatric office for our patients. The founders are Dr. Ildikó Vajda, a psychiatrist, and her husband István Gellért Vajda, a Reformed pastor. We both believe that it is essential to maintain and protect our mental health, to live our daily lives in inner harmony and to maintain healthy relationships with the people around us.",
       "Our mental health centre has since expanded to include psychology, paediatric psychiatry, speech and language therapy, and other specialty areas.",
       "In recent years, we have created a friendly mental health centre where adult and child patients are equally welcome. Our specialists – psychiatrists, psychologists, psychotherapists and speech therapists – support our patients with experience and up-to-date methods."
     ],
@@ -280,7 +282,7 @@
     "seePrices": "See prices",
     "forWhom": "Who it is for",
     "steps": "How it works",
-    "casNote": "Services marked <tag>CAS</tag> can be free with a referral from your family doctor.",
+    "casNote": "Services covered by <tag>CAS</tag> can be accessed free of charge with a referral from your family doctor, subject to available places.",
     "allPrices": "All prices",
     "aboutCas": "About CAS",
     "specialists": "Specialists for {name}",
@@ -292,7 +294,7 @@
       "description": "Psychiatrists, psychologists, psychotherapists and speech therapists for children and adults in Cluj-Napoca."
     },
     "title": "Our specialists",
-    "lede": "{count} experienced doctors, psychologists, psychotherapists and speech therapists, for children and adults, in Romanian and Hungarian.",
+    "lede": "At Harmonia Psihocenter, psychiatrists, clinical psychologists, psychotherapists and speech therapists work together to offer specialised support to children, adolescents and adults. Each specialist brings their own expertise to an integrated approach, tailored to each patient's needs.",
     "count": "{count, plural, one {# specialist} other {# specialists}}",
     "groups": {
       "adult": "Adult psychiatry",
@@ -317,16 +319,15 @@
     },
     "title": "Prices",
     "lede": "One of our main goals is to offer specialist services at affordable prices. You can pay in cash, by card or by bank transfer.",
-    "casNote": "With a referral from your family doctor, the marked consultations can be free, within the monthly funds.",
+    "casNote": "With a referral from your family doctor, the marked consultations can be accessed free of charge, subject to available places.",
     "casLink": "How it works",
     "categories": {
       "psihiatrie": {
-        "title": "Psychiatry",
-        "note": "The first consultation lasts 45 minutes, a follow-up 30 minutes."
+        "title": "Psychiatry"
       },
       "psihoterapie": {
         "title": "Psychotherapy",
-        "note": "A session lasts 60 minutes, at the clinic or online."
+        "note": "Sessions take place at the clinic or online."
       },
       "psihologie": {
         "title": "Psychological assessments"
@@ -367,7 +368,7 @@
       "Come to the consultation. The cost can be covered by the Health Insurance House (CAS), subject to its monthly budget."
     ],
     "phoneLabel": "CAS appointments · {place}",
-    "coveredTitle": "What is covered",
+    "coveredTitle": "What is covered?",
     "coveredText": "Psychiatric consultations for adults and children, within the slots available each month.",
     "pricesNote": "The prices shown apply only without a referral.",
     "bringTitle": "What to bring",
@@ -384,7 +385,7 @@
     "metaDescription": "Psychological and psychiatric assessments for CES/CJRAE committees, in Romanian and Hungarian. We help you prepare and complete the CES file.",
     "lede": "We help you prepare and complete the CES file. The required assessments and investigations are available in Romanian and Hungarian.",
     "imageAlt": "Materials for the psychological assessment of children",
-    "evaluationsTitle": "Which assessments we do",
+    "evaluationsTitle": "Which assessments do we do?",
     "evaluationsLede": "The school and vocational guidance certificate (CES) is issued by the CJRAE committee, based on specialist assessments. You can do all of them with us, with a team that works together.",
     "evaluations": [
       {
@@ -418,8 +419,8 @@
       "The assessments take place at the clinic, in one or more sessions.",
       "You receive the reports and documents, ready to submit to the CJRAE."
     ],
-    "linkTests": "Psychological tests",
-    "linkPrices": "All prices"
+    "linkPrices": "All prices",
+    "childConsult": "Paediatric psychiatric consultation"
   },
   "Contact": {
     "meta": {

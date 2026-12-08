@@ -93,12 +93,16 @@ export default async function CesPage() {
         <div data-reveal className="lg:col-span-4">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{tn("preturi")}</h2>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-            <TextLink href="/teste">{tr("linkTests")}</TextLink>
             <TextLink href="/preturi">{tr("linkPrices")}</TextLink>
           </div>
         </div>
         <div className="lg:col-span-8">
-          <PriceList items={pricesByKey(prices, ["examen-psihologic", "consult-psihiatric", "logopedie", "certificat-a5", "referat-medical"])} />
+          {/* CES is for children: the shared adult+child consultation price shows under a child-only name here. */}
+          <PriceList
+            items={pricesByKey(prices, ["examen-psihologic", "consult-psihiatric", "logopedie", "certificat-a5", "referat-medical"]).map((p) =>
+              p.key === "consult-psihiatric" ? { ...p, name: tr("childConsult") } : p,
+            )}
+          />
         </div>
       </section>
 

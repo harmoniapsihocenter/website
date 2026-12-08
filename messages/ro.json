@@ -58,7 +58,8 @@
     "currency": "lei",
     "loading": "Se încarcă",
     "ctaTitle": "Faceți primul pas spre o viață mai echilibrată.",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "city": "Cluj-Napoca"
   },
   "Nav": {
     "main": "Principal",
@@ -98,30 +99,30 @@
     "Hero": {
       "aiImage": "Imagine generată cu AI",
       "eyebrow": "Centrul de sănătate mintală <br></br>din Cluj-Napoca",
-      "title": "Sprijin pentru <em>echilibrul tău mental</em>",
-      "lede": "Psihiatrie, psihologie, psihoterapie și logopedie pentru copii și adulți. Consultații în română și maghiară.",
+      "title": "Sprijin pentru <em>echilibrul tău emoțional</em>",
+      "lede": "Psihiatrie, psihologie, psihoterapie și logopedie pentru copii și adulți. Consultații în română, maghiară și engleză, într-un cadru discret și confidențial.",
       "seeServices": "Vezi serviciile",
       "trustAges": "Copii și adulți",
-      "trustLanguages": "Română și maghiară",
+      "trustLanguages": "Română, maghiară și engleză",
       "trustPrivate": "Cadru discret și confidențial",
       "scroll": "Derulează la servicii"
     },
     "Services": {
       "eyebrow": "Serviciile noastre",
-      "title": "Cu ce vă putem ajuta",
-      "lede": "Specialiști care lucrează împreună, pentru adulți și pentru copii.",
+      "title": "Cu ce vă putem ajuta?",
+      "lede": "La Harmonia Psihocenter, o echipă de specialiști colaborează pentru a oferi îngrijire integrată, atât pentru adulți, cât și pentru copii. Abordarea este adaptată nevoilor fiecărui pacient, într-un mediu sigur și primitor.",
       "more": "Află mai multe"
     },
     "About": {
       "eyebrow": "Despre noi",
       "title": "O echipă, pentru copii și adulți",
-      "statement": "Harmonia a pornit în 2021, din inițiativa Dr. Vaida Ildikó, medic psihiatru, și a soțului ei, Vaida István Gellért, preot reformat. Amândoi cred că grija pentru sănătatea sufletească ne ajută să trăim în armonie cu noi înșine și cu cei din jur. Astăzi, psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru copii și adulți, fără niciun tabu în a cere ajutor.",
+      "statement": "Harmonia a pornit în 2021, din inițiativa Dr. Vajda Ildikó, medic psihiatru, și a soțului ei, Vajda István Gellért, preot reformat. Amândoi cred că grija pentru sănătatea sufletească ne ajută să trăim în armonie cu noi înșine și cu cei din jur. Astăzi, psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru copii și adulți, fără niciun tabu în a cere ajutor.",
       "story": "Povestea Harmonia",
       "factYear": "anul înființării",
       "factTeam": "specialiști",
-      "factLocations": "cabinete în Cluj",
-      "photoAlt": "Dr. Vaida Ildikó și Vaida István Gellért, fondatorii Harmonia Psihocenter",
-      "foundersNames": "Dr. Vaida Ildikó și Vaida István Gellért",
+      "factLocations": "clinici în Cluj",
+      "photoAlt": "Dr. Vajda Ildikó și Vajda István Gellért, fondatorii Harmonia Psihocenter",
+      "foundersNames": "Dr. Vajda Ildikó și Vajda István Gellért",
       "founders": "Fondatorii Harmonia Psihocenter"
     },
     "Team": {
@@ -139,8 +140,8 @@
       "lede": "Costul este acoperit de Casa de Asigurări de Sănătate, în limita fondurilor lunare.",
       "cnasAlt": "Sigla Casei Naționale de Asigurări de Sănătate (CNAS)",
       "contract": "Cabinet în contract cu Casa de Asigurări de Sănătate",
-      "free": "Gratuit",
-      "withoutReferral": "{price} lei fără bilet",
+      "free": "Decontat prin CAS*",
+      "withoutReferral": "{price} lei – consultație cu plată",
       "docReferral": "Bilet de trimitere",
       "docId": "Act de identitate",
       "docCard": "Card de sănătate",
@@ -151,7 +152,8 @@
       "step3Title": "Consultația",
       "step3Text": "Veniți la cabinet cu documentele de mai jos. Nu plătiți nimic.",
       "more": "Află mai multe",
-      "moreSr": "despre CAS"
+      "moreSr": "despre CAS",
+      "footnote": "*Serviciile decontate prin CAS sunt disponibile în condițiile de eligibilitate prevăzute de legislația în vigoare și în limita fondurilor disponibile."
     },
     "Evaluations": {
       "photoAlt": "Materiale pentru evaluarea psihologică a copiilor",
@@ -183,13 +185,13 @@
     "imageAlt": "Recepția Harmonia Psihocenter, cu logo pe peretele verde",
     "storyTitle": "Povestea noastră",
     "story": [
-      "Istoria centrului Harmonia Psihocenter datează din 2021, când am deschis porțile unui cabinet de psihiatrie pentru pacienții noștri. Fondatorii sunt Dr. Vaida Ildikó, psihiatru, și soțul ei Vaida István Gellért, preot reformat. Amândoi cred că este important să păstrăm și să protejăm sănătatea sufletească, ca să trăim viața de zi cu zi în armonie interioară și să menținem relații sănătoase cu oamenii din jurul nostru.",
+      "Istoria centrului Harmonia Psihocenter datează din 2021, când am deschis porțile unui cabinet de psihiatrie pentru pacienții noștri. Fondatorii sunt Dr. Vajda Ildikó, psihiatru, și soțul ei Vajda István Gellért, preot reformat. Amândoi cred că este important să păstrăm și să protejăm sănătatea sufletească, ca să trăim viața de zi cu zi în armonie interioară și să menținem relații sănătoase cu oamenii din jurul nostru.",
       "Ulterior, centrul nostru de sănătate mintală s-a extins pentru a include psihologie, psihiatrie pediatrică, logopedie și alte domenii de specializare.",
       "În ultimii ani, am reușit să creăm un centru de sănătate mintală prietenos, în care adulții și copiii sunt bineveniți. Specialiștii noștri – psihiatri, psihologi, psihoterapeuți și logopezi – își sprijină pacienții cu experiență și metode moderne."
     ],
     "factYear": "anul înființării",
     "factTeam": "specialiști",
-    "factLocations": "cabinete",
+    "factLocations": "clinici",
     "valuesTitle": "Valorile cu care vă așteptăm la Harmonia Psihocenter",
     "values": [
       {
@@ -272,15 +274,15 @@
         "text": "Consultații decontate, cu bilet de trimitere."
       }
     ],
-    "conditionsTitle": "Cu ce vă putem ajuta",
+    "conditionsTitle": "Cu ce vă putem ajuta?",
     "conditionsLede": "Dacă vă confruntați cu dificultăți emoționale sau psihologice, nu ezitați să solicitați ajutor."
   },
   "Service": {
     "metaTitle": "{name} în Cluj-Napoca",
     "seePrices": "Vezi prețurile",
-    "forWhom": "Pentru cine",
-    "steps": "Cum decurge",
-    "casNote": "Serviciile marcate <tag>CAS</tag> pot fi gratuite cu bilet de trimitere de la medicul de familie.",
+    "forWhom": "Pentru cine?",
+    "steps": "Cum decurge?",
+    "casNote": "Serviciile decontate prin <tag>CAS</tag> pot fi accesate gratuit, pe baza unui bilet de trimitere de la medicul de familie, în limita locurilor disponibile.",
     "allPrices": "Toate prețurile",
     "aboutCas": "Despre CAS",
     "specialists": "Specialiști pentru {name}",
@@ -292,7 +294,7 @@
       "description": "Psihiatri, psihologi, psihoterapeuți și logopezi pentru copii și adulți, în Cluj-Napoca."
     },
     "title": "Specialiștii noștri",
-    "lede": "{count} medici, psihologi, psihoterapeuți și logopezi cu experiență, pentru copii și adulți, în română și maghiară.",
+    "lede": "La Harmonia Psihocenter, medicii psihiatri, psihologii clinicieni, psihoterapeuții și logopezii colaborează pentru a oferi sprijin specializat copiilor, adolescenților și adulților. Fiecare specialist contribuie cu propria expertiză, pentru o abordare integrată, adaptată nevoilor fiecărui pacient.",
     "count": "{count} specialiști",
     "groups": {
       "adult": "Psihiatrie pentru adulți",
@@ -317,16 +319,15 @@
     },
     "title": "Prețuri",
     "lede": "Unul dintre obiectivele noastre principale este să oferim servicii de specialitate la prețuri accesibile. Plata se face numerar, cu cardul sau prin transfer bancar.",
-    "casNote": "Cu bilet de trimitere de la medicul de familie, consultațiile marcate pot fi gratuite, în limita fondurilor lunare.",
+    "casNote": "Cu bilet de trimitere de la medicul de familie, consultațiile marcate pot fi accesate gratuit, în limita locurilor disponibile.",
     "casLink": "Cum funcționează",
     "categories": {
       "psihiatrie": {
-        "title": "Psihiatrie",
-        "note": "Consultația inițială durează 45 de minute, controlul 30 de minute."
+        "title": "Psihiatrie"
       },
       "psihoterapie": {
         "title": "Psihoterapie",
-        "note": "O ședință durează 60 de minute, la cabinet sau online."
+        "note": "Ședințele se desfășoară la cabinet sau online."
       },
       "psihologie": {
         "title": "Evaluări psihologice"
@@ -345,10 +346,10 @@
     "metaDescription": "Teste psihologice disponibile la Harmonia Psihocenter din Cluj-Napoca: DIVA-5 pentru ADHD la adulți, Raven Color și altele.",
     "lede": "Instrumente standardizate, aplicate de psihologi clinicieni, pentru diagnostic, școală sau comisii. Evaluările sunt disponibile în română și maghiară.",
     "imageAlt": "Rafturi cu cărți de specialitate în cabinetul de psihologie",
-    "purpose": "La ce folosește",
-    "forWhom": "Pentru cine",
-    "how": "Cum decurge",
-    "by": "Cine îl realizează",
+    "purpose": "La ce folosește?",
+    "forWhom": "Pentru cine?",
+    "how": "Cum decurge?",
+    "by": "Cine îl realizează?",
     "from": "de la <b>{price}</b> lei",
     "linkCes": "Evaluări pentru dosarul CES",
     "linkClinical": "Psihologie clinică",
@@ -367,10 +368,10 @@
       "Veniți la consultație. Consultația poate fi decontată de CAS, în limita fondurilor lunare."
     ],
     "phoneLabel": "Programări CAS · {place}",
-    "coveredTitle": "Ce este decontat",
+    "coveredTitle": "Ce este decontat?",
     "coveredText": "Consultațiile psihiatrice pentru adulți și copii, în limita locurilor disponibile în fiecare lună.",
     "pricesNote": "Prețurile afișate se aplică doar fără bilet de trimitere.",
-    "bringTitle": "Ce aduceți",
+    "bringTitle": "Ce aduceți?",
     "documents": [
       "Biletul de trimitere de la medicul de familie",
       "Actul de identitate și cardul de sănătate",
@@ -384,7 +385,7 @@
     "metaDescription": "Evaluări psihologice și psihiatrice pentru comisiile CES/CJRAE, în română și maghiară. Vă ajutăm să întocmiți și să completați dosarul CES.",
     "lede": "Oferim sprijin în întocmirea și completarea dosarului CES. Evaluările și investigațiile necesare sunt disponibile în limba română și maghiară.",
     "imageAlt": "Materiale pentru evaluarea psihologică a copiilor",
-    "evaluationsTitle": "Ce evaluări facem",
+    "evaluationsTitle": "Ce evaluări facem?",
     "evaluationsLede": "Certificatul de orientare școlară și profesională (CES) se obține de la comisia CJRAE, pe baza unor evaluări de specialitate. Le puteți face pe toate la noi, cu o echipă care lucrează împreună.",
     "evaluations": [
       {
@@ -404,7 +405,7 @@
         "text": "Certificat A5, referat medical și adeverințe, la nevoie."
       }
     ],
-    "documentsTitle": "Ce documente aduceți",
+    "documentsTitle": "Ce documente aduceți?",
     "documents": [
       "Certificatul de naștere al copilului și actele de identitate ale părinților",
       "Documente medicale anterioare: scrisori medicale, rezultate ale evaluărilor",
@@ -418,8 +419,8 @@
       "Evaluările au loc la cabinet, în una sau mai multe întâlniri.",
       "Primiți rapoartele și documentele, gata pentru depunere la CJRAE."
     ],
-    "linkTests": "Teste psihologice",
-    "linkPrices": "Toate prețurile"
+    "linkPrices": "Toate prețurile",
+    "childConsult": "Consult psihiatric pediatric"
   },
   "Contact": {
     "meta": {
@@ -466,7 +467,7 @@
     "lede": "Alegeți serviciul, limba și specialistul. Cererea nu este încă o programare: recepția vă sună pentru a stabili data și ora.",
     "optionCes": "Evaluări pentru dosarul CES",
     "optionCas": "Consultație prin CAS (cu bilet de trimitere)",
-    "nextTitle": "Ce urmează",
+    "nextTitle": "Ce urmează?",
     "next": [
       "Recepția verifică disponibilitatea specialiștilor.",
       "Vă sunăm pentru a stabili ziua și ora.",

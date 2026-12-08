@@ -14,6 +14,25 @@ export async function Header() {
   const main = locations[0];
 
   return (
+    <>
+    {/* Both clinic numbers, tappable, above the sticky header on every screen size (scrolls away; the header keeps a call button). */}
+    <div className="bg-olive-900 text-white">
+      <ul className="mx-auto flex max-w-7xl items-center justify-center gap-x-6 px-4 text-sm sm:justify-end sm:px-6 lg:px-8">
+        {locations.map((l) => (
+          <li key={l.key}>
+            <a
+              href={`tel:${l.phone}`}
+              aria-label={tr("call", { phone: `${l.phoneDisplay}, ${l.name}` })}
+              className="flex min-h-9 items-center gap-2 font-semibold tabular-nums transition-colors hover:text-lime"
+            >
+              <Phone size={15} weight="fill" className="text-lime" aria-hidden />
+              {l.phoneDisplay}
+              <span className="font-normal text-white/70 max-md:hidden">{l.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
     <header className="sticky top-0 z-40 border-b border-olive/10 bg-paper/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-[72px] lg:px-8">
         <Link href="/" aria-label={tr("homeAria")} className="shrink-0">
@@ -33,13 +52,6 @@ export async function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={`tel:${main.phone}`}
-            className="hidden min-h-11 items-center gap-2 rounded-full border border-olive/25 px-4 text-sm font-semibold text-ink transition hover:border-olive xl:flex"
-          >
-            <Phone size={16} weight="duotone" className="text-olive" aria-hidden />
-            {main.phoneDisplay}
-          </a>
           <div className="hidden lg:block">
             <LanguageSwitcher />
           </div>
@@ -61,5 +73,6 @@ export async function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }

@@ -111,7 +111,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       {people.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <h2 data-reveal className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            {tr("specialists", { name: s.title.toLowerCase() })}
+            {tr("specialists", { name: s.title.toLowerCase(), slug: s.slug.replaceAll("-", "_") })}
           </h2>
           <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
             {people.map((p) => (

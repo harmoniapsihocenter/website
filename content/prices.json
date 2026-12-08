@@ -6,10 +6,10 @@
   { "id": "psihoterapie", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie", "en": "Psychotherapy session", "hu": "Pszichoterápia" }, "price": 250 },
   { "id": "psihoterapie-online", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie online", "en": "Online psychotherapy session", "hu": "Online pszichoterápia" }, "price": 250 },
   { "id": "psihoterapie-engleza", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie în limba engleză", "en": "Psychotherapy session in English", "hu": "Angol nyelvű pszichoterápia" }, "price": 250 },
-  { "id": "psihoterapie-copii", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie copii", "en": "Children's psychotherapy session", "hu": "Pszichoterápia gyerekeknek" }, "price": 250 },
+  { "id": "psihoterapie-copii", "category": "psihoterapie", "name": { "ro": "Ședință psihoterapie copii", "en": "Children's psychotherapy session", "hu": "Pszichoterápia gyermekeknek" }, "price": 250 },
   { "id": "examen-psihologic", "category": "psihologie", "name": { "ro": "Examen psihologic", "en": "Psychological examination", "hu": "Pszichológiai vizsgálat" }, "price": 300 },
   { "id": "logopedie", "category": "logopedie", "name": { "ro": "Logopedie", "en": "Speech therapy", "hu": "Logopédia" }, "price": 200 },
   { "id": "adeverinta-medicala", "category": "acte", "name": { "ro": "Adeverință medicală", "en": "Medical certificate", "hu": "Szakorvosi igazolás" }, "price": 100 },
   { "id": "referat-medical", "category": "acte", "name": { "ro": "Referat medical", "en": "Medical report", "hu": "Szakorvosi jelentés" }, "price": 200 },
-  { "id": "certificat-a5", "category": "acte", "name": { "ro": "Certificat A5", "en": "Certificate A5", "hu": "A5 igazolás" }, "price": 200 }
+  { "id": "certificat-a5", "category": "acte", "name": { "ro": "Certificat A5", "en": "Certificate A5", "hu": "A5-ös igazolás" }, "price": 200 }
 ]

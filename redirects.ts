@@ -75,6 +75,9 @@ const PAGES: Record<Locale, Record<string, Pathname>> = {
   },
 };
 
+// Profile slugs changed after launch (2026-12-08 review: surname spellings).
+const RENAMED: Record<string, string> = { "vaida-ildiko": "vajda-ildiko", "laszlo-boglarka": "maluczan-boglarka" };
+
 const pairs: [string, string][] = [];
 for (const l of routing.locales) {
   const dir = l === routing.defaultLocale ? "" : `/${l}`;
@@ -83,6 +86,8 @@ for (const l of routing.locales) {
     const old = p.oldUrls[l as keyof typeof p.oldUrls];
     if (old) pairs.push([old, path(l, "/echipa/[slug]", p.slug)]);
   }
+  // Renamed profiles of the new site (old slug -> new slug).
+  for (const [from, to] of Object.entries(RENAMED)) pairs.push([path(l, "/echipa/[slug]", from), path(l, "/echipa/[slug]", to)]);
 }
 // Root aliases for en/hu files (old sitemaps); a ro file of the same name wins.
 const taken = new Set(pairs.map(([s]) => s));

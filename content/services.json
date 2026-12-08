@@ -1,11 +1,11 @@
 [
   {
     "slug": "psihiatrie-adulti",
-    "title": { "ro": "Psihiatrie pentru adulți", "en": "Adult psychiatry", "hu": "Felnőtt pszichiátria" },
-    "summary": { "ro": "Consultație inițială, control și tratament pentru depresie, anxietate, tulburări de somn și altele.", "en": "Initial consultation, follow-up and treatment for depression, anxiety, sleep disorders and more.", "hu": "Első konzultáció, kontroll és kezelés depresszió, szorongás, alvászavarok és más problémák esetén." },
+    "title": { "ro": "Psihiatrie pentru adulți", "en": "Adult psychiatry", "hu": "Felnőttpszichiátria" },
+    "summary": { "ro": "Consultații inițiale, consultații de control și tratament pentru depresie, anxietate, tulburări de somn și alte afecțiuni psihice.", "en": "Initial consultations, follow-up consultations and treatment for depression, anxiety, sleep disorders and other mental health conditions.", "hu": "Első konzultáció, kontrollvizsgálatok és kezelés depresszió, szorongás, alvászavarok és más pszichés zavarok esetén." },
     "image": "/images/clinic/cabinet-psihiatrie.webp",
     "imageAlt": { "ro": "Cabinet de consultații psihiatrice luminos, cu fotolii", "en": "Bright psychiatric consultation room with armchairs", "hu": "Világos pszichiátriai rendelő fotelekkel" },
-    "intro": { "ro": "Medicii noștri psihiatri evaluează, pun diagnosticul și stabilesc împreună cu dumneavoastră un plan de tratament personalizat. Consultațiile au loc într-un cadru discret, în română sau maghiară.", "en": "Our psychiatrists assess, make the diagnosis and, together with you, draw up a personalised treatment plan. Consultations take place in a discreet setting, in Romanian or Hungarian.", "hu": "Pszichiáter szakorvosaink felmérik az állapotot, felállítják a diagnózist, és Önnel közösen személyre szabott kezelési tervet dolgoznak ki. A konzultációk diszkrét környezetben zajlanak, román vagy magyar nyelven." },
+    "intro": { "ro": "În cadrul consultațiilor psihiatrice, medicii noștri realizează evaluarea clinică, stabilesc diagnosticul și elaborează un plan de tratament individualizat, în funcție de nevoile fiecărui pacient. Consultațiile se desfășoară într-un mediu sigur și confidențial, în limba română, maghiară sau engleză.", "en": "During psychiatric consultations, our doctors carry out a clinical assessment, establish the diagnosis and draw up an individualised treatment plan based on each patient's needs. Consultations take place in a safe and confidential setting, in Romanian, Hungarian or English.", "hu": "A pszichiátriai konzultációk során orvosaink klinikai vizsgálatot végeznek, felállítják a diagnózist, és az egyes páciensek igényeihez igazított, egyéni kezelési tervet dolgoznak ki. A konzultációk biztonságos és bizalmas környezetben zajlanak, magyar, román vagy angol nyelven." },
     "forWhom": [
       { "ro": "Stări persistente de tristețe, lipsă de energie sau de interes", "en": "Persistent sadness, lack of energy or loss of interest", "hu": "Tartós szomorúság, energiahiány vagy érdeklődés elvesztése" },
       { "ro": "Anxietate, atacuri de panică, îngrijorare greu de controlat", "en": "Anxiety, panic attacks, worry that is hard to control", "hu": "Szorongás, pánikrohamok, nehezen kontrollálható aggodalom" },
@@ -14,32 +14,32 @@
       { "ro": "Dependențe și tulburări cognitive", "en": "Addictions and cognitive disorders", "hu": "Függőségek és kognitív zavarok" }
     ],
     "steps": [
-      { "ro": "Consultația inițială (45 de minute): discutăm istoricul, simptomele și ce vă aduce la noi.", "en": "Initial consultation (45 minutes): we discuss your history, your symptoms and what brings you to us.", "hu": "Első konzultáció (45 perc): megbeszéljük az előzményeket, a tüneteket és azt, hogy mi hozta Önt hozzánk." },
+      { "ro": "Consultația inițială: discutăm istoricul medical, simptomele și motivele prezentării la consultație.", "en": "Initial consultation: we discuss your medical history, your symptoms and the reasons for your visit.", "hu": "Első konzultáció: megbeszéljük a kórelőzményt, a tüneteket és a jelentkezés okát." },
       { "ro": "Diagnostic și plan de tratament, explicat pe înțeles, cu opțiuni medicamentoase și/sau psihoterapie.", "en": "Diagnosis and treatment plan, explained in plain language, with medication and/or psychotherapy options.", "hu": "Diagnózis és kezelési terv, közérthetően elmagyarázva, gyógyszeres és/vagy pszichoterápiás lehetőségekkel." },
-      { "ro": "Control la 30 de zile (30 de minute) pentru a urmări evoluția și a ajusta tratamentul.", "en": "Follow-up after 30 days (30 minutes) to monitor progress and adjust the treatment.", "hu": "Kontroll 30 nap után (30 perc) a fejlődés nyomon követésére és a kezelés szükség szerinti módosítására." }
+      { "ro": "Consultația de control: urmărim evoluția și ajustăm tratamentul, dacă este necesar.", "en": "Follow-up consultation: we monitor progress and adjust the treatment if needed.", "hu": "Kontrollvizsgálat: nyomon követjük a javulást, és szükség esetén módosítjuk a kezelést." }
     ],
     "priceIds": ["consult-psihiatric", "control-psihiatric", "domiciliu-cluj", "adeverinta-medicala"],
-    "team": ["vaida-ildiko", "ioana-sabaciag", "crecan-suciu-bianca"],
+    "team": ["vajda-ildiko", "ioana-sabaciag", "crecan-suciu-bianca"],
     "online": true
   },
   {
     "slug": "psihiatrie-pediatrica",
     "title": { "ro": "Psihiatrie pediatrică", "en": "Paediatric psychiatry", "hu": "Gyermekpszichiátria" },
-    "summary": { "ro": "Evaluare și sprijin pentru copii: ADHD, tulburări de spectru autist, dificultăți emoționale.", "en": "Assessment and support for children: ADHD, autism spectrum disorder, emotional difficulties.", "hu": "Gyermekek felmérése és támogatása: ADHD, autizmus spektrumzavar, érzelmi nehézségek." },
+    "summary": { "ro": "Evaluare și sprijin pentru copii: ADHD, tulburări din spectrul autist, dificultăți emoționale.", "en": "Assessment and support for children: ADHD, autism spectrum disorder, emotional difficulties.", "hu": "Gyermekek vizsgálata és támogatása: ADHD, autizmus spektrumzavar, érzelmi nehézségek." },
     "image": "/images/clinic/camera-copii.webp",
     "imageAlt": { "ro": "Camera pentru copii cu jucării și covor colorat", "en": "Children's room with toys and a colourful rug", "hu": "Gyerekszoba játékokkal és színes szőnyeggel" },
-    "intro": { "ro": "Copiii sunt primiți într-un cabinet amenajat pentru ei, cu jucării și activități creative. Medicii noștri lucrează îndeaproape cu părinții, cu psihologii și cu logopezii din echipă.", "en": "Children are welcomed in a room designed for them, with toys and creative activities. Our doctors work closely with parents and with the psychologists and speech therapists on the team.", "hu": "A gyermekeket számukra kialakított rendelő várja játékokkal és kreatív tevékenységekkel. Orvosaink szorosan együttműködnek a szülőkkel, valamint a csapat pszichológusaival és logopédusaival." },
+    "intro": { "ro": "Oferim evaluare și sprijin specializat pentru copii și adolescenți, într-un cadru adaptat nevoilor lor de dezvoltare. Colaborăm cu părinții și, atunci când este necesar, cu instituțiile de învățământ, pentru o abordare cât mai potrivită fiecărui copil.", "en": "We offer assessment and specialised support for children and adolescents, in a setting adapted to their developmental needs. We work with parents and, when needed, with schools, to find the most suitable approach for each child.", "hu": "Gyermekeknek és serdülőknek nyújtunk vizsgálatot és szakszerű támogatást, a fejlődési szükségleteikhez igazított környezetben. Együttműködünk a szülőkkel, és szükség esetén az oktatási intézményekkel is, hogy minden gyermek a számára legmegfelelőbb ellátást kapja." },
     "forWhom": [
       { "ro": "Suspiciune de ADHD sau dificultăți de atenție", "en": "Suspected ADHD or attention difficulties", "hu": "ADHD gyanúja vagy figyelmi nehézségek" },
-      { "ro": "Semne ale tulburării de spectru autist", "en": "Signs of autism spectrum disorder", "hu": "Autizmus spektrumzavar jelei" },
+      { "ro": "Semne ale tulburării din spectrul autist", "en": "Signs of autism spectrum disorder", "hu": "Autizmus spektrumzavar jelei" },
       { "ro": "Anxietate, tristețe sau retragere la copii și adolescenți", "en": "Anxiety, sadness or withdrawal in children and adolescents", "hu": "Szorongás, szomorúság vagy visszahúzódás gyermekeknél és serdülőknél" },
       { "ro": "Probleme de comportament acasă sau la școală", "en": "Behavioural problems at home or at school", "hu": "Viselkedési problémák otthon vagy az iskolában" },
       { "ro": "Documente pentru școală, comisii și dosarul CES", "en": "Documents for school, committees and the SEN (CES) file", "hu": "Iskolai és bizottsági iratok, valamint a CES-dosszié összeállítása" }
     ],
     "steps": [
       { "ro": "Prima întâlnire cu părintele și copilul: istoric, observație, întrebările dumneavoastră.", "en": "First meeting with the parent and the child: history, observation, your questions.", "hu": "Első találkozó a szülővel és a gyermekkel: előzmények, megfigyelés, az Ön kérdései." },
-      { "ro": "Evaluare completă, la nevoie împreună cu psihologul sau logopedul.", "en": "Full assessment, together with the psychologist or speech therapist when needed.", "hu": "Teljes körű felmérés, szükség esetén a pszichológussal vagy logopédussal közösen." },
-      { "ro": "Plan de intervenție și controale periodice; documente pentru școală sau CES.", "en": "Intervention plan and periodic follow-ups; documents for school or the SEN (CES) file.", "hu": "Beavatkozási terv és rendszeres kontrollok; iratok az iskola számára vagy a CES-dosszié részére." }
+      { "ro": "Evaluare completă, la nevoie împreună cu psihologul sau logopedul.", "en": "Full assessment, together with the psychologist or speech therapist when needed.", "hu": "Teljes körű vizsgálat, szükség esetén a pszichológussal vagy logopédussal közösen." },
+      { "ro": "Plan de intervenție și controale periodice; documente pentru școală sau CES.", "en": "Intervention plan and periodic follow-ups; documents for school or the SEN (CES) file.", "hu": "Terápiás terv és rendszeres kontrollok; iratok az iskolának vagy a CES-dossziéhoz." }
     ],
     "priceIds": ["consult-psihiatric", "control-psihiatric", "referat-medical", "certificat-a5"],
     "team": ["simonfi-kinga", "nistor-raluca", "linta-anna-boglarka", "cristina-szekely"]
@@ -47,23 +47,23 @@
   {
     "slug": "psihologie-clinica",
     "title": { "ro": "Psihologie clinică", "en": "Clinical psychology", "hu": "Klinikai pszichológia" },
-    "summary": { "ro": "Evaluări psihologice, teste și rapoarte pentru diagnostic sau comisii.", "en": "Psychological assessments, tests and reports for diagnosis or committees.", "hu": "Pszichológiai felmérések, tesztek és jelentések diagnózishoz vagy bizottságok számára." },
+    "summary": { "ro": "Evaluări psihologice, teste și rapoarte pentru diagnostic sau comisii.", "en": "Psychological assessments, tests and reports for diagnosis or committees.", "hu": "Pszichológiai vizsgálatok, tesztek és szakvélemények diagnózishoz, iskolai vagy bizottsági eljáráshoz." },
     "image": "/images/clinic/cabinet-psihologie.webp",
     "imageAlt": { "ro": "Cabinet de psihologie cu canapea și fotolii", "en": "Psychology office with a couch and armchairs", "hu": "Pszichológiai rendelő kanapéval és fotelekkel" },
-    "intro": { "ro": "Psihologii clinicieni realizează evaluări cu instrumente standardizate și redactează rapoarte clare, utile pentru diagnostic, școală sau comisii. Evaluările sunt disponibile în română și maghiară.", "en": "Our clinical psychologists carry out assessments with standardised instruments and write clear reports, useful for diagnosis, school or committees. Assessments are available in Romanian and Hungarian.", "hu": "Klinikai pszichológusaink standardizált eszközökkel végeznek felméréseket, és világos jelentéseket készítenek, amelyek hasznosak a diagnózishoz, az iskola vagy a bizottságok számára. A felmérések román és magyar nyelven érhetők el." },
+    "intro": { "ro": "Realizăm evaluări psihologice complexe, utilizând instrumente și teste standardizate, și redactăm rapoarte psihologice necesare pentru diagnosticul clinic, comisii de expertiză, încadrarea în grad de handicap sau orientarea școlară și profesională. Fiecare evaluare este realizată cu rigoare profesională și adaptată nevoilor persoanei evaluate. Evaluările sunt disponibile în limba română și maghiară.", "en": "We carry out comprehensive psychological assessments using standardised instruments and tests, and write the psychological reports needed for clinical diagnosis, expert committees, disability assessment or school and vocational guidance. Each assessment is carried out with professional rigour and tailored to the needs of the person being assessed. Assessments are available in Romanian and Hungarian.", "hu": "Átfogó pszichológiai vizsgálatokat végzünk standardizált eszközökkel és tesztekkel, és elkészítjük a klinikai diagnózishoz, a szakértői bizottságokhoz, a fogyatékossági besoroláshoz vagy az iskolai és pályaorientációhoz szükséges pszichológiai szakvéleményt. Minden vizsgálatot szakmai alapossággal, a vizsgált személy igényeihez igazítva végzünk. A vizsgálatok magyar és román nyelven érhetők el." },
     "forWhom": [
-      { "ro": "Evaluare pentru diagnostic, la recomandarea medicului", "en": "Assessment for diagnosis, on a doctor's recommendation", "hu": "Diagnosztikai célú felmérés orvosi javaslatra" },
+      { "ro": "Evaluare pentru diagnostic, la recomandarea medicului", "en": "Assessment for diagnosis, on a doctor's recommendation", "hu": "Diagnosztikai célú vizsgálat orvosi javaslatra" },
       { "ro": "Examen psihologic pentru comisii CES/CJRAE", "en": "Psychological examination for SEN committees (CES/CJRAE)", "hu": "Pszichológiai vizsgálat a CES/CJRAE bizottságok számára" },
-      { "ro": "Evaluarea atenției, a dezvoltării sau a funcțiilor cognitive", "en": "Assessment of attention, development or cognitive functions", "hu": "A figyelem, a fejlődés vagy a kognitív funkciók felmérése" },
-      { "ro": "Adulți și copii care au nevoie de un raport psihologic", "en": "Adults and children who need a psychological report", "hu": "Felnőttek és gyermekek, akiknek pszichológiai jelentésre van szükségük" }
+      { "ro": "Evaluarea atenției, a dezvoltării sau a funcțiilor cognitive", "en": "Assessment of attention, development or cognitive functions", "hu": "A figyelem, a fejlődés vagy a kognitív funkciók vizsgálata" },
+      { "ro": "Adulți și copii care au nevoie de un raport psihologic", "en": "Adults and children who need a psychological report", "hu": "Felnőttek és gyermekek, akiknek pszichológiai szakvéleményre van szükségük" }
     ],
     "steps": [
-      { "ro": "Interviu inițial și stabilirea scopului evaluării.", "en": "Initial interview and defining the purpose of the assessment.", "hu": "Kezdeti interjú és a felmérés céljának meghatározása." },
+      { "ro": "Interviu inițial și stabilirea scopului evaluării.", "en": "Initial interview and defining the purpose of the assessment.", "hu": "Első beszélgetés, amelyen tisztázzuk a vizsgálat célját." },
       { "ro": "Aplicarea testelor potrivite, într-una sau mai multe întâlniri.", "en": "Administering the appropriate tests, over one or more meetings.", "hu": "A megfelelő tesztek felvétele egy vagy több találkozó alatt." },
-      { "ro": "Discutarea rezultatelor și predarea raportului scris.", "en": "Discussing the results and handing over the written report.", "hu": "Az eredmények megbeszélése és az írásos jelentés átadása." }
+      { "ro": "Discutarea rezultatelor și predarea raportului scris.", "en": "Discussing the results and handing over the written report.", "hu": "Az eredmények megbeszélése és az írásos szakvélemény átadása." }
     ],
     "priceIds": ["examen-psihologic", "certificat-a5", "referat-medical"],
-    "team": ["kontos-kopal-orsolya", "farcas-sabina", "laszlo-boglarka", "laura-barariu", "vekony-henrietta-eva", "fodor-noemi"],
+    "team": ["farcas-sabina", "maluczan-boglarka", "laura-barariu", "vekony-henrietta-eva", "fodor-noemi"],
     "online": true
   },
   {
@@ -72,39 +72,39 @@
     "summary": { "ro": "Ședințe individuale pentru adulți și copii, la cabinet sau online, în română, maghiară sau engleză.", "en": "Individual sessions for adults and children, at the clinic or online, in Romanian, Hungarian or English.", "hu": "Egyéni ülések felnőtteknek és gyermekeknek, a rendelőben vagy online, román, magyar vagy angol nyelven." },
     "image": "/images/clinic/cabinet-psihoterapie.webp",
     "imageAlt": { "ro": "Cabinet de psihoterapie cu fotolii verzi", "en": "Psychotherapy office with green armchairs", "hu": "Pszichoterápiás rendelő zöld fotelekkel" },
-    "intro": { "ro": "Psihoterapia vă oferă un spațiu sigur pentru a înțelege ce trăiți și pentru a construi schimbări de durată. Ședințele durează 60 de minute și au loc la cabinet sau online.", "en": "Psychotherapy gives you a safe space to understand what you are going through and to build lasting change. Sessions last 60 minutes and take place at the clinic or online.", "hu": "A pszichoterápia biztonságos teret nyújt ahhoz, hogy megértse, mit él át, és tartós változásokat építsen fel. Az ülések 60 percesek, és a rendelőben vagy online zajlanak." },
+    "intro": { "ro": "Psihoterapia vă oferă un spațiu sigur pentru a înțelege ce trăiți și pentru a construi schimbări de durată. Ședințele au loc la cabinet sau online.", "en": "Psychotherapy gives you a safe space to understand what you are going through and to build lasting change. Sessions take place at the clinic or online.", "hu": "A pszichoterápia biztonságos teret nyújt ahhoz, hogy megértse, mit él át, és tartós változást érjen el. Az ülések a rendelőben vagy online zajlanak." },
     "forWhom": [
       { "ro": "Stres, anxietate și stări depresive", "en": "Stress, anxiety and depressive states", "hu": "Stressz, szorongás és depressziós állapotok" },
       { "ro": "Dificultăți în relații sau în familie", "en": "Difficulties in relationships or in the family", "hu": "Kapcsolati vagy családi nehézségek" },
       { "ro": "Momente de criză, pierdere sau schimbare", "en": "Moments of crisis, loss or change", "hu": "Válság, veszteség vagy változás időszakai" },
       { "ro": "Copii și adolescenți cu dificultăți emoționale", "en": "Children and adolescents with emotional difficulties", "hu": "Érzelmi nehézségekkel küzdő gyermekek és serdülők" },
-      { "ro": "Persoane care preferă ședințe în engleză sau maghiară", "en": "People who prefer sessions in English or Hungarian", "hu": "Azok, akik angol vagy magyar nyelvű ülést részesítenek előnyben" }
+      { "ro": "Persoane care preferă ședințe în engleză sau maghiară", "en": "People who prefer sessions in English or Hungarian", "hu": "Akik magyarul vagy angolul szeretnének terápiába járni" }
     ],
     "steps": [
       { "ro": "Prima ședință: ne cunoaștem și stabilim împreună obiectivele.", "en": "First session: we get to know each other and set the goals together.", "hu": "Első ülés: megismerkedünk, és közösen kitűzzük a célokat." },
-      { "ro": "Ședințe regulate de 60 de minute, la cabinet sau online.", "en": "Regular 60-minute sessions, at the clinic or online.", "hu": "Rendszeres, 60 perces ülések a rendelőben vagy online." },
+      { "ro": "Ședințe regulate, la cabinet sau online.", "en": "Regular sessions, at the clinic or online.", "hu": "Rendszeres ülések a rendelőben vagy online." },
       { "ro": "Evaluăm periodic progresul și adaptăm ritmul întâlnirilor.", "en": "We review progress periodically and adapt the pace of the sessions.", "hu": "Rendszeresen értékeljük a haladást, és az ülések ütemét ahhoz igazítjuk." }
     ],
     "priceIds": ["psihoterapie", "psihoterapie-online", "psihoterapie-engleza", "psihoterapie-copii"],
-    "team": ["kontes-tunde-beata", "laura-barariu", "fodor-noemi"],
+    "team": ["kontes-tunde-beata", "laura-barariu", "fodor-noemi", "linta-anna-boglarka", "nistor-raluca", "cristina-szekely", "kontos-kopal-orsolya", "maluczan-boglarka", "vekony-henrietta-eva", "farcas-sabina"],
     "online": true
   },
   {
     "slug": "logopedie",
     "title": { "ro": "Logopedie", "en": "Speech therapy", "hu": "Logopédia" },
-    "summary": { "ro": "Evaluare și terapie pentru tulburările de vorbire și limbaj.", "en": "Assessment and therapy for speech and language disorders.", "hu": "Beszéd- és nyelvi zavarok felmérése és terápiája." },
+    "summary": { "ro": "Evaluare și terapie pentru tulburările de vorbire și limbaj.", "en": "Assessment and therapy for speech and language disorders.", "hu": "Beszéd- és nyelvi zavarok vizsgálata és terápiája." },
     "image": "/images/clinic/logopedie.webp",
     "imageAlt": { "ro": "Materiale de lucru pentru logopedie: ceas cu litere și creioane colorate", "en": "Speech therapy materials: a letter clock and coloured pencils", "hu": "Logopédiai eszközök: betűs óra és színes ceruzák" },
-    "intro": { "ro": "Intervenția timpurie face diferența. Logopezii noștri evaluează și lucrează cu copiii și adulții pentru pronunție, înțelegerea limbajului și comunicare, prin joc și exerciții adaptate.", "en": "Early intervention makes the difference. Our speech therapists assess and work with children and adults on pronunciation, language comprehension and communication, through play and tailored exercises.", "hu": "A korai beavatkozás sokat számít. Logopédusaink gyermekeket és felnőtteket vizsgálnak és terápiáznak a kiejtés, a nyelvi megértés és a kommunikáció terén, játékos és személyre szabott gyakorlatokkal." },
+    "intro": { "ro": "Intervenția timpurie face diferența. Logopezii noștri evaluează și lucrează cu copiii și adulții pentru pronunție, înțelegerea limbajului și comunicare, prin joc și exerciții adaptate.", "en": "Early intervention makes the difference. Our speech therapists assess and work with children and adults on pronunciation, language comprehension and communication, through play and tailored exercises.", "hu": "Minél korábban kezdjük, annál jobb. Logopédusaink gyermekeket és felnőtteket vizsgálnak és fejlesztenek a kiejtés, a beszédértés és a kommunikáció terén, játékos és személyre szabott gyakorlatokkal." },
     "forWhom": [
       { "ro": "Dificultăți de pronunție", "en": "Pronunciation difficulties", "hu": "Kiejtési nehézségek" },
-      { "ro": "Întârzieri în dezvoltarea limbajului", "en": "Delays in language development", "hu": "Nyelvi fejlődés késése" },
-      { "ro": "Bâlbâială și ritm al vorbirii", "en": "Stuttering and speech rhythm", "hu": "Dadogás és a beszédritmus zavarai" },
+      { "ro": "Întârzieri în dezvoltarea limbajului", "en": "Delays in language development", "hu": "Megkésett beszédfejlődés" },
+      { "ro": "Bâlbâială și ritm al vorbirii", "en": "Stuttering and speech rhythm", "hu": "Dadogás, hadarás" },
       { "ro": "Dificultăți de citire și scriere", "en": "Reading and writing difficulties", "hu": "Olvasási és írási nehézségek" },
-      { "ro": "Copii cu tulburare de spectru autist sau ADHD", "en": "Children with autism spectrum disorder or ADHD", "hu": "Autizmus spektrumzavarral vagy ADHD-val élő gyermekek" }
+      { "ro": "Copii cu tulburare din spectrul autist sau ADHD", "en": "Children with autism spectrum disorder or ADHD", "hu": "Autizmus spektrumzavarral vagy ADHD-val élő gyermekek" }
     ],
     "steps": [
-      { "ro": "Evaluare logopedică și discuție cu părinții.", "en": "Speech therapy assessment and discussion with the parents.", "hu": "Logopédiai felmérés és beszélgetés a szülőkkel." },
+      { "ro": "Evaluare logopedică și discuție cu părinții.", "en": "Speech therapy assessment and discussion with the parents.", "hu": "Logopédiai vizsgálat és beszélgetés a szülőkkel." },
       { "ro": "Plan de terapie cu obiective clare.", "en": "Therapy plan with clear goals.", "hu": "Terápiás terv egyértelmű célokkal." },
       { "ro": "Ședințe regulate și exerciții pentru acasă.", "en": "Regular sessions and exercises to do at home.", "hu": "Rendszeres ülések és otthoni gyakorlatok." }
     ],
@@ -113,24 +113,23 @@
   },
   {
     "slug": "consultatii-domiciliu-online",
-    "title": { "ro": "La domiciliu sau online", "en": "At home or online", "hu": "Otthon vagy online" },
-    "summary": { "ro": "Consultații acasă, în Cluj-Napoca și împrejurimi, sau de la distanță.", "en": "Consultations at your home, in Cluj-Napoca and the surrounding area, or remotely.", "hu": "Konzultációk az Ön otthonában Kolozsváron és környékén, vagy távolról." },
+    "title": { "ro": "La domiciliu sau online", "en": "At home or online", "hu": "Otthoni és online konzultáció" },
+    "summary": { "ro": "Consultații acasă, în Cluj-Napoca și împrejurimi, sau de la distanță.", "en": "Consultations at your home, in Cluj-Napoca and the surrounding area, or remotely.", "hu": "Kolozsváron és környékén házhoz megyünk, de online is konzultálhat velünk." },
     "image": "/images/clinic/decembrie-cabinet.webp",
     "imageAlt": { "ro": "Cabinet de consultații cu pereți verzi și lumină naturală", "en": "Consultation room with green walls and natural light", "hu": "Rendelő zöld falakkal és természetes fénnyel" },
     "intro": { "ro": "Când drumul la cabinet nu este posibil, venim noi la dumneavoastră, în Cluj-Napoca și în județul Cluj. Psihoterapia este disponibilă și online, prin telefon sau internet.", "en": "When getting to the clinic is not possible, we come to you, in Cluj-Napoca and across Cluj County. Psychotherapy is also available online, by phone or over the internet.", "hu": "Ha nem tud eljutni a rendelőbe, mi megyünk Önhöz Kolozsváron és Kolozs megyében. A pszichoterápia online, telefonon vagy interneten keresztül is elérhető." },
     "forWhom": [
       { "ro": "Persoane cu mobilitate redusă sau vârstnici", "en": "People with reduced mobility or older adults", "hu": "Mozgáskorlátozott vagy idős személyek" },
-      { "ro": "Pacienți care nu se pot deplasa în perioada de criză", "en": "Patients who cannot travel during a crisis", "hu": "Betegek, akik válsághelyzetben nem tudnak utazni" },
-      { "ro": "Cei care locuiesc departe de Cluj-Napoca", "en": "Those who live far from Cluj-Napoca", "hu": "Akik messze laknak Kolozsvártól" },
-      { "ro": "Persoane care preferă confortul casei", "en": "People who prefer the comfort of home", "hu": "Azok, akik az otthon kényelmét részesítik előnyben" }
+      { "ro": "Pacienți care nu se pot deplasa în perioada de criză", "en": "Patients who cannot travel during a crisis", "hu": "Akik krízishelyzetben nem tudnak eljönni a rendelőbe" },
+      { "ro": "Cei care locuiesc departe de Cluj-Napoca", "en": "Those who live far from Cluj-Napoca", "hu": "Akik messze laknak Kolozsvártól" }
     ],
     "steps": [
-      { "ro": "Ne sunați și stabilim tipul consultației și adresa sau platforma.", "en": "You call us and we agree on the type of consultation and the address or platform.", "hu": "Felhív minket, és megbeszéljük a konzultáció típusát, valamint a címet vagy a platformot." },
+      { "ro": "Ne sunați și stabilim tipul consultației și adresa sau platforma.", "en": "You call us and we agree on the type of consultation and the address or platform.", "hu": "Telefonon megbeszéljük, hogy otthoni vagy online konzultációra van szüksége, és egyeztetjük a címet vagy az online elérhetőséget." },
       { "ro": "Specialistul vine la domiciliu sau vă conectați online la ora stabilită.", "en": "The specialist comes to your home, or you connect online at the agreed time.", "hu": "A szakember házhoz megy, vagy Ön az egyeztetett időpontban online csatlakozik." },
-      { "ro": "Continuăm cu controale sau ședințe, acasă, online sau la cabinet.", "en": "We continue with follow-ups or sessions, at home, online or at the clinic.", "hu": "Kontrollokkal vagy ülésekkel folytatjuk, otthon, online vagy a rendelőben." }
+      { "ro": "Continuăm cu controale sau ședințe, acasă, online sau la cabinet.", "en": "We continue with follow-ups or sessions, at home, online or at the clinic.", "hu": "A kontrollok és ülések igény szerint otthon, online vagy a rendelőben folytatódnak." }
     ],
     "priceIds": ["domiciliu-cluj", "domiciliu-judet", "psihoterapie-online"],
-    "team": ["vaida-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "kontes-tunde-beata"],
+    "team": ["vajda-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "nistor-raluca", "cristina-szekely", "fodor-noemi"],
     "online": true
   }
 ]

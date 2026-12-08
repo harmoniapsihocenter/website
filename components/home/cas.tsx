@@ -118,6 +118,7 @@ export async function Cas() {
 									</div>
 								))}
 						</dl>
+							<p className="mt-4 text-xs leading-relaxed text-ink-soft">{tr("footnote")}</p>
 					</div>
 				</div>
 

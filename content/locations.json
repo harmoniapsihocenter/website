@@ -2,7 +2,7 @@
   {
     "id": "zambilei",
     "name": { "ro": "Cabinetul Zambilei", "en": "Zambilei Clinic", "hu": "Zambilei rendelő" },
-    "street": { "ro": "Str. Zambilei nr. 3, Cartierul Gheorgheni", "en": "3 Zambilei Street, Gheorgheni district", "hu": "Zambilei utca 3., Gheorgheni negyed" },
+    "street": { "ro": "Str. Zambilei nr. 3, Cartierul Gheorgheni", "en": "3 Zambilei Street, Gheorgheni district", "hu": "Zambilei utca 3. (Györgyfalvi negyed)" },
     "city": "Cluj-Napoca",
     "postalCode": "400427",
     "phone": "+40770961828",

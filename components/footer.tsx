@@ -6,8 +6,9 @@ import { EnvelopeSimple, FacebookLogo, InstagramLogo, Phone, TiktokLogo } from "
 import { currentLocale, getLocations, getSite, legalHrefs, navHrefs } from "@/lib/content";
 
 export async function Footer() {
-  const [tf, tn, site, locations] = await Promise.all([
+  const [tf, tc, tn, site, locations] = await Promise.all([
     getTranslations("Footer"),
+    getTranslations("Common"),
     getTranslations("Nav"),
     getSite(),
     currentLocale().then(getLocations),
@@ -80,7 +81,7 @@ export async function Footer() {
             <p className="mt-4 text-sm leading-relaxed">
               {l.street}
               <br />
-              {l.city}
+              {tc("city")}
             </p>
             <a href={`tel:${l.phone}`} className="mt-3 flex items-center gap-2 text-sm transition hover:text-lime">
               <Phone size={16} aria-hidden /> {l.phoneDisplay}
