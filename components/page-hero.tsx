@@ -5,7 +5,10 @@ import Image from "next/image";
 import { ViewTransition } from "react";
 import { CaretRight } from "@phosphor-icons/react/ssr";
 
-type Crumb = { href: Exclude<Href, `#${string}`>; label: string };
+/** Hero photo size props: also used to warm the same file before a morph into this hero (see servicii/page.tsx). */
+export const HERO_IMAGE = { width: 1272, height: 848, sizes: "(min-width: 1280px) 1216px, 100vw" };
+
+type Crumb ={ href: Exclude<Href, `#${string}`>; label: string };
 
 /** Inner-page opener: breadcrumbs, ruled title block, optional full-width photo (the page's LCP, so preloaded). */
 export async function PageHero({
@@ -63,10 +66,8 @@ export async function PageHero({
             <Image
               src={image}
               alt={imageAlt}
-              width={1272}
-              height={848}
+              {...HERO_IMAGE}
               preload
-              sizes="(min-width: 1280px) 1216px, 100vw"
               className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]"
             />
           </div>

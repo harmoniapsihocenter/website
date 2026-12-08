@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useEffect } from "react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -17,6 +18,27 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *  - data-parallax: images drift inside their frame (depth)
  */
 export function PageMotion() {
+  // data-preload-srcset/-sizes on a link: on first intent (hover, focus, touch) fetch + decode that image, so the next page's
+  // hero is ready when its view-transition morph takes the snapshot. Not motion-gated: it only warms the cache.
+  useEffect(() => {
+    const done = new Set<string>();
+    const warm = (e: Event) => {
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>("[data-preload-srcset]");
+      const srcset = el?.dataset.preloadSrcset;
+      if (!srcset || done.has(srcset)) return;
+      done.add(srcset);
+      const img = new Image();
+      img.sizes = el.dataset.preloadSizes ?? "";
+      img.srcset = srcset;
+      img.decode().catch(() => {});
+    };
+    const opts = { passive: true, capture: true };
+    for (const t of ["pointerover", "focusin", "touchstart"]) document.addEventListener(t, warm, opts);
+    return () => {
+      for (const t of ["pointerover", "focusin", "touchstart"]) document.removeEventListener(t, warm, opts);
+    };
+  }, []);
+
   useGSAP(() => {
     // Accessibility widget "Oprește animațiile" (components/a11y-widget.tsx): skip, or revert live when switched on.
     if (document.documentElement.classList.contains("a11y-no-motion")) return;

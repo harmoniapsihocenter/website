@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ViewTransition } from "react";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
 import { currentLocale, getConditions, getServices, type Locale } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
-import { PageHero } from "@/components/page-hero";
+import { HERO_IMAGE, PageHero } from "@/components/page-hero";
 import { CtaSection } from "@/components/cta-band";
 import { ButtonLink } from "@/components/ui";
 import { PageMotion } from "@/components/motion";
@@ -38,10 +38,16 @@ export default async function ServicesPage() {
 
       {/* Alternating photo / text rows, one per service. */}
       <section aria-label={tr("listLabel")} className="mx-auto max-w-7xl space-y-20 px-4 pb-20 sm:px-6 lg:space-y-28 lg:px-8 lg:pb-28">
-        {services.map((s, i) => (
+        {services.map((s, i) => {
+          // The hero on /servicii/[slug] uses a bigger file than this card. PageMotion fetches it on hover/focus/touch,
+          // so the photo is decoded before the morph snapshots it (else it morphs into an empty box, then pops in).
+          const hero = s.image?.url ? getImageProps({ src: s.image.url, alt: "", ...HERO_IMAGE }).props : undefined;
+          return (
           <article key={s.slug} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
             <Link
               href={{ pathname: "/servicii/[slug]", params: { slug: s.slug } }}
+              data-preload-srcset={hero?.srcSet}
+              data-preload-sizes={hero?.sizes}
               data-reveal
               className={`group relative block lg:col-span-7 ${i % 2 ? "lg:order-last" : ""}`}
             >
@@ -81,6 +87,8 @@ export default async function ServicesPage() {
                 <ButtonLink href={{ pathname: "/programare", query: { serviciu: s.slug } }}>{tc("book")}</ButtonLink>
                 <Link
                   href={{ pathname: "/servicii/[slug]", params: { slug: s.slug } }}
+                  data-preload-srcset={hero?.srcSet}
+                  data-preload-sizes={hero?.sizes}
                   className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-olive underline-offset-4 hover:underline"
                 >
                   {tr("more")}<span className="sr-only"> {tr("moreSr", { name: s.title.toLowerCase() })}</span>
@@ -89,7 +97,8 @@ export default async function ServicesPage() {
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </section>
 
       {/* Evaluations & documents: three ruled links, no cards. */}
