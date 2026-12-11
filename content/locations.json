@@ -2,7 +2,7 @@
   {
     "id": "zambilei",
     "name": { "ro": "Cabinetul Zambilei", "en": "Zambilei Clinic", "hu": "Zambilei rendelő" },
-    "street": { "ro": "Str. Zambilei nr. 3, Cartierul Gheorgheni", "en": "3 Zambilei Street, Gheorgheni district", "hu": "Zambilei utca 3. (Györgyfalvi negyed)" },
+    "street": { "ro": "Strada Zambilei, nr. 3, Gheorgheni", "en": "3 Zambilei Street, Gheorgheni", "hu": "Zambilei utca 3., Györgyfalvi negyed" },
     "city": "Cluj-Napoca",
     "postalCode": "400427",
     "phone": "+40770961828",
@@ -14,7 +14,7 @@
   {
     "id": "decembrie",
     "name": { "ro": "Cabinetul 21 Decembrie", "en": "21 Decembrie Clinic", "hu": "21 Decembrie rendelő" },
-    "street": { "ro": "Bulevardul 21 Decembrie 1989 nr. 37", "en": "37 Bulevardul 21 Decembrie 1989", "hu": "21 Decembrie 1989 sugárút 37." },
+    "street": { "ro": "Bulevardul 21 Decembrie 1989, nr. 37, Centru", "en": "37 Bulevardul 21 Decembrie 1989, City Centre", "hu": "Magyar utca 37. (21 Decembrie 1989 sugárút 37.), Központ" },
     "city": "Cluj-Napoca",
     "postalCode": "",
     "phone": "+40771783002",

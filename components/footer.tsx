@@ -79,9 +79,9 @@ export async function Footer() {
           <address key={l.key} className="not-italic">
             <h2 className="text-sm font-semibold text-white">{l.name}</h2>
             <p className="mt-4 text-sm leading-relaxed">
-              {l.street}
+              {tc("city")},
               <br />
-              {tc("city")}
+              {l.street}
             </p>
             <a href={`tel:${l.phone}`} className="mt-3 flex items-center gap-2 text-sm transition hover:text-lime">
               <Phone size={16} aria-hidden /> {l.phoneDisplay}
