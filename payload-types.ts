@@ -202,6 +202,7 @@ export interface Service {
 export interface Media {
   id: number;
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -646,6 +647,7 @@ export interface LegalSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -731,6 +733,17 @@ export interface Site {
   url: string;
   email: string;
   bookingHref?: string | null;
+  /**
+   * Bandă verde închis sub meniu, pe toate paginile. Apare doar dacă este pornită și are mesaj.
+   */
+  notice?: {
+    enabled?: boolean | null;
+    text?: string | null;
+    /**
+     * Ex.: /programare sau https://...
+     */
+    href?: string | null;
+  };
   socials?: {
     facebook?: string | null;
     instagram?: string | null;
@@ -748,6 +761,13 @@ export interface SiteSelect<T extends boolean = true> {
   url?: T;
   email?: T;
   bookingHref?: T;
+  notice?:
+    | T
+    | {
+        enabled?: T;
+        text?: T;
+        href?: T;
+      };
   socials?:
     | T
     | {

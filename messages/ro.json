@@ -139,7 +139,7 @@
       "title": "Consultații gratuite cu bilet de trimitere",
       "lede": "Costul este acoperit de Casa de Asigurări de Sănătate, în limita fondurilor lunare.",
       "cnasAlt": "Sigla Casei Naționale de Asigurări de Sănătate (CNAS)",
-      "contract": "Cabinet în contract cu Casa de Asigurări de Sănătate",
+      "contract": "Clinică în contract cu Casa de Asigurări de Sănătate",
       "free": "Decontat prin CAS*",
       "withoutReferral": "{price} lei – consultație cu plată",
       "docReferral": "Bilet de trimitere",
@@ -150,7 +150,7 @@
       "step2Title": "Programare telefonică",
       "step2Text": "Sunați-ne să aflați locurile disponibile luna aceasta. Fondurile CAS sunt limitate lunar.",
       "step3Title": "Consultația",
-      "step3Text": "Veniți la cabinet cu documentele de mai jos. Nu plătiți nimic.",
+      "step3Text": "Veniți la clinică cu documentele de mai jos. Nu plătiți nimic.",
       "more": "Află mai multe",
       "moreSr": "despre CAS",
       "footnote": "*Serviciile decontate prin CAS sunt disponibile în condițiile de eligibilitate prevăzute de legislația în vigoare și în limita fondurilor disponibile."
@@ -171,7 +171,7 @@
       "contact": "Contactează-ne"
     },
     "Locations": {
-      "eyebrow": "Cabinete și contact",
+      "eyebrow": "Clinici și contact",
       "title": "Vă așteptăm în două locații din Cluj-Napoca"
     }
   },
@@ -238,12 +238,12 @@
     "galleryTitle": "Descoperiți lumea din spatele ușilor noastre",
     "galleryText": "Un mediu liniștit și sigur contribuie la bunăstarea emoțională a pacienților, indiferent de vârstă. Cabinetul pentru copii este dotat cu jucării și activități creative, ca vizita să fie o experiență plăcută.",
     "gallery": [
-      "Clădirea cabinetului de pe strada Zambilei",
+      "Clădirea clinicii de pe strada Zambilei",
       "Rafturi cu cărți de specialitate",
       "Cabinet cu canapea și birou de lucru",
       "Camera pentru copii cu covor colorat și bibliotecă în formă de căsuță",
       "Cabinet de consultații luminos, cu birou alb",
-      "Holul cabinetului de pe Bulevardul 21 Decembrie, cu tavan pictat",
+      "Holul clinicii de pe Bulevardul 21 Decembrie, cu tavan pictat",
       "Spațiu de joacă pentru copii, cu scară de lemn",
       "Cabinet cu canapea și masă de lucru"
     ]
@@ -254,7 +254,7 @@
       "description": "La Harmonia Psihocenter oferim servicii psihiatrice, de logopedie și psihoterapie. Vă așteptăm cu o echipă de profesioniști."
     },
     "title": "Servicii psihiatrice, de logopedie și psihoterapie",
-    "lede": "Sănătatea mintală este la fel de importantă ca și cea fizică. Psihiatri, psihologi, psihoterapeuți și logopezi lucrează împreună, pentru adulți și pentru copii.",
+    "lede": "La Harmonia Psihocenter, o echipă de specialiști colaborează pentru a oferi îngrijire integrată, atât pentru adulți, cât și pentru copii. Fiecare pacient beneficiază de un plan personalizat, într-un mediu sigur și primitor.",
     "prices": "Prețuri",
     "listLabel": "Servicii",
     "more": "Află mai multe",
@@ -305,7 +305,7 @@
   },
   "Profile": {
     "metaDescription": "{name}, {role} la Harmonia Psihocenter, Cluj-Napoca. {specialties}.",
-    "location": "Cabinet",
+    "location": "Clinică",
     "languages": "Limbi de consultație",
     "orCall": "sau sunați la {phone}",
     "expertise": "Arii de expertiză",
@@ -327,7 +327,7 @@
       },
       "psihoterapie": {
         "title": "Psihoterapie",
-        "note": "Ședințele se desfășoară la cabinet sau online."
+        "note": "Ședințele se desfășoară la clinică sau online."
       },
       "psihologie": {
         "title": "Evaluări psihologice"
@@ -360,7 +360,7 @@
     "metaDescription": "Consultații psihiatrice decontate de Casa de Asigurări de Sănătate, cu bilet de trimitere de la medicul de familie, la Harmonia Psihocenter Cluj-Napoca.",
     "title": "Consultații gratuite cu bilet de trimitere",
     "lede": "Pentru unele consultații, costul este acoperit de Casa de Asigurări de Sănătate, în limita fondurilor lunare. Vă rugăm să sunați în avans.",
-    "imageAlt": "Recepția cabinetului Harmonia Psihocenter, cu logo pe peretele verde",
+    "imageAlt": "Recepția clinicii Harmonia Psihocenter, cu logo pe peretele verde",
     "howTitle": "Cum funcționează",
     "steps": [
       "Cereți bilet de trimitere de la medicul de familie.",
@@ -377,7 +377,7 @@
       "Actul de identitate și cardul de sănătate",
       "Documente medicale anterioare, dacă există"
     ],
-    "buildingAlt": "Clădirea cabinetului Harmonia Psihocenter de pe strada Zambilei",
+    "buildingAlt": "Clădirea clinicii Harmonia Psihocenter de pe strada Zambilei",
     "faqTitle": "Întrebări despre CAS"
   },
   "Ces": {
@@ -416,7 +416,7 @@
     "stepsTitle": "Pașii",
     "steps": [
       "Ne sunați și stabilim de ce evaluări are nevoie copilul.",
-      "Evaluările au loc la cabinet, în una sau mai multe întâlniri.",
+      "Evaluările au loc la clinică, în una sau mai multe întâlniri.",
       "Primiți rapoartele și documentele, gata pentru depunere la CJRAE."
     ],
     "linkPrices": "Toate prețurile",
@@ -429,7 +429,7 @@
     },
     "title": "Contact",
     "lede": "Aveți întrebări despre servicii, doriți o programare sau vreți să aflați despre consultațiile gratuite cu bilet de trimitere? Vă stăm la dispoziție.",
-    "locationsEyebrow": "Cabinetele noastre",
+    "locationsEyebrow": "Clinicile noastre",
     "locationsTitle": "Vă așteptăm în două locații din Cluj-Napoca",
     "formEyebrow": "Formular de contact",
     "formTitle": "Scrieți-ne",

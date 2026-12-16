@@ -5,7 +5,7 @@
   },
   {
     "q": { "ro": "De ce sunt amânate programările prin Casa de Asigurări de Sănătate?", "en": "Why are appointments through the Health Insurance House postponed?", "hu": "Miért kell néha várni a CAS-os időpontra?" },
-    "a": { "ro": "Casa de Asigurări de Sănătate are fonduri limitate pentru cabinetele medicale. Oferim programări subvenționate în funcție de fondurile disponibile în fiecare lună.", "en": "The Health Insurance House has limited funds for medical practices. We offer subsidised appointments depending on the funds available each month.", "hu": "A Pénztár minden hónapban csak korlátozott keretet biztosít a rendelőknek, ezért kevés a térítésmentes időpont. Ha a havi keret elfogyott, a következő hónapra tudunk időpontot adni." }
+    "a": { "ro": "Casa de Asigurări de Sănătate are fonduri limitate pentru clinicile medicale. Oferim programări subvenționate în funcție de fondurile disponibile în fiecare lună.", "en": "The Health Insurance House has limited funds for medical practices. We offer subsidised appointments depending on the funds available each month.", "hu": "A Pénztár minden hónapban csak korlátozott keretet biztosít a rendelőknek, ezért kevés a térítésmentes időpont. Ha a havi keret elfogyott, a következő hónapra tudunk időpontot adni." }
   },
   {
     "q": { "ro": "Cât durează o consultație?", "en": "How long does a consultation last?", "hu": "Mennyi ideig tart egy konzultáció?" },

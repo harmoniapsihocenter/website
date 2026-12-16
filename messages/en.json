@@ -254,7 +254,7 @@
       "description": "At Harmonia Psihocenter we offer psychiatric services, speech therapy and psychotherapy. We are waiting for you with a team of professionals."
     },
     "title": "Psychiatric, speech therapy and psychotherapy services",
-    "lede": "Mental health is just as important as physical health. Psychiatrists, psychologists, psychotherapists and speech therapists work together, for adults and for children.",
+    "lede": "At Harmonia Psihocenter, a team of specialists works together to provide integrated care for adults and children alike. Every patient receives a personalised plan, in a safe and welcoming environment.",
     "prices": "Prices",
     "listLabel": "Services",
     "more": "Learn more",
@@ -280,7 +280,7 @@
   "Service": {
     "metaTitle": "{name} in Cluj-Napoca",
     "seePrices": "See prices",
-    "forWhom": "Who it is for",
+    "forWhom": "Who is it for?",
     "steps": "How it works",
     "casNote": "Services covered by <tag>CAS</tag> can be accessed free of charge with a referral from your family doctor, subject to available places.",
     "allPrices": "All prices",
@@ -347,8 +347,8 @@
     "lede": "Standardised tools, administered by clinical psychologists, for diagnosis, school or committees. Assessments are available in Romanian and Hungarian.",
     "imageAlt": "Shelves of specialist books in the psychology office",
     "purpose": "What it is for",
-    "forWhom": "Who it is for",
-    "how": "How it works",
+    "forWhom": "Who is it for?",
+    "how": "How does it work?",
     "by": "Who carries it out",
     "from": "from <b>{price}</b> lei",
     "linkCes": "Assessments for the CES file",

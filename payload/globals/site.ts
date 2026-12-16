@@ -18,6 +18,17 @@ export const Site: GlobalConfig = {
     { name: "email", type: "email", required: true },
     { name: "bookingHref", type: "text" },
     {
+      name: "notice",
+      type: "group",
+      label: "Bară de informare",
+      admin: { description: "Bandă verde închis sub meniu, pe toate paginile. Apare doar dacă este pornită și are mesaj." },
+      fields: [
+        { name: "enabled", type: "checkbox", defaultValue: false, label: "Afișează bara" },
+        { name: "text", type: "text", localized: true, label: "Mesaj" },
+        { name: "href", type: "text", label: "Link (opțional)", admin: { description: "Ex.: /programare sau https://..." } },
+      ],
+    },
+    {
       name: "socials",
       type: "group",
       fields: [

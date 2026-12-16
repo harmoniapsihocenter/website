@@ -14,7 +14,7 @@
     "name": "Raven Color",
     "full": { "ro": "Matricile progresive color Raven", "en": "Raven's Coloured Progressive Matrices", "hu": "Raven-féle színes progresszív mátrixok" },
     "purpose": { "ro": "Test nonverbal de raționament, folosit pentru evaluarea abilităților cognitive, independent de limbă.", "en": "A nonverbal reasoning test used to assess cognitive abilities, independent of language.", "hu": "Nonverbális gondolkodási teszt a kognitív képességek felmérésére, a nyelvtől függetlenül." },
-    "forWhom": { "ro": "Copii între 5 și 11 ani; util și pentru dosarul CES sau evaluări școlare.", "en": "Children aged 5 to 11; also useful for special educational needs (CES) files or school assessments.", "hu": "5 és 11 év közötti gyermekek; hasznos a különleges nevelési igényű (CES) dossziéhoz és iskolai felmérésekhez is." },
+    "forWhom": { "ro": "Copii între 5 și 11 ani; util și pentru dosarul CES sau evaluări școlare.", "en": "Children aged 5 to 11; also useful for special educational needs (CES) files or school assessments.", "hu": "5 és 11 év közötti gyermekek; hasznos a különleges nevelési igényű (CES) dossziéhoz és iskolai vizsgálatokhoz is." },
     "how": { "ro": "Copilul completează seturi de figuri colorate, într-o întâlnire de aproximativ 30–45 de minute.", "en": "The child completes sets of coloured figures in a session of about 30–45 minutes.", "hu": "A gyermek színes ábrákból álló feladatsorokat old meg, egy körülbelül 30–45 perces alkalom során." },
     "by": { "ro": "Psiholog clinician sau psiholog pentru copii", "en": "Clinical psychologist or child psychologist", "hu": "Klinikai pszichológus vagy gyermekpszichológus" },
     "priceId": "examen-psihologic"

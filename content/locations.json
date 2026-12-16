@@ -1,7 +1,7 @@
 [
   {
     "id": "zambilei",
-    "name": { "ro": "Cabinetul Zambilei", "en": "Zambilei Clinic", "hu": "Zambilei rendelő" },
+    "name": { "ro": "Clinica Zambilei", "en": "Zambilei Clinic", "hu": "Zambilei rendelő" },
     "street": { "ro": "Strada Zambilei, nr. 3, Gheorgheni", "en": "3 Zambilei Street, Gheorgheni", "hu": "Zambilei utca 3., Györgyfalvi negyed" },
     "city": "Cluj-Napoca",
     "postalCode": "400427",
@@ -9,11 +9,11 @@
     "phoneDisplay": "0770 961 828",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Strada+Zambilei+3+Cluj-Napoca",
     "photo": "/images/clinic/receptie-zambilei.webp",
-    "photoAlt": { "ro": "Recepția cabinetului Harmonia Psihocenter de pe strada Zambilei, cu logo pe peretele verde", "en": "Reception of the Harmonia Psihocenter clinic on Zambilei Street, with the logo on the green wall", "hu": "A Harmonia Psihocenter Zambilei utcai rendelőjének recepciója, a zöld falon a logóval" }
+    "photoAlt": { "ro": "Recepția clinicii Harmonia Psihocenter de pe strada Zambilei, cu logo pe peretele verde", "en": "Reception of the Harmonia Psihocenter clinic on Zambilei Street, with the logo on the green wall", "hu": "A Harmonia Psihocenter Zambilei utcai rendelőjének recepciója, a zöld falon a logóval" }
   },
   {
     "id": "decembrie",
-    "name": { "ro": "Cabinetul 21 Decembrie", "en": "21 Decembrie Clinic", "hu": "21 Decembrie rendelő" },
+    "name": { "ro": "Clinica 21 Decembrie", "en": "21 Decembrie Clinic", "hu": "21 Decembrie rendelő" },
     "street": { "ro": "Bulevardul 21 Decembrie 1989, nr. 37, Centru", "en": "37 Bulevardul 21 Decembrie 1989, City Centre", "hu": "Magyar utca 37. (21 Decembrie 1989 sugárút 37.), Központ" },
     "city": "Cluj-Napoca",
     "postalCode": "",
@@ -21,6 +21,6 @@
     "phoneDisplay": "0771 783 002",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bulevardul+21+Decembrie+1989+37+Cluj-Napoca",
     "photo": "/images/clinic/decembrie-cabinet.webp",
-    "photoAlt": { "ro": "Sala de așteptare a cabinetului Harmonia Psihocenter de pe Bulevardul 21 Decembrie 1989, cu pereți verzi, fotolii și plante", "en": "Waiting room of the Harmonia Psihocenter clinic on Bulevardul 21 Decembrie 1989, with green walls, armchairs and plants", "hu": "A Harmonia Psihocenter 21 Decembrie 1989 sugárúti rendelőjének váróterme zöld falakkal, fotelekkel és növényekkel" }
+    "photoAlt": { "ro": "Sala de așteptare a clinicii Harmonia Psihocenter de pe Bulevardul 21 Decembrie 1989, cu pereți verzi, fotolii și plante", "en": "Waiting room of the Harmonia Psihocenter clinic on Bulevardul 21 Decembrie 1989, with green walls, armchairs and plants", "hu": "A Harmonia Psihocenter 21 Decembrie 1989 sugárúti rendelőjének váróterme zöld falakkal, fotelekkel és növényekkel" }
   }
 ]

@@ -69,10 +69,10 @@
   {
     "slug": "psihoterapie",
     "title": { "ro": "Psihoterapie", "en": "Psychotherapy", "hu": "Pszichoterápia" },
-    "summary": { "ro": "Ședințe individuale pentru adulți și copii, la cabinet sau online, în română, maghiară sau engleză.", "en": "Individual sessions for adults and children, at the clinic or online, in Romanian, Hungarian or English.", "hu": "Egyéni ülések felnőtteknek és gyermekeknek, a rendelőben vagy online, román, magyar vagy angol nyelven." },
+    "summary": { "ro": "Ședințe individuale pentru adulți și copii, la clinică sau online, în română, maghiară sau engleză.", "en": "Individual sessions for adults and children, at the clinic or online, in Romanian, Hungarian or English.", "hu": "Egyéni ülések felnőtteknek és gyermekeknek, a rendelőben vagy online, román, magyar vagy angol nyelven." },
     "image": "/images/clinic/cabinet-psihoterapie.webp",
     "imageAlt": { "ro": "Cabinet de psihoterapie cu fotolii verzi", "en": "Psychotherapy office with green armchairs", "hu": "Pszichoterápiás rendelő zöld fotelekkel" },
-    "intro": { "ro": "Psihoterapia vă oferă un spațiu sigur pentru a înțelege ce trăiți și pentru a construi schimbări de durată. Ședințele au loc la cabinet sau online.", "en": "Psychotherapy gives you a safe space to understand what you are going through and to build lasting change. Sessions take place at the clinic or online.", "hu": "A pszichoterápia biztonságos teret nyújt ahhoz, hogy megértse, mit él át, és tartós változást érjen el. Az ülések a rendelőben vagy online zajlanak." },
+    "intro": { "ro": "Psihoterapia vă oferă un spațiu sigur pentru a înțelege ce trăiți și pentru a construi schimbări de durată. Ședințele au loc la clinică sau online.", "en": "Psychotherapy gives you a safe space to understand what you are going through and to build lasting change. Sessions take place at the clinic or online.", "hu": "A pszichoterápia biztonságos teret nyújt ahhoz, hogy megértse, mit él át, és tartós változást érjen el. Az ülések a rendelőben vagy online zajlanak." },
     "forWhom": [
       { "ro": "Stres, anxietate și stări depresive", "en": "Stress, anxiety and depressive states", "hu": "Stressz, szorongás és depressziós állapotok" },
       { "ro": "Dificultăți în relații sau în familie", "en": "Difficulties in relationships or in the family", "hu": "Kapcsolati vagy családi nehézségek" },
@@ -82,7 +82,7 @@
     ],
     "steps": [
       { "ro": "Prima ședință: ne cunoaștem și stabilim împreună obiectivele.", "en": "First session: we get to know each other and set the goals together.", "hu": "Első ülés: megismerkedünk, és közösen kitűzzük a célokat." },
-      { "ro": "Ședințe regulate, la cabinet sau online.", "en": "Regular sessions, at the clinic or online.", "hu": "Rendszeres ülések a rendelőben vagy online." },
+      { "ro": "Ședințe regulate, la clinică sau online.", "en": "Regular sessions, at the clinic or online.", "hu": "Rendszeres ülések a rendelőben vagy online." },
       { "ro": "Evaluăm periodic progresul și adaptăm ritmul întâlnirilor.", "en": "We review progress periodically and adapt the pace of the sessions.", "hu": "Rendszeresen értékeljük a haladást, és az ülések ütemét ahhoz igazítjuk." }
     ],
     "priceIds": ["psihoterapie", "psihoterapie-online", "psihoterapie-engleza", "psihoterapie-copii"],
@@ -117,7 +117,7 @@
     "summary": { "ro": "Consultații acasă, în Cluj-Napoca și împrejurimi, sau de la distanță.", "en": "Consultations at your home, in Cluj-Napoca and the surrounding area, or remotely.", "hu": "Kolozsváron és környékén házhoz megyünk, de online is konzultálhat velünk." },
     "image": "/images/clinic/decembrie-cabinet.webp",
     "imageAlt": { "ro": "Cabinet de consultații cu pereți verzi și lumină naturală", "en": "Consultation room with green walls and natural light", "hu": "Rendelő zöld falakkal és természetes fénnyel" },
-    "intro": { "ro": "Când drumul la cabinet nu este posibil, venim noi la dumneavoastră, în Cluj-Napoca și în județul Cluj. Psihoterapia este disponibilă și online, prin telefon sau internet.", "en": "When getting to the clinic is not possible, we come to you, in Cluj-Napoca and across Cluj County. Psychotherapy is also available online, by phone or over the internet.", "hu": "Ha nem tud eljutni a rendelőbe, mi megyünk Önhöz Kolozsváron és Kolozs megyében. A pszichoterápia online, telefonon vagy interneten keresztül is elérhető." },
+    "intro": { "ro": "Când drumul la clinică nu este posibil, venim noi la dumneavoastră, în Cluj-Napoca și în județul Cluj. Psihoterapia este disponibilă și online, prin telefon sau internet.", "en": "When getting to the clinic is not possible, we come to you, in Cluj-Napoca and across Cluj County. Psychotherapy is also available online, by phone or over the internet.", "hu": "Ha nem tud eljutni a rendelőbe, mi megyünk Önhöz Kolozsváron és Kolozs megyében. A pszichoterápia online, telefonon vagy interneten keresztül is elérhető." },
     "forWhom": [
       { "ro": "Persoane cu mobilitate redusă sau vârstnici", "en": "People with reduced mobility or older adults", "hu": "Mozgáskorlátozott vagy idős személyek" },
       { "ro": "Pacienți care nu se pot deplasa în perioada de criză", "en": "Patients who cannot travel during a crisis", "hu": "Akik krízishelyzetben nem tudnak eljönni a rendelőbe" },
@@ -126,7 +126,7 @@
     "steps": [
       { "ro": "Ne sunați și stabilim tipul consultației și adresa sau platforma.", "en": "You call us and we agree on the type of consultation and the address or platform.", "hu": "Telefonon megbeszéljük, hogy otthoni vagy online konzultációra van szüksége, és egyeztetjük a címet vagy az online elérhetőséget." },
       { "ro": "Specialistul vine la domiciliu sau vă conectați online la ora stabilită.", "en": "The specialist comes to your home, or you connect online at the agreed time.", "hu": "A szakember házhoz megy, vagy Ön az egyeztetett időpontban online csatlakozik." },
-      { "ro": "Continuăm cu controale sau ședințe, acasă, online sau la cabinet.", "en": "We continue with follow-ups or sessions, at home, online or at the clinic.", "hu": "A kontrollok és ülések igény szerint otthon, online vagy a rendelőben folytatódnak." }
+      { "ro": "Continuăm cu controale sau ședințe, acasă, online sau la clinică.", "en": "We continue with follow-ups or sessions, at home, online or at the clinic.", "hu": "A kontrollok és ülések igény szerint otthon, online vagy a rendelőben folytatódnak." }
     ],
     "priceIds": ["domiciliu-cluj", "domiciliu-judet", "psihoterapie-online"],
     "team": ["vajda-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "patricea-huluba", "nistor-raluca", "cristina-szekely", "fodor-noemi"],

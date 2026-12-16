@@ -3,13 +3,15 @@ import { Phone } from "@phosphor-icons/react/ssr";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
-import { currentLocale, getLocations, navHrefs } from "@/lib/content";
+import { currentLocale, getLocations, getSite, navHrefs } from "@/lib/content";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { ButtonLink } from "./ui";
 
 export async function Header() {
-  const [tr, tn, locations] = await Promise.all([getTranslations("Common"), getTranslations("Nav"), currentLocale().then(getLocations)]);
+  const locale = await currentLocale();
+  const [tr, tn, locations, site] = await Promise.all([getTranslations("Common"), getTranslations("Nav"), getLocations(locale), getSite(locale)]);
+  const notice = site.notice?.enabled && site.notice.text?.trim() ? site.notice : null;
   const nav = navHrefs.map((h) => ({ href: h as StaticPathname, label: tn(h.slice(1)) }));
   const main = locations[0];
 
@@ -73,6 +75,20 @@ export async function Header() {
         </div>
       </div>
     </header>
+    {/* Info bar from the admin (site global, notice group): on/off switch + localized message + optional link. Scrolls away. */}
+    {notice && (
+      <div className="bg-olive-900 text-white">
+        <p className="mx-auto flex min-h-11 max-w-7xl items-center justify-center px-4 py-2 text-center text-sm text-balance sm:px-6 lg:px-8">
+          {notice.href ? (
+            <a href={notice.href} className="font-semibold underline decoration-lime underline-offset-4 transition-colors hover:text-lime">
+              {notice.text}
+            </a>
+          ) : (
+            notice.text
+          )}
+        </p>
+      </div>
+    )}
     </>
   );
 }

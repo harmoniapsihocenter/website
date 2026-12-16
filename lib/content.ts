@@ -73,12 +73,13 @@ const toTest = (x: PayloadTest): Test => ({ ...x, price: isObj<Price>(x.price) ?
 // All reads: `locale` falls back to ro per field (Payload `fallback: true`). Tags match the collection slugs busted by
 // payload/hooks/revalidate.ts; relations add the tags of what they embed.
 
-export async function getSite(): Promise<Site> {
+// locale only matters for localized fields (notice.text); the rest is the same in every locale
+export async function getSite(locale: Locale = "ro"): Promise<Site> {
   "use cache";
   cacheLife("max");
   cacheTag("site");
   const payload = await getPayload({ config });
-  const site = await payload.findGlobal({ slug: "site" });
+  const site = await payload.findGlobal({ slug: "site", locale });
   return { ...site, url: safeSiteUrl(site.url) };
 }
 
