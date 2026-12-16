@@ -6,7 +6,7 @@ export const Services: CollectionConfig = {
   slug: "services",
   labels: { singular: "Serviciu", plural: "Servicii" },
   orderable: true,
-  admin: { useAsTitle: "title", group: "Conținut", defaultColumns: ["title", "slug", "online"] },
+  admin: { useAsTitle: "title", group: "Conținut", defaultColumns: ["title", "slug", "online", "cas"] },
   hooks: revalidate("services"),
   fields: [
     slug(),
@@ -19,5 +19,6 @@ export const Services: CollectionConfig = {
     { name: "prices", type: "relationship", relationTo: "prices", hasMany: true },
     { name: "team", type: "relationship", relationTo: "team", hasMany: true },
     { name: "online", type: "checkbox" },
+    { name: "cas", type: "checkbox", label: "CAS", admin: { description: "La programare, pacientul alege: prin CAS sau privat." } },
   ],
 };

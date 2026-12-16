@@ -159,6 +159,7 @@ export interface BookingRequest {
   specialist?: (number | null) | Team;
   location?: (number | null) | Location;
   online?: boolean | null;
+  cas?: boolean | null;
   notes?: string | null;
   locale: 'ro' | 'en' | 'hu';
   internalNote?: string | null;
@@ -192,6 +193,10 @@ export interface Service {
   prices?: (number | Price)[] | null;
   team?: (number | Team)[] | null;
   online?: boolean | null;
+  /**
+   * La programare, pacientul alege: prin CAS sau privat.
+   */
+  cas?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -489,6 +494,7 @@ export interface BookingRequestsSelect<T extends boolean = true> {
   specialist?: T;
   location?: T;
   online?: T;
+  cas?: T;
   notes?: T;
   locale?: T;
   internalNote?: T;
@@ -521,6 +527,7 @@ export interface ServicesSelect<T extends boolean = true> {
   prices?: T;
   team?: T;
   online?: T;
+  cas?: T;
   updatedAt?: T;
   createdAt?: T;
 }

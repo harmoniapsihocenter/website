@@ -7,8 +7,11 @@ export const LANGS: Lang[] = ["ro", "en", "hu"];
 export const ANY = "any";
 export type Urgency = "urgent" | "flexible";
 const URGENCIES: Urgency[] = ["urgent", "flexible"];
+/** Asked only for services marked CAS in the admin. */
+export type Payment = "cas" | "private";
+export const PAYMENTS: Payment[] = ["cas", "private"];
 
-export type ServiceOption = { value: string; docId: number | null; label: string; team: string[]; online: boolean };
+export type ServiceOption = { value: string; docId: number | null; label: string; team: string[]; online: boolean; cas: boolean };
 export type Person = { slug: string; docId: number; name: string; role: string; photo: string | null; locations: string[]; languages: Lang[] };
 export type Place = { key: string; docId: number; name: string; street: string };
 export type FlowData = { services: ServiceOption[]; people: Person[]; places: Place[] };
@@ -18,9 +21,9 @@ export function buildFlowData(services: Service[], team: Specialist[], locations
   const teamOf = (...slugs: string[]) => services.filter((s) => slugs.includes(s.slug)).flatMap((s) => s.team.map((p) => p.slug));
   return {
     services: [
-      ...services.map((s) => ({ value: s.slug, docId: s.id, label: s.title, team: s.team.map((p) => p.slug), online: !!s.online })),
-      { value: "ces", docId: null, label: labels.ces, team: teamOf("psihologie-clinica", "psihiatrie-pediatrica", "logopedie"), online: false },
-      { value: "cas", docId: null, label: labels.cas, team: teamOf("psihiatrie-adulti", "psihiatrie-pediatrica"), online: false },
+      ...services.map((s) => ({ value: s.slug, docId: s.id, label: s.title, team: s.team.map((p) => p.slug), online: !!s.online, cas: !!s.cas })),
+      { value: "ces", docId: null, label: labels.ces, team: teamOf("psihologie-clinica", "psihiatrie-pediatrica", "logopedie"), online: false, cas: false },
+      { value: "cas", docId: null, label: labels.cas, team: teamOf("psihiatrie-adulti", "psihiatrie-pediatrica"), online: false, cas: false },
     ].map((o) => ({ ...o, team: [...new Set(o.team)] })),
     people: team.map((p) => ({
       slug: p.slug,
@@ -61,17 +64,17 @@ export function languagesFor(flow: FlowData, service: string | null, specialist:
 /** The visitor picks the language; it is set for them only when there is no choice. */
 export const autoLanguage = (available: Lang[]): Lang | null => (available.length === 1 ? available[0] : null);
 
-/** Places of the specialist (or of every candidate for "any"), plus "online" for online services. Online label is the UI's job. */
-export function locationOptions(flow: FlowData, service: string, lang: Lang, specialist: string) {
+/** Places of the specialist (or of every candidate for "any"), plus "online" for online services, except through CAS (in person only). Online label is the UI's job. */
+export function locationOptions(flow: FlowData, service: string, lang: Lang, specialist: string, payment: Payment | null = null) {
   const who = specialist === ANY ? candidates(flow, service, lang) : flow.people.filter((p) => p.slug === specialist);
   const opts = flow.places
     .filter((pl) => who.some((p) => p.locations.includes(pl.key)))
     .map((pl) => ({ value: pl.key, label: pl.name, sub: pl.street }));
-  if (flow.services.find((s) => s.value === service)?.online) opts.push({ value: "online", label: "", sub: "" });
+  if (payment !== "cas" && flow.services.find((s) => s.value === service)?.online) opts.push({ value: "online", label: "", sub: "" });
   return opts;
 }
 
-export type BookingField = "service" | "language" | "specialist" | "location" | "urgency" | "name" | "phone" | "email" | "notes" | "consent" | "locale";
+export type BookingField = "service" | "payment" | "language" | "specialist" | "location" | "urgency" | "name" | "phone" | "email" | "notes" | "consent" | "locale";
 export type ContactField = "name" | "phone" | "email" | "subject" | "message" | "consent" | "locale";
 export type ErrorCode = "required" | "invalid" | "email" | "phone" | "tooLong";
 export type Result<T, F extends string> = { ok: true; data: T } | { ok: false; errors: Partial<Record<F, ErrorCode>> };
@@ -84,6 +87,8 @@ export type BookingInput = {
   specialist: Person | null;
   location: Place | null;
   online: boolean;
+  /** null: the service has no CAS option. */
+  payment: Payment | null;
   urgency: Urgency;
   name: string;
   phone: string;
@@ -131,6 +136,8 @@ export function validateBooking(form: Record<string, string>, flow: FlowData): R
 
   const svc = flow.services.find((s) => s.value === v("service"));
   if (!svc) e.service = v("service") ? "invalid" : "required";
+  // ponytail: no error when missing (e.g. the service got its CAS box ticked after the page loaded); reception asks by phone.
+  const payment = svc?.cas && PAYMENTS.includes(v("payment") as Payment) ? (v("payment") as Payment) : null;
   const language = v("language");
   if (!isLang(language)) e.language = language ? "invalid" : "required";
   const urgency = v("urgency") as Urgency;
@@ -148,7 +155,7 @@ export function validateBooking(form: Record<string, string>, flow: FlowData): R
       if (!specialist) e.specialist = "invalid";
     } else if (!pool.length) e.specialist = "invalid";
     if (!e.specialist) {
-      const opts = locationOptions(flow, svc.value, language, slug).map((o) => o.value);
+      const opts = locationOptions(flow, svc.value, language, slug, payment).map((o) => o.value);
       if (opts.length ? !opts.includes(loc) : loc) e.location = loc ? "invalid" : "required";
       location = flow.places.find((p) => p.key === loc) ?? null;
     }
@@ -165,6 +172,7 @@ export function validateBooking(form: Record<string, string>, flow: FlowData): R
       specialist,
       location,
       online: loc === "online",
+      payment,
       urgency,
       notes,
       ...base,

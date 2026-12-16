@@ -18,6 +18,7 @@ async function bookingRows(d: BookingInput, locale: Lang): Promise<[string, stri
   const tr = await t(locale);
   const rows: [string, string][] = [
     [tr("service"), d.serviceLabel],
+    ...(d.payment ? [[tr("paymentLabel"), tr(`payment.${d.payment}`)] as [string, string]] : []),
     [tr("language"), tr(`languages.${d.language}`)],
     [tr("specialist"), d.specialist?.name ?? tr("anySpecialist")],
     [tr("location"), d.online ? tr("online") : (d.location?.name ?? "—")],

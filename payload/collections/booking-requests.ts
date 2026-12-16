@@ -52,6 +52,7 @@ export const BookingRequests: CollectionConfig = {
     { name: "specialist", type: "relationship", relationTo: "team", admin: { description: "Gol = oricare specialist disponibil" } },
     { name: "location", type: "relationship", relationTo: "locations", label: "Locație" },
     { name: "online", type: "checkbox" },
+    { name: "cas", type: "checkbox", label: "Prin CAS" },
     { name: "notes", type: "textarea", label: "Mențiuni" },
     { name: "locale", type: "select", required: true, options: langs, label: "Limba site-ului", admin: { position: "sidebar" } },
     { name: "internalNote", type: "textarea", label: "Notă internă", admin: { position: "sidebar" } },

@@ -479,6 +479,7 @@
   "Booking": {
     "steps": {
       "service": "Szolgáltatás",
+      "payment": "Fizetés",
       "language": "A konzultáció nyelve",
       "specialist": "Szakember",
       "location": "Helyszín",
@@ -515,7 +516,13 @@
     "errors": {
       "stale": "Ez a lehetőség már nem elérhető. Kérjük, válasszon újra."
     },
-    "pageLanguage": "Az oldal nyelve"
+    "pageLanguage": "Az oldal nyelve",
+    "payment": {
+      "cas": "CAS-on keresztül",
+      "casSub": "Térítésmentes, háziorvosi beutalóval, a szabad helyek függvényében.",
+      "private": "Magán",
+      "privateSub": "A konzultációt a klinikán fizeti, beutaló nélkül."
+    }
   },
   "Legal": {
     "toc": "Tartalom",
@@ -569,6 +576,11 @@
       "en": "Angol",
       "hu": "Magyar"
     },
-    "footer": "Harmonia Psihocenter · Kolozsvár · Ez egy automatikus email."
+    "footer": "Harmonia Psihocenter · Kolozsvár · Ez egy automatikus email.",
+    "payment": {
+      "cas": "CAS-on keresztül",
+      "private": "Magán"
+    },
+    "paymentLabel": "Fizetés"
   }
 }

@@ -479,6 +479,7 @@
   "Booking": {
     "steps": {
       "service": "Serviciul",
+      "payment": "Plata consultației",
       "language": "Limba consultației",
       "specialist": "Specialistul",
       "location": "Locația",
@@ -515,7 +516,13 @@
     "errors": {
       "stale": "Opțiunea nu mai este disponibilă. Vă rugăm alegeți din nou."
     },
-    "pageLanguage": "Limba acestui site"
+    "pageLanguage": "Limba acestui site",
+    "payment": {
+      "cas": "Prin CAS",
+      "casSub": "Gratuit, cu bilet de trimitere de la medicul de familie, în limita locurilor disponibile.",
+      "private": "Privat",
+      "privateSub": "Plătiți consultația la clinică, fără bilet de trimitere."
+    }
   },
   "Legal": {
     "toc": "Cuprins",
@@ -569,6 +576,11 @@
       "en": "Engleză",
       "hu": "Maghiară"
     },
-    "footer": "Harmonia Psihocenter · Cluj-Napoca · Acest email a fost trimis automat."
+    "footer": "Harmonia Psihocenter · Cluj-Napoca · Acest email a fost trimis automat.",
+    "payment": {
+      "cas": "Prin CAS",
+      "private": "Privat"
+    },
+    "paymentLabel": "Plată"
   }
 }

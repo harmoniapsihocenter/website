@@ -50,6 +50,7 @@ export async function submitBooking(_prev: BookingState, form: FormData): Promis
         specialist: d.specialist?.docId ?? null,
         location: d.location?.docId ?? null,
         online: d.online,
+        cas: d.payment === "cas",
         notes: d.notes,
         locale: d.locale,
       },

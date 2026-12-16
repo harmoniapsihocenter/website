@@ -17,19 +17,21 @@ import {
   LANGS,
   languagesFor,
   locationOptions,
+  PAYMENTS,
   type BookingField,
   type BookingState,
   type FlowData,
   type Lang,
+  type Payment,
   type Urgency,
 } from "@/lib/booking";
 
-type Step = "service" | "language" | "specialist" | "location" | "urgency" | "details";
+type Step = "service" | "payment" | "language" | "specialist" | "location" | "urgency" | "details";
 type Choice = Exclude<Step, "details">;
-type State = { service: string | null; language: Lang | null; specialist: string | null; location: string | null; urgency: Urgency | null };
-const EMPTY: State = { service: null, language: null, specialist: null, location: null, urgency: null };
+type State = { service: string | null; payment: Payment | null; language: Lang | null; specialist: string | null; location: string | null; urgency: Urgency | null };
+const EMPTY: State = { service: null, payment: null, language: null, specialist: null, location: null, urgency: null };
 const URGENCIES: Urgency[] = ["urgent", "flexible"];
-const CHOICES: Choice[] = ["service", "language", "specialist", "location", "urgency"];
+const CHOICES: Choice[] = ["service", "payment", "language", "specialist", "location", "urgency"];
 
 // Native View Transition: the step cards morph into their new places (open step on top).
 // Unsupported browser or reduced motion → plain instant update.
@@ -63,8 +65,8 @@ export function BookingFlow({
 }: FlowData & { initialService?: string | null; initialSpecialist?: string | null }) {
   const specialistFirst = !!initialSpecialist && !initialService;
   const order: Step[] = specialistFirst
-    ? ["specialist", "service", "language", "location", "urgency", "details"]
-    : ["service", "language", "specialist", "location", "urgency", "details"];
+    ? ["specialist", "service", "payment", "language", "location", "urgency", "details"]
+    : ["service", "payment", "language", "specialist", "location", "urgency", "details"];
 
   const t = useTranslations("Booking");
   const tf = useTranslations("Forms");
@@ -76,7 +78,9 @@ export function BookingFlow({
   const person = (slug: string | null) => flow.people.find((p) => p.slug === slug);
 
   const locOpts = (st: State, f = flow) =>
-    st.service && st.language && st.specialist ? locationOptions(f, st.service, st.language, st.specialist) : null;
+    st.service && st.language && st.specialist ? locationOptions(f, st.service, st.language, st.specialist, st.payment) : null;
+  // The CAS / private step exists only for services marked CAS in the admin.
+  const casService = (st: State, f = flow) => !!f.services.find((o) => o.value === st.service)?.cas;
 
   // Keeps the choices consistent after any change: drops what no longer fits, preselects the obvious.
   function settle(n: State, picked: Partial<State>, f = flow): State {
@@ -86,6 +90,7 @@ export function BookingFlow({
       if ("specialist" in picked) n.service = null;
       else n.specialist = null;
     }
+    if (!casService(n, f)) n.payment = null;
     if (n.service) {
       const langs = languagesFor(f, n.service, n.specialist);
       if (!n.language || !langs.includes(n.language)) n.language = autoLanguage(langs);
@@ -102,6 +107,7 @@ export function BookingFlow({
 
   const done = (step: Step, st: State) => {
     if (step === "details") return false;
+    if (step === "payment") return !!st.payment || !casService(st);
     if (step === "location") return !!st.location || locOpts(st)?.length === 0;
     return !!st[step];
   };
@@ -159,9 +165,10 @@ export function BookingFlow({
   }, [open]);
 
   const opts = locOpts(s);
-  const steps = order.filter((step) => step !== "location" || opts?.length !== 0);
+  const steps = order.filter((step) => (step !== "location" || opts?.length !== 0) && (step !== "payment" || casService(s)));
   const summary: Record<Step, string | null> = {
     service: flow.services.find((o) => o.value === s.service)?.label ?? null,
+    payment: s.payment ? t(`payment.${s.payment}`) : null,
     language: s.language ? t(`languages.${s.language}`) : null,
     specialist: s.specialist === ANY ? t("any") : (person(s.specialist)?.name ?? null),
     location: s.location === "online" ? t("online") : (opts?.find((o) => o.value === s.location)?.label ?? null),
@@ -263,6 +270,19 @@ export function BookingFlow({
                           </button>
                         </li>
                       ))}
+                  </ul>
+                )}
+
+                {step === "payment" && (
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {PAYMENTS.map((p) => (
+                      <li key={p}>
+                        <button type="button" aria-pressed={s.payment === p} onClick={() => choose({ payment: p })} className={`${tile} min-h-20 flex-col items-start justify-center px-5 py-4`}>
+                          <span className="font-semibold">{t(`payment.${p}`)}</span>
+                          <span className="mt-1 text-sm text-ink-soft">{t(`payment.${p}Sub`)}</span>
+                        </button>
+                      </li>
+                    ))}
                   </ul>
                 )}
 

@@ -14,8 +14,8 @@ import {
 
 const flow: FlowData = {
   services: [
-    { value: "psihiatrie-adulti", docId: 1, label: "Psihiatrie adulți", team: ["a"], online: true },
-    { value: "logopedie", docId: 2, label: "Logopedie", team: ["a", "b"], online: false },
+    { value: "psihiatrie-adulti", docId: 1, label: "Psihiatrie adulți", team: ["a"], online: true, cas: true },
+    { value: "logopedie", docId: 2, label: "Logopedie", team: ["a", "b"], online: false, cas: false },
   ],
   people: [
     { slug: "a", docId: 10, name: "A", role: "", photo: null, locations: ["zambilei", "decembrie"], languages: ["ro", "hu"] },
@@ -125,4 +125,18 @@ test("exclude drops rejected options everywhere", () => {
   assert.deepEqual(f.services.find((s) => s.value === "logopedie")?.team, ["a"]);
   assert.deepEqual(f.places.map((p) => p.key), ["zambilei"]);
   assert.equal(exclude(flow, []), flow);
+});
+
+test("CAS: online is hidden, payment stored only for CAS services and valid values", () => {
+  assert.ok(locationOptions(flow, "psihiatrie-adulti", "ro", "a").some((o) => o.value === "online"));
+  assert.ok(!locationOptions(flow, "psihiatrie-adulti", "ro", "a", "cas").some((o) => o.value === "online"));
+  const adult = { ...valid, service: "psihiatrie-adulti", specialist: "a", location: "decembrie" };
+  const r = validateBooking({ ...adult, payment: "cas" }, flow);
+  assert.ok(r.ok && r.data.payment === "cas");
+  const online = validateBooking({ ...adult, payment: "cas", location: "online" }, flow);
+  assert.ok(!online.ok && online.errors.location === "invalid");
+  const bogus = validateBooking({ ...adult, payment: "x" }, flow);
+  assert.ok(bogus.ok && bogus.data.payment === null);
+  const notCas = validateBooking({ ...valid, payment: "cas" }, flow);
+  assert.ok(notCas.ok && notCas.data.payment === null);
 });

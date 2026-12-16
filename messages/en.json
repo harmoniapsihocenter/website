@@ -479,6 +479,7 @@
   "Booking": {
     "steps": {
       "service": "Service",
+      "payment": "Payment",
       "language": "Consultation language",
       "specialist": "Specialist",
       "location": "Location",
@@ -515,7 +516,13 @@
     "errors": {
       "stale": "This option is no longer available. Please choose again."
     },
-    "pageLanguage": "Language of this site"
+    "pageLanguage": "Language of this site",
+    "payment": {
+      "cas": "Through CAS",
+      "casSub": "Free, with a referral from your family doctor, subject to available places.",
+      "private": "Private",
+      "privateSub": "You pay for the consultation at the clinic, no referral needed."
+    }
   },
   "Legal": {
     "toc": "Contents",
@@ -569,6 +576,11 @@
       "en": "English",
       "hu": "Hungarian"
     },
-    "footer": "Harmonia Psihocenter · Cluj-Napoca · This email was sent automatically."
+    "footer": "Harmonia Psihocenter · Cluj-Napoca · This email was sent automatically.",
+    "payment": {
+      "cas": "Through CAS",
+      "private": "Private"
+    },
+    "paymentLabel": "Payment"
   }
 }

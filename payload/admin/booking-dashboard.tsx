@@ -85,7 +85,7 @@ export async function BookingDashboard({ payload }: { payload: Payload }) {
                       </a>
                     </div>
                     <p className="hb-meta">
-                      {r.serviceLabel} · {nameOf(r.specialist) ?? "Oricare specialist"} · {r.online ? "Online" : (nameOf(r.location) ?? "—")} ·{" "}
+                      {r.serviceLabel}{r.cas ? " (CAS)" : ""} · {nameOf(r.specialist) ?? "Oricare specialist"} · {r.online ? "Online" : (nameOf(r.location) ?? "—")} ·{" "}
                       {LANG[r.language]} · <time dateTime={r.createdAt}>{age(r.createdAt, now)}</time>
                     </p>
                   </div>
