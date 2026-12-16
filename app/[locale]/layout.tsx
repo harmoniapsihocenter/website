@@ -85,7 +85,7 @@ export default async function RootLayout({
 				/>
 			</head>
 			{/* Container from the old site; loads after hydration via next/script. */}
-			{/*<GoogleTagManager gtmId="GTM-KT5VXFTW" />*/}
+			<GoogleTagManager gtmId="GTM-KT5VXFTW" />
 			<body className="flex min-h-dvh flex-col">
 				{/* Locale + only the namespaces of site-wide client components (a11y widget, mobile menu, language switcher). */}
 				<NextIntlClientProvider
