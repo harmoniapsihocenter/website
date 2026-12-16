@@ -20,6 +20,8 @@ for (const f of readdirSync("content").filter((f) => f.endsWith(".json"))) {
     data.forEach((p, i) => {
       const at = `content/team.json:[${i}](${p.slug})`;
       if (!["adult", "child", "psy", "speech"].includes(p.category)) errors.push(`${at}.category`);
+      // specialists who joined after the old site have no old pages: empty oldUrls is fine
+      if (Object.keys(p.oldUrls ?? {}).length === 0) return;
       for (const l of ["ro", "en", "hu"]) {
         const u = p.oldUrls?.[l];
         if (!filled(u) || !existsSync(`sources/old_website${u}`)) errors.push(`${at}.oldUrls.${l} (${u ?? "missing"})`);

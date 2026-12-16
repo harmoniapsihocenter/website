@@ -19,7 +19,7 @@
       { "ro": "Consultația de control: urmărim evoluția și ajustăm tratamentul, dacă este necesar.", "en": "Follow-up consultation: we monitor progress and adjust the treatment if needed.", "hu": "Kontrollvizsgálat: nyomon követjük a javulást, és szükség esetén módosítjuk a kezelést." }
     ],
     "priceIds": ["consult-psihiatric", "control-psihiatric", "domiciliu-cluj", "adeverinta-medicala"],
-    "team": ["vajda-ildiko", "ioana-sabaciag", "crecan-suciu-bianca"],
+    "team": ["vajda-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "patricea-huluba"],
     "online": true
   },
   {
@@ -63,7 +63,7 @@
       { "ro": "Discutarea rezultatelor și predarea raportului scris.", "en": "Discussing the results and handing over the written report.", "hu": "Az eredmények megbeszélése és az írásos szakvélemény átadása." }
     ],
     "priceIds": ["examen-psihologic", "certificat-a5", "referat-medical"],
-    "team": ["farcas-sabina", "maluczan-boglarka", "laura-barariu", "vekony-henrietta-eva", "fodor-noemi"],
+    "team": ["farcas-sabina", "maluczan-boglarka", "laura-barariu", "vekony-henrietta-eva", "ioana-bun", "fodor-noemi"],
     "online": true
   },
   {
@@ -86,7 +86,7 @@
       { "ro": "Evaluăm periodic progresul și adaptăm ritmul întâlnirilor.", "en": "We review progress periodically and adapt the pace of the sessions.", "hu": "Rendszeresen értékeljük a haladást, és az ülések ütemét ahhoz igazítjuk." }
     ],
     "priceIds": ["psihoterapie", "psihoterapie-online", "psihoterapie-engleza", "psihoterapie-copii"],
-    "team": ["kontes-tunde-beata", "laura-barariu", "fodor-noemi", "linta-anna-boglarka", "nistor-raluca", "cristina-szekely", "kontos-kopal-orsolya", "maluczan-boglarka", "vekony-henrietta-eva", "farcas-sabina"],
+    "team": ["kontes-tunde-beata", "laura-barariu", "fodor-noemi", "linta-anna-boglarka", "nistor-raluca", "cristina-szekely", "kontos-kopal-orsolya", "maluczan-boglarka", "vekony-henrietta-eva", "farcas-sabina", "ioana-bun"],
     "online": true
   },
   {
@@ -129,7 +129,7 @@
       { "ro": "Continuăm cu controale sau ședințe, acasă, online sau la cabinet.", "en": "We continue with follow-ups or sessions, at home, online or at the clinic.", "hu": "A kontrollok és ülések igény szerint otthon, online vagy a rendelőben folytatódnak." }
     ],
     "priceIds": ["domiciliu-cluj", "domiciliu-judet", "psihoterapie-online"],
-    "team": ["vajda-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "nistor-raluca", "cristina-szekely", "fodor-noemi"],
+    "team": ["vajda-ildiko", "ioana-sabaciag", "crecan-suciu-bianca", "patricea-huluba", "nistor-raluca", "cristina-szekely", "fodor-noemi"],
     "online": true
   }
 ]

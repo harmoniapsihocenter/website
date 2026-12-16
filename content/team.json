@@ -151,6 +151,47 @@
     ]
   },
   {
+    "slug": "patricea-huluba",
+    "name": "Dr. Patricea Hulubă",
+    "role": {
+      "ro": "Medic specialist psihiatrie",
+      "en": "Specialist psychiatrist",
+      "hu": "Pszichiáter szakorvos"
+    },
+    "category": "adult",
+    "locations": [
+      "decembrie"
+    ],
+    "photo": "/images/team/dr-patricea-huluba.webp",
+    "oldUrls": {},
+    "bio": {
+      "ro": "Am ales psihiatria din dorința de a înțelege complexitatea minții umane și modul în care factorii biologici, psihologici și experiențele de viață influențează sănătatea mintală.\n\nActivitatea mea clinică cuprinde atât evaluarea și gestionarea urgențelor psihiatrice, cât și diagnosticul, tratamentul și monitorizarea pacienților cu diverse patologii psihiatrice în regim ambulatoriu. Îmbin practica medicală cu activitatea didactică universitară și cercetarea științifică, acordând o importanță deosebită formării profesionale continue.\n\nCred că fiecare pacient are o poveste unică și că niciun om nu poate fi definit prin diagnosticul său. În practica mea, pun accent pe o abordare individualizată, fundamentată pe dovezi științifice, în care empatia, respectul și încrederea ocupă un loc esențial.\n\nÎmi doresc să ofer fiecărui pacient un cadru sigur, lipsit de prejudecăți, în care să se simtă ascultat, înțeles și sprijinit în procesul de redobândire a echilibrului și de îmbunătățire a calității vieții.\n\nStudii și activitate profesională:\n\n2012–2018: Facultatea de Medicină, UMF „Iuliu Hațieganu” Cluj-Napoca\n\n2019–2025: Medic rezident psihiatrie, Clinica de Psihiatrie, Cluj-Napoca\n\n2019–prezent: Student doctorand, UMF „Iuliu Hațieganu” Cluj-Napoca\n\n2025–prezent: Studii masterale – „Cercetări avansate în investigația criminalistică și în medicina legală”, UMF „Iuliu Hațieganu” Cluj-Napoca\n\n2026–prezent: Medic specialist psihiatru – activitate în cadrul serviciului de gardă, Spitalul Clinic Județean de Urgență Cluj-Napoca\n\nActivitate didactică: Asistent universitar, disciplina Psihiatrie, UMF „Iuliu Hațieganu” Cluj-Napoca\n\nActivitate științifică: Autoare și coautoare de articole științifice publicate în reviste internaționale de specialitate.",
+      "en": "I chose psychiatry out of a desire to better understand the complexity of the human mind and how biological and psychological factors, as well as life experiences, influence mental health.\n\nMy clinical work includes the assessment and management of psychiatric emergencies, as well as the diagnosis, treatment, and ongoing monitoring of patients with a range of psychiatric conditions in an outpatient setting. Alongside my medical practice, I am involved in university teaching and scientific research, with a strong commitment to continuous professional development.\n\nI believe that every patient has a unique story and that no one should be defined by their diagnosis. In my practice, I focus on an individualized, evidence-based approach in which empathy, respect, and trust play an essential role.\n\nMy goal is to provide every patient with a safe, nonjudgmental environment where they feel heard, understood, and supported on their journey towards regaining balance and improving their quality of life.\n\nEducation and professional experience:\n\n2012–2018: Faculty of Medicine, Iuliu Hațieganu University of Medicine and Pharmacy, Cluj-Napoca\n\n2019–2025: Psychiatry Resident Physician, Psychiatry Clinic, Cluj-Napoca\n\n2019–present: PhD Studies, Iuliu Hațieganu University of Medicine and Pharmacy, Cluj-Napoca\n\n2025–present: Master's Degree Programme – “Advanced Research in Criminal Investigation and Forensic Medicine”, Iuliu Hațieganu University of Medicine and Pharmacy, Cluj-Napoca\n\n2026–present: Specialist Psychiatrist – On-call Psychiatric Services, Cluj County Emergency Clinical Hospital, Cluj-Napoca\n\nTeaching experience: University Teaching Assistant, Department of Psychiatry, Iuliu Hațieganu University of Medicine and Pharmacy, Cluj-Napoca\n\nScientific activity: Author and co-author of scientific articles published in international peer-reviewed journals.",
+      "hu": "Azért választottam a pszichiátriát, mert szerettem volna mélyebben megérteni az emberi elme összetettségét, valamint azt, hogy a biológiai és pszichológiai tényezők, illetve az élettapasztalatok miként befolyásolják a mentális egészséget.\n\nKlinikai munkám során pszichiátriai sürgősségi esetek felmérésével és ellátásával, valamint különböző pszichiátriai betegségek ambuláns diagnosztizálásával, kezelésével és a páciensek állapotának nyomon követésével foglalkozom. Orvosi tevékenységem mellett egyetemi oktatómunkát és tudományos kutatást is végzek, miközben kiemelt figyelmet fordítok a folyamatos szakmai fejlődésre.\n\nHiszem, hogy minden páciensnek egyedi története van, és senkit sem lehet pusztán a diagnózisa alapján meghatározni. Munkám során a tudományos bizonyítékokon alapuló, személyre szabott megközelítést tartom szem előtt, amelyben az empátia, a tisztelet és a bizalom alapvető szerepet kap.\n\nCélom, hogy minden páciensem számára biztonságos, előítéletektől mentes környezetet teremtsek, ahol meghallgatva, megértve és támogatva érezheti magát a lelki egyensúly visszanyeréséhez és az életminőség javításához vezető úton.\n\nTanulmányok és szakmai tapasztalat:\n\n2012–2018: Általános Orvostudományi Kar, Iuliu Hațieganu Orvosi és Gyógyszerészeti Egyetem, Kolozsvár\n\n2019–2025: Pszichiátriai rezidens orvos, Pszichiátriai Klinika, Kolozsvár\n\n2019–jelenleg: Doktori tanulmányok (PhD), Iuliu Hațieganu Orvosi és Gyógyszerészeti Egyetem, Kolozsvár\n\n2025–jelenleg: Mesterképzés – „Fejlett kutatások a kriminalisztikai vizsgálatok és az igazságügyi orvostan területén”, Iuliu Hațieganu Orvosi és Gyógyszerészeti Egyetem, Kolozsvár\n\n2026–jelenleg: Pszichiáter szakorvos – ügyeleti tevékenység, Kolozs Megyei Sürgősségi Klinikai Kórház, Kolozsvár\n\nOktatói tevékenység: Egyetemi tanársegéd, Pszichiátriai Tanszék, Iuliu Hațieganu Orvosi és Gyógyszerészeti Egyetem, Kolozsvár\n\nTudományos tevékenység: Nemzetközi szakfolyóiratokban megjelent tudományos cikkek szerzője és társszerzője."
+    },
+    "specialties": [
+      {
+        "ro": "Evaluare psihiatrică adulți",
+        "en": "Psychiatric assessment of adults",
+        "hu": "Felnőttek pszichiátriai kivizsgálása"
+      },
+      {
+        "ro": "Urgențe psihiatrice",
+        "en": "Psychiatric emergencies",
+        "hu": "Pszichiátriai sürgősségi ellátás"
+      },
+      {
+        "ro": "Tratament și monitorizare în ambulatoriu",
+        "en": "Outpatient treatment and monitoring",
+        "hu": "Ambuláns kezelés és követés"
+      }
+    ],
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
     "slug": "simonfi-kinga",
     "name": "Dr. Simonfi Kinga",
     "role": {
@@ -729,6 +770,42 @@
     "languages": [
       "ro",
       "hu"
+    ]
+  },
+  {
+    "slug": "ioana-bun",
+    "name": "Ioana Bun",
+    "role": {
+      "ro": "Psiholog clinician",
+      "en": "Clinical psychologist",
+      "hu": "Klinikai szakpszichológus"
+    },
+    "category": "psy",
+    "locations": [
+      "zambilei"
+    ],
+    "photo": "/images/team/ioana-bun.webp",
+    "oldUrls": {},
+    "bio": {
+      "ro": "Prin activitatea mea, îmi doresc să fiu alături de oamenii care vor să își îmbunătățească calitatea vieții. Mă interesează atât dificultățile cu care ne confruntăm, cât și felul în care ne trăim viața de zi cu zi.\n\nPoate că ajungi acasă de la muncă, dar continui să te gândești la sarcinile de a doua zi. Poate că te trezești obosit chiar și după opt ore de somn, cauți confort în mâncare atunci când ești trist sau petreci zile întregi făcându-ți griji înaintea unei prezentări. Sau poate că îți dorești, pur și simplu, să înțelegi mai bine anumite lucruri despre tine.\n\nToate acestea pot fi puncte de plecare pentru discuțiile noastre.\n\nSunt psiholog clinician și ofer servicii de evaluare și consiliere psihologică. Parcursul meu academic și experiența în contexte multiculturale mi-au cultivat curiozitatea față de diversitatea experiențelor umane și față de modul în care fiecare dintre noi percepe lumea și se raportează la ea.\n\nÎmi doresc să lucrăm împreună și să descoperim cum putem face ca viața de zi cu zi să fie nu doar mai ușor de gestionat, ci și mai plăcută de trăit.\n\nStudii:\n\n2023–2025: Maastricht University, Olanda – Master de cercetare în științe cognitive și neuroștiințe clinice, specializare în psihologie clinică\n\n2020–2023: Tilburg University, Olanda – Licență în psihologie, specializare în psihologie clinică\n\nFormări profesionale:\n\n2025–prezent: Asociația Process Based Therapy – Psihoterapie cognitivă și comportamentală bazată pe procese",
+      "en": "Through my work, I aim to support people who wish to improve their quality of life. I am interested not only in the challenges we face but also in how we experience our everyday lives.\n\nPerhaps you come home from work but find yourself still thinking about the next day's tasks. Perhaps you wake up feeling tired even after eight hours of sleep, turn to food for comfort when you feel sad, or spend days worrying about an upcoming presentation. Or perhaps you simply want to gain a better understanding of certain aspects of yourself.\n\nAny of these experiences can be a starting point for our conversations.\n\nI am a clinical psychologist offering psychological assessment and counselling services. My academic background and experience in multicultural settings have nurtured my curiosity about the diversity of human experiences and the ways in which each of us perceives and relates to the world.\n\nI would like us to work together and explore how we can make everyday life not only more manageable but also more enjoyable.\n\nEducation:\n\n2023–2025: Maastricht University, the Netherlands – Research Master's in Cognitive and Clinical Neuroscience, Specialisation in Clinical Psychology\n\n2020–2023: Tilburg University, the Netherlands – Bachelor's Degree in Psychology, Specialisation in Clinical Psychology\n\nProfessional training:\n\n2025–present: Process Based Therapy Association – Process-Based Cognitive and Behavioural Psychotherapy",
+      "hu": "Munkám során szeretném támogatni azokat, akik életminőségük javítására törekednek. Egyaránt érdekelnek azok a nehézségek, amelyekkel szembesülünk, és az is, ahogyan a mindennapjainkat megéljük.\n\nLehet, hogy hazaérsz a munkából, de gondolatban még mindig a másnapi feladatokkal foglalkozol. Talán nyolc óra alvás után is fáradtan ébredsz, az evésben keresel vigaszt, amikor szomorú vagy, vagy napokon át aggódsz egy közelgő prezentáció miatt. De az is lehet, hogy egyszerűen csak szeretnél bizonyos dolgokat jobban megérteni önmagaddal kapcsolatban.\n\nMindezek kiindulópontjai lehetnek a közös beszélgetéseinknek.\n\nKlinikai szakpszichológusként pszichológiai állapotfelméréssel és pszichológiai tanácsadással foglalkozom. Tanulmányaim és multikulturális környezetben szerzett tapasztalataim elmélyítették az emberi tapasztalatok sokfélesége iránti érdeklődésemet, valamint annak megértése iránti kíváncsiságomat, hogy miként érzékeljük a világot, és hogyan viszonyulunk hozzá.\n\nSzeretném, ha közösen fedeznénk fel, hogyan tehetjük a mindennapokat nemcsak könnyebben kezelhetővé, hanem örömtelibbé is.\n\nTanulmányok:\n\n2023–2025: Maastrichti Egyetem, Hollandia – Kutatói mesterképzés kognitív tudományok és klinikai idegtudományok területén, klinikai pszichológia szakirány\n\n2020–2023: Tilburgi Egyetem, Hollandia – Pszichológia alapképzés, klinikai pszichológia szakirány\n\nSzakmai képzések:\n\n2025–jelenleg: Process Based Therapy Egyesület – Folyamatalapú kognitív és viselkedésterápia"
+    },
+    "specialties": [
+      {
+        "ro": "Evaluare psihologică",
+        "en": "Psychological assessment",
+        "hu": "Pszichológiai állapotfelmérés"
+      },
+      {
+        "ro": "Consiliere psihologică",
+        "en": "Psychological counselling",
+        "hu": "Pszichológiai tanácsadás"
+      }
+    ],
+    "languages": [
+      "ro",
+      "en"
     ]
   },
   {
