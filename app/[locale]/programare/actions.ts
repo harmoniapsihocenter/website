@@ -1,6 +1,5 @@
 "use server";
 
-import { getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { getLocations, getServices, getSite, getTeam, safeSiteUrl } from "@/lib/content";
@@ -9,13 +8,12 @@ import { bookingConfirmation, bookingReception, sendAll } from "@/lib/email";
 import { errorSummary } from "@/payload/email";
 
 async function flowFor(locale: Lang): Promise<FlowData> {
-  const [tr, services, team, locations] = await Promise.all([
-    getTranslations({ locale, namespace: "BookingPage" }),
-    getServices(locale),
+  const [services, team, locations] = await Promise.all([
+    getServices(locale, { booking: true }),
     getTeam(locale),
     getLocations(locale),
   ]);
-  return buildFlowData(services, team, locations, { ces: tr("optionCes"), cas: tr("optionCas") });
+  return buildFlowData(services, team, locations);
 }
 
 export async function submitBooking(_prev: BookingState, form: FormData): Promise<BookingState> {

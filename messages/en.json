@@ -465,8 +465,6 @@
     "metaDescription": "Request an appointment with a psychiatrist, psychologist, psychotherapist or speech therapist at Harmonia Psihocenter, Cluj-Napoca.",
     "title": "Book an appointment",
     "lede": "Choose the service, the language and the specialist. The request is not yet an appointment: reception calls you to agree on the date and time.",
-    "optionCes": "Assessments for the CES file",
-    "optionCas": "Consultation through CAS (with a referral)",
     "nextTitle": "What happens next",
     "next": [
       "Reception checks the specialists' availability.",

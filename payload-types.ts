@@ -197,6 +197,10 @@ export interface Service {
    * La programare, pacientul alege: prin CAS sau privat.
    */
   cas?: boolean | null;
+  /**
+   * Apare doar ca opțiune în formularul de programare (fără pagină proprie, nu apare în lista de servicii).
+   */
+  bookingOnly?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -528,6 +532,7 @@ export interface ServicesSelect<T extends boolean = true> {
   team?: T;
   online?: T;
   cas?: T;
+  bookingOnly?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -16,15 +16,10 @@ export type Person = { slug: string; docId: number; name: string; role: string; 
 export type Place = { key: string; docId: number; name: string; street: string };
 export type FlowData = { services: ServiceOption[]; people: Person[]; places: Place[] };
 
-/** Service options + who offers each (the service's `team` relation). CES / CAS reuse the matching service teams. */
-export function buildFlowData(services: Service[], team: Specialist[], locations: Location[], labels: { ces: string; cas: string }): FlowData {
-  const teamOf = (...slugs: string[]) => services.filter((s) => slugs.includes(s.slug)).flatMap((s) => s.team.map((p) => p.slug));
+/** Service options (all services, "booking only" ones included) + who offers each (the service's `team` relation). */
+export function buildFlowData(services: Service[], team: Specialist[], locations: Location[]): FlowData {
   return {
-    services: [
-      ...services.map((s) => ({ value: s.slug, docId: s.id, label: s.title, team: s.team.map((p) => p.slug), online: !!s.online, cas: !!s.cas })),
-      { value: "ces", docId: null, label: labels.ces, team: teamOf("psihologie-clinica", "psihiatrie-pediatrica", "logopedie"), online: false, cas: false },
-      { value: "cas", docId: null, label: labels.cas, team: teamOf("psihiatrie-adulti", "psihiatrie-pediatrica"), online: false, cas: false },
-    ].map((o) => ({ ...o, team: [...new Set(o.team)] })),
+    services: services.map((s) => ({ value: s.slug, docId: s.id, label: s.title, team: [...new Set(s.team.map((p) => p.slug))], online: !!s.online, cas: !!s.cas })),
     people: team.map((p) => ({
       slug: p.slug,
       docId: p.id,

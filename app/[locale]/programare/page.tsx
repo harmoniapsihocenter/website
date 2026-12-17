@@ -21,11 +21,11 @@ export default async function BookingPage() {
   const [tr, tc, services, team, locations] = await Promise.all([
     getTranslations("BookingPage"),
     getTranslations("Common"),
-    getServices(locale),
+    getServices(locale, { booking: true }),
     getTeam(locale),
     getLocations(locale),
   ]);
-  const flow = buildFlowData(services, team, locations, { ces: tr("optionCes"), cas: tr("optionCas") });
+  const flow = buildFlowData(services, team, locations);
   const next = tr.raw("next") as string[];
   return (
     <>

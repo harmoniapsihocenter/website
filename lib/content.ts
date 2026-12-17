@@ -110,12 +110,15 @@ export async function getSpecialist(slug: string, locale: Locale): Promise<Speci
   return docs[0] ? toSpecialist(docs[0]) : null;
 }
 
-export async function getServices(locale: Locale): Promise<Service[]> {
+/** Services with a page. `booking: true` adds the "booking only" ones (options of the booking form). */
+const listed = { bookingOnly: { not_equals: true } };
+
+export async function getServices(locale: Locale, { booking = false } = {}): Promise<Service[]> {
   "use cache";
   cacheLife("max");
   cacheTag("services", "prices", "team", "locations", "media");
   const payload = await getPayload({ config });
-  const { docs } = await payload.find({ collection: "services", locale, depth: 2, sort: "_order", limit: 0, pagination: false });
+  const { docs } = await payload.find({ collection: "services", locale, depth: 2, where: booking ? {} : listed, sort: "_order", limit: 0, pagination: false });
   return docs.map(toService);
 }
 
@@ -124,7 +127,7 @@ export async function getService(slug: string, locale: Locale): Promise<Service 
   cacheLife("max");
   cacheTag("services", "prices", "team", "locations", "media");
   const payload = await getPayload({ config });
-  const { docs } = await payload.find({ collection: "services", locale, depth: 2, where: { slug: { equals: slug } }, limit: 1, pagination: false });
+  const { docs } = await payload.find({ collection: "services", locale, depth: 2, where: { slug: { equals: slug }, ...listed }, limit: 1, pagination: false });
   return docs[0] ? toService(docs[0]) : null;
 }
 
@@ -181,6 +184,7 @@ export async function getSlugs(collection: "team" | "services"): Promise<string[
   cacheLife("max");
   cacheTag(collection);
   const payload = await getPayload({ config });
-  const { docs } = await payload.find({ collection, depth: 0, select: { slug: true }, sort: "_order", limit: 0, pagination: false });
+  const where = collection === "services" ? listed : {};
+  const { docs } = await payload.find({ collection, depth: 0, select: { slug: true }, where, sort: "_order", limit: 0, pagination: false });
   return docs.map((d) => d.slug);
 }
