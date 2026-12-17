@@ -20,8 +20,7 @@ export function errorSummary(err: unknown): string {
   return `${err.name}${code ? ` code=${String(code)}` : ""}`;
 }
 
-// ponytail: log-only transport, nothing is delivered. Real delivery = swap the adapter in payload.config.ts
-// for `resendAdapter` from @payloadcms/email-resend; callers use payload.sendEmail() and do not change.
+// Log-only transport for local dev: used when RESEND_API_KEY is not set (see payload.config.ts).
 export const logTransport = nodemailer.createTransport({
   name: "log",
   version: "1",
